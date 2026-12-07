@@ -12,7 +12,7 @@ test('every gallery entry documents a question, a constraint and a working sourc
     assert.ok(['data','study'].includes(c.binding));
     assert.ok(['3D','Flat'].includes(c.style));
     assert.ok(['Scenes','Counts','Paths','Places'].includes(c.story));
-    assert.ok(['Loop','Once','On change'].includes(c.cadence));
+    assert.ok(['Loop','Once','On change','Still'].includes(c.cadence));
     for(const k of ['title','form','meaning','needs','limit','question','action'])assert.ok(c[k].trim(),c.id+' '+k);
     assert.equal(c.samples.length,3);
     assert.ok(c.samples[c.start]);

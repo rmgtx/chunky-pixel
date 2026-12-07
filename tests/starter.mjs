@@ -45,7 +45,8 @@ try {
     card.destroy();
     return {readings,failed,preserved};
   },js);
-  assert.deepEqual(output,{readings:63,failed:true,preserved:'60.5%'});
+  const catalog=JSON.parse(readFileSync(new URL('../stories.json',import.meta.url)));
+  assert.deepEqual(output,{readings:catalog.reduce((n,c)=>n+c.samples.length,0),failed:true,preserved:'60.5%'});
   assert.deepEqual(errors,[]);
   console.log('Starter and module passed all readings, invalid update, teardown and offline checks.');
 } finally {await browser.close()}

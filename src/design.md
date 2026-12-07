@@ -2,6 +2,10 @@
 
 Chunky Pixel pairs an exact reading with a recognizable action. A clock sits below the rising sun. A reply follows a message. An arrival rush occupies a fixed span of an arch. These are the three reference cards. See [the full selection guide](docs/design.md) for the 3D studies and analytical tradeoffs.
 
+## Creative latitude
+
+Invent freely inside the visual language. Take the principle behind a reference card into a new setting. Subject, viewpoint, silhouette, negative space, geometry and choreography are open. Preserve an honest reading, whole marks, visible grid traces and meaningful action. A still frame can tell the whole story. Use [the original artwork workflow](docs/create.md) to try a new idea before adding it to the catalog.
+
 ## Colors
 
 Use paper on a fog-colored page. Set readings in ink and supporting text in secondary ink. Persimmon marks a selection or the subject of a scene. Use a label, position or shape as a second cue. Reserve night paper for settings where light describes a space, such as a stage. Orange on white is an accent, unsuitable for small text.

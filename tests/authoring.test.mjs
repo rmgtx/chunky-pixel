@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {cpSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {Script} from 'node:vm';
+import {assemble,catalog,root} from '../scripts/art.mjs';
+
+test('an independent sketch survives revision and joins the catalog without more wiring',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'chunky-author-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  for(const name of ['src','tokens','scripts','stories.json','package.json'])
+    cpSync(join(root,name),join(dir,name),{recursive:true});
+  const run=(...args)=>execFileSync(process.execPath,args,{cwd:dir,stdio:'pipe'});
+  const sketch=()=>run('scripts/sketch.mjs','new-signal');
+  assert.throws(()=>run('scripts/sketch.mjs','../escape'),/Usage/);
+  assert.throws(()=>run('scripts/sketch.mjs','shapes'),/Existing renderer/);
+  assert.throws(()=>run('scripts/sketch.mjs',catalog[0].id),/Existing story/);
+  sketch();
+  const draft=name=>join(dir,'.sketches/new-signal',name);
+  const card=JSON.parse(readFileSync(draft('story.json')));
+  card.group='Forestry';
+  card.samples[0].detail='Fresh growth';
+  const source='art["new-signal"]=(ctx,t)=>{ if(t!==-1)throw Error("Expected a still"); ctx.mark() };';
+  writeFileSync(draft('art.js'),source);
+  writeFileSync(draft('story.json'),JSON.stringify(card));
+  sketch();
+  assert.equal(readFileSync(draft('art.js'),'utf8'),source);
+  assert.deepEqual(JSON.parse(readFileSync(draft('story.json'))),card);
+  assert.match(readFileSync(draft('index.html'),'utf8'),/Fresh growth/);
+  cpSync(draft('art.js'),join(dir,card.source));
+  writeFileSync(join(dir,'stories.json'),JSON.stringify([...catalog,card]));
+  run('scripts/build.mjs');
+  const {stories}=await import(pathToFileURL(join(dir,'dist/index.js')));
+  assert.deepEqual(stories,[...catalog,card]);
+  assert.match(readFileSync(join(dir,'dist/index.d.ts'),'utf8'),/"new-signal"/);
+  const code=assemble([card],source);
+  let calls=0;
+  const ctx={save(){},restore(){},clearRect(){},mark(){calls++}};
+  new Script(code+'\npaint(ctx,catalog[0],1,0,null)').runInNewContext({ctx});
+  assert.equal(calls,1);
+  assert.throws(()=>assemble([card],'art.other=()=>{}'),/must register/);
+  assert.throws(()=>assemble([card,card],source),/Duplicate story/);
+  assert.throws(()=>assemble([{...card,source:'../outside.js'}],source),/invalid renderer path/);
+});

@@ -1,5 +1,7 @@
 # Story card API
 
+Creating a new illustration or renderer? See [the sketch workflow and renderer contract](create.md).
+
 Load [dist/chunky.css](../dist/chunky.css) once. Import [dist/index.js](../dist/index.js) as an ES module from a web server or bundler. For a standalone page that works when opened as a file, start with [the bundled starter](../examples/starter/index.html). Its editable files are [src/starter.html](../src/starter.html) and [src/starter.js](../src/starter.js).
 
 ## Choose a contract

@@ -2,6 +2,10 @@
 
 Use this repo to build dashboard cards in whole dots or true projected 3D. Read [DESIGN.md](DESIGN.md) for visual intent. Start with the question the reader must answer. Use the smallest relevant slice of the system.
 
+## Invent original artwork
+
+For a new asset, read [the creation guide](docs/create.md) first. The catalog is open-ended. Invent a new subject, encoding, composition and action when they serve the question. Try distinct concepts, build the strongest still and animate only what earns its place. Run `npm run sketch -- new-subject` to explore locally without changing the gallery. No existing ID or binding is required for a design study.
+
 ## Find what to reuse
 
 - Run `node scripts/find.mjs --binding data` or filter by `--style 3D`, `--story Paths`, `--cadence Once` or `--group Venue`. Use `--id arch` to get the full contract and samples. The source is [stories.json](stories.json).
@@ -13,7 +17,7 @@ Use this repo to build dashboard cards in whole dots or true projected 3D. Read 
 
 Sunrise, Referral source and Final 15 minutes are the flat references. Use big whole circles, visible gaps and a faint unused grid. Fine dots need projected geometry or a secondary job. Never slice a mark to flatten a boundary. Identify the unit and denominator in text. Missing and zero differ.
 
-Explain what the motion teaches. Choose a loop, a single reveal or a change highlight. Never add play, pause, replay, a motion toggle or a decorative orbit. Honor reduced motion and keep data readable in the settled frame. Use keyboard-accessible controls and visible focus.
+Explain what the motion teaches. Choose a loop, a single reveal, a change highlight or a still. Never add play, pause, replay, a motion toggle or a decorative orbit. Honor reduced motion and keep data readable in the settled frame. Use keyboard-accessible controls and visible focus.
 
 ## Change and verify
 

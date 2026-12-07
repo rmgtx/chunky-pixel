@@ -17,6 +17,12 @@ Clone this repo, then open any example’s `index.html` in a browser. The commit
 
 All examples use illustrative data. The venue example generates its own 12 performances locally. Its [third-party notices](examples/venue/THIRD-PARTY.txt) accompany the bundle.
 
+## Create original artwork
+
+Read the [creative brief and drawing guide](docs/create.md). Run `npm run sketch -- new-subject` to make a local workspace for a completely new card. It compares the artwork in motion, at rest and at phone width. The production gallery stays untouched until you choose to add it.
+
+[Ideas saved for later](docs/roadmap.md)
+
 ## For coding agents
 
 Read [AGENTS.md](AGENTS.md) for the workflow and [DESIGN.md](DESIGN.md) for the visual brief. Then retrieve a single card and its inputs. The core tools run on Node 22.13+ without installing packages.

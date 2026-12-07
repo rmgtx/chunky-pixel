@@ -4,7 +4,7 @@ const stories=JSON.parse(readFileSync(new URL('../stories.json',import.meta.url)
 const args=process.argv.slice(2);
 const fields=['id','style','story','group','cadence','binding'];
 if(args.includes('--help')){
-  console.log('node scripts/find.mjs [--id ID] [--style 3D|Flat] [--story Paths|Counts|Places|Scenes] [--group TOPIC] [--cadence "On change"|Once|Loop] [--binding data|study] [--full]');
+  console.log('node scripts/find.mjs [--id ID] [--style 3D|Flat] [--story Paths|Counts|Places|Scenes] [--group TOPIC] [--cadence "On change"|Once|Loop|Still] [--binding data|study] [--full]');
   process.exit(0);
 }
 const full=args.includes('--full')||args.includes('--id');

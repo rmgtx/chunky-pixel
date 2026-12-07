@@ -5,7 +5,10 @@ const format = new Intl.NumberFormat('en-US', {maximumFractionDigits:3});
 const num = n => format.format(n);
 const percent = ratio => num(Math.round(ratio * 1000) / 10) + '%';
 const completion = d => Math.min(100,Math.round(d.value / d.goal * 100));
-const seconds = name => parseFloat(tokens['motion.' + name]) / 1000;
+const seconds = name => {
+  const duration=tokens['motion.'+name];
+  return parseFloat(duration)/(duration.endsWith('ms')?1000:1);
+};
 const width = parseFloat(tokens['chart.width']), height = parseFloat(tokens['chart.height']);
 
 function cardFor(id) {
@@ -74,6 +77,7 @@ function paint(ctx,item,t,index,previous,data,prior){
   ctx.save();
   try {
     ctx.clearRect(0,0,width,height);
+    if(item.cadence==='Still')t=-1;
     if(t<0&&['sun','arch','chat'].includes(item.id))t=0;
     if(storyExtras[item.id])storyExtras[item.id](ctx,t,width,height,index);
     else art[item.id](ctx,t,index,previous,data,prior);
@@ -91,7 +95,7 @@ function mountStory(host,id,options={}){
   const pref=matchMedia('(prefers-reduced-motion: reduce)');
   let current,previous,visible=false,disposed=false,frame=0,age=0,last=0;
   const draw=t=>paint(ctx,item,t,current.index,previous?.index,current.data,previous?.data);
-  const limit=()=>item.cadence==='Loop'?Infinity:item.cadence==='Once'?seconds('settle'):previous?seconds('change'):0;
+  const limit=()=>item.cadence==='Still'?0:item.cadence==='Loop'?Infinity:item.cadence==='Once'?seconds('settle'):previous?seconds('change'):0;
   function tick(now){
     frame=0;
     if(now-last>=31){

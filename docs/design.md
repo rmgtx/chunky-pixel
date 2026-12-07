@@ -1,5 +1,7 @@
 # Choosing a story card
 
+For a new image or visualization, start with the [original artwork guide](create.md).
+
 Start with the question someone will answer. Keep the exact reading in a predictable place beneath the image. A sun can rise behind a hill, a message can receive a reply and a globe can turn toward a site. The clock, share or energy reading stays legible throughout.
 
 [Browse all 21 cards](../examples/gallery/index.html) · [Explore solar output](../examples/solar/index.html) · [Explore the venue dashboard](../examples/venue/index.html) · [Use the tokens](tokens.md)
@@ -37,6 +39,7 @@ The gallery offers independent filters for story, motion, style and topic. Start
 
 Finish the sentence “When ___ moves, I understand ___.” Remove motion that can move to a different card without losing meaning.
 
+- **Still** lets a strong image stand on its own when motion would obscure the reading.
 - **Loop** an action worth seeing again, such as a conversation or a rotating blade. Give narrative loops a clear resting pose. When a period represents a quantity, use elapsed time and preserve its actual duration.
 - **Once** guides the eye toward a destination, such as a peak, a section or a location. Hold the resolved frame.
 - **On change** emphasizes the difference after a selection or update. A target ring can highlight just the dots gained or lost. Let it rest between comparisons.
@@ -97,7 +100,7 @@ The solar study uses a soft gray page, paper-white cards, near-black text and pe
 | Partial interval | Show coverage and compare equivalent elapsed periods. |
 | Stale or disconnected source | Give the last successful timestamp and retain a visible stale state. |
 | Missing goal or zero denominator | Show “No target set” or “Rate unavailable” as appropriate. |
-| Above target | Fill the bounded display and state the surplus in the caption. |
+| Above target | Cap the fill, report the actual reading and goal in text, and show the surplus inside the ring. |
 
 ## Review before shipping
 

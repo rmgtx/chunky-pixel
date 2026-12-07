@@ -24,6 +24,7 @@ function draw(canvas,t){
 }
 function active(v){
  if(!v||v.detail!==viewer.open)return false;
+ if(v.item.cadence==='Still')return false;
  if(v.item.cadence==='Loop')return true;
  if(v.item.cadence==='Once')return v.age<seconds('settle');
  return v.previous!=null&&v.age<seconds('change');
@@ -76,18 +77,23 @@ for(const item of catalog){
  tile.setAttribute('aria-haspopup','dialog');tile.onclick=()=>inspect(item);$('#gallery').append(tile);makeCard(tile,item,false);
 }
 const guidance={
- '3D':'Seven studies in depth. Choose a card to try three readings and see what the movement reveals.',
+ '3D':'Explore depth. Choose a card to try three readings and see what the movement reveals.',
  Flat:'Whole dots form the picture. Smaller marks keep the grid visible in the spaces between.',
  Scenes:'Show a familiar action. The sun rises, a friend replies, or a curtain opens.',
  Paths:'Trace a meaningful sequence from its origin to its destination. Keep the route visible at rest.',
  Places:'Orient the viewer. A globe turns toward a site, and wind travels in from its source.',
  Counts:'Give each mark a fixed meaning. Keep the whole visible while the reader compares its parts.',
+ Still:'Hold a single frame when movement would add no information.',
  Loop:'Repeat an action when seeing it again helps explain the subject or follow a path.',
  Once:'Guide the eye to a place, a peak or the end of a count. Hold the result.',
  'On change':'Keep the picture still until someone chooses a different reading. Emphasize only what changed.',
- Venue:'Three fictional examples use ticket orders and timed first scans.'
+ Venue:'Fictional examples use ticket orders and timed first scans.'
 };
 const filters={style:['All','3D','Flat'],story:['All','Scenes','Paths','Places','Counts'],cadence:['All','Loop','Once','On change'],group:['All','Time','Shares','Places','Signals','Venue']};
+for(const [key,choices] of Object.entries(filters)){
+ const used=new Set(catalog.map(card=>card[key]));
+ filters[key]=['All',...new Set([...choices.filter(label=>used.has(label)),...used])];
+}
 function filter(group){
  const key=$('#dimension').value;
  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)));
