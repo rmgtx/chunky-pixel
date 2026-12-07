@@ -1,0 +1,33 @@
+{
+  "name": "chunky-pixel",
+  "version": "0.1.0",
+  "description": "Story-led dashboard cards in whole dots and projected 3D.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/chunky.css",
+    "./tokens": "./tokens/chunky.tokens.json",
+    "./resolved": "./tokens/resolved.json",
+    "./stories": "./stories.json"
+  },
+  "files": [
+    "dist",
+    "tokens",
+    "stories.json",
+    "DESIGN.md",
+    "docs/api.md"
+  ],
+  "scripts": {
+    "build": "node scripts/tokens.mjs && node scripts/build.mjs",
+    "check": "node scripts/tokens.mjs --check && node scripts/build.mjs --check",
+    "test": "npm run check && node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/starter.mjs"
+  }
+}

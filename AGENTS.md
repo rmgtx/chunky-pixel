@@ -1,0 +1,23 @@
+# Chunky Pixel
+
+Use this repo to build dashboard cards in whole dots or true projected 3D. Read [DESIGN.md](DESIGN.md) for visual intent. Start with the question the reader must answer. Use the smallest relevant slice of the system.
+
+## Find what to reuse
+
+- Run `node scripts/find.mjs --binding data` or filter by `--style 3D`, `--story Paths`, `--cadence Once` or `--group Venue`. Use `--id arch` to get the full contract and samples. The source is [stories.json](stories.json).
+- Use [docs/api.md](docs/api.md) and [src/starter.js](src/starter.js) for real data. Bind only supported inputs. A study has fixed geometry. Never relabel a study as a live metric.
+- Look up roles in [tokens/resolved.json](tokens/resolved.json). In CSS use the corresponding `--cp-*` variables from [dist/chunky.css](dist/chunky.css). Edit [tokens/chunky.tokens.json](tokens/chunky.tokens.json) to change a role. Read [docs/tokens.md](docs/tokens.md) for aliases and scope.
+- Use [docs/design.md](docs/design.md) to choose a mark and its meaning. Open [examples/gallery/index.html](examples/gallery/index.html) for all variants. For a full dashboard inspect [examples/venue/README.md](examples/venue/README.md) or [examples/solar/index.html](examples/solar/index.html).
+
+## Preserve the character
+
+Sunrise, Referral source and Final 15 minutes are the flat references. Use big whole circles, visible gaps and a faint unused grid. Fine dots need projected geometry or a secondary job. Never slice a mark to flatten a boundary. Identify the unit and denominator in text. Missing and zero differ.
+
+Explain what the motion teaches. Choose a loop, a single reveal or a change highlight. Never add play, pause, replay, a motion toggle or a decorative orbit. Honor reduced motion and keep data readable in the settled frame. Use keyboard-accessible controls and visible focus.
+
+## Change and verify
+
+1. Edit the sources under `src/`, the catalog and tokens. Edit the prose for DESIGN.md in `src/design.md`. Do not hand-edit `dist/`, token outputs or the bundled gallery and starter.
+2. Run `npm run build` and `npm test` with Node 22.13+ from the root. For venue, token CSS or shared artwork changes, also run the [venue rebuild and checks](examples/venue/README.md#rebuild).
+3. For visual work run the [browser checks](README.md#verification) and inspect desktop, phone and reduced motion. Confirm a still frame gives the same answer. Include generated files with their sources.
+4. Keep examples fictional, local and reproducible. Exclude production exports, identifiers, credentials and absolute host paths. Do not publish packages or deploy examples as part of a design edit.

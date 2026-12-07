@@ -1,0 +1,1462 @@
+{
+  "$description": "Chunky Pixel. Foundations, shared roles, card and chart decisions, and scoped study values.",
+  "palette": {
+    "white": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Base white in sRGB."
+    },
+    "fog": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.94509804,
+          0.94509804,
+          0.93333333
+        ],
+        "hex": "#f1f1ee"
+      },
+      "$description": "Base fog in sRGB."
+    },
+    "ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1254902,
+          0.12941176,
+          0.11764706
+        ],
+        "hex": "#20211e"
+      },
+      "$description": "Base ink in sRGB."
+    },
+    "ash": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.39607843,
+          0.40784314,
+          0.38431373
+        ],
+        "hex": "#656862"
+      },
+      "$description": "Base ash in sRGB."
+    },
+    "stone": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.89411765,
+          0.89803922,
+          0.8745098
+        ],
+        "hex": "#e4e5df"
+      },
+      "$description": "Base stone in sRGB."
+    },
+    "persimmon": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.96862745,
+          0.35294118,
+          0.14117647
+        ],
+        "hex": "#f75a24"
+      },
+      "$description": "Base persimmon in sRGB."
+    },
+    "rust": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.65882353,
+          0.21960784,
+          0.06666667
+        ],
+        "hex": "#a83811"
+      },
+      "$description": "Base rust in sRGB."
+    },
+    "clay": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.64313725,
+          0.21568627,
+          0.05882353
+        ],
+        "hex": "#a4370f"
+      },
+      "$description": "Base clay in sRGB."
+    },
+    "graphite": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1254902,
+          0.12941176,
+          0.12156863
+        ],
+        "hex": "#20211f"
+      },
+      "$description": "Base graphite in sRGB."
+    },
+    "mist": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.87058824,
+          0.8745098,
+          0.85882353
+        ],
+        "hex": "#dedfdb"
+      },
+      "$description": "Base mist in sRGB."
+    },
+    "trace": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.90980392,
+          0.91372549,
+          0.89803922
+        ],
+        "hex": "#e8e9e5"
+      },
+      "$description": "Base trace in sRGB."
+    },
+    "amber": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.70588235,
+          0.32156863
+        ],
+        "hex": "#ffb452"
+      },
+      "$description": "Base amber in sRGB."
+    },
+    "midnight": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.09019608,
+          0.11764706,
+          0.12941176
+        ],
+        "hex": "#171e21"
+      },
+      "$description": "Base midnight in sRGB."
+    },
+    "ivory": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.99215686,
+          0.98039216
+        ],
+        "hex": "#fffdfa"
+      },
+      "$description": "Base ivory in sRGB."
+    },
+    "silver": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.74509804,
+          0.76862745,
+          0.76078431
+        ],
+        "hex": "#bec4c2"
+      },
+      "$description": "Base silver in sRGB."
+    },
+    "slate": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.21568627,
+          0.25098039,
+          0.25882353
+        ],
+        "hex": "#374042"
+      },
+      "$description": "Base slate in sRGB."
+    },
+    "twilight": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.20784314,
+          0.25098039,
+          0.26666667
+        ],
+        "hex": "#354044"
+      },
+      "$description": "Base twilight in sRGB."
+    },
+    "peach": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.77254902,
+          0.61568627
+        ],
+        "hex": "#ffc59d"
+      },
+      "$description": "Base peach in sRGB."
+    },
+    "gold": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.89411765,
+          0.65490196
+        ],
+        "hex": "#ffe4a7"
+      },
+      "$description": "Base gold in sRGB."
+    }
+  },
+  "space": {
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "2 px spacing step."
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "3 px spacing step."
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "4 px spacing step."
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "6 px spacing step."
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "8 px spacing step."
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "10 px spacing step."
+    },
+    "11": {
+      "$type": "dimension",
+      "$value": {
+        "value": 11,
+        "unit": "px"
+      },
+      "$description": "11 px spacing step."
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "12 px spacing step."
+    },
+    "13": {
+      "$type": "dimension",
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      },
+      "$description": "13 px spacing step."
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "14 px spacing step."
+    },
+    "15": {
+      "$type": "dimension",
+      "$value": {
+        "value": 15,
+        "unit": "px"
+      },
+      "$description": "15 px spacing step."
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "16 px spacing step."
+    },
+    "17": {
+      "$type": "dimension",
+      "$value": {
+        "value": 17,
+        "unit": "px"
+      },
+      "$description": "17 px spacing step."
+    },
+    "18": {
+      "$type": "dimension",
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "18 px spacing step."
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "20 px spacing step."
+    },
+    "22": {
+      "$type": "dimension",
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "22 px spacing step."
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "24 px spacing step."
+    },
+    "28": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "28 px spacing step."
+    },
+    "30": {
+      "$type": "dimension",
+      "$value": {
+        "value": 30,
+        "unit": "px"
+      },
+      "$description": "30 px spacing step."
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "32 px spacing step."
+    },
+    "36": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "36 px spacing step."
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "40 px spacing step."
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "48 px spacing step."
+    }
+  },
+  "color": {
+    "page": {
+      "$type": "color",
+      "$value": "{palette.fog}",
+      "$description": "Canvas behind light cards."
+    },
+    "paper": {
+      "$type": "color",
+      "$value": "{palette.white}",
+      "$description": "Light panel and selected control."
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{palette.ink}",
+      "$description": "Primary text and numbers on light surfaces."
+    },
+    "sub": {
+      "$type": "color",
+      "$value": "{palette.ash}",
+      "$description": "Metadata, support text and secondary captions."
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{palette.stone}",
+      "$description": "Separators and inactive segmented rails."
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{palette.persimmon}",
+      "$description": "Selected marks and illustration accents. Pair with shape or text."
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{palette.rust}",
+      "$description": "Keyboard focus outline on light surfaces."
+    },
+    "link-hover": {
+      "$type": "color",
+      "$value": "{palette.clay}",
+      "$description": "Link hover on paper."
+    }
+  },
+  "night": {
+    "paper": {
+      "$type": "color",
+      "$value": "{palette.midnight}",
+      "$description": "Stage and lunar surfaces."
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{palette.ivory}",
+      "$description": "Primary night text."
+    },
+    "sub": {
+      "$type": "color",
+      "$value": "{palette.silver}",
+      "$description": "Supporting night text."
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{palette.slate}",
+      "$description": "Night dividers."
+    },
+    "grid": {
+      "$type": "color",
+      "$value": "{palette.twilight}",
+      "$description": "Quiet dots in the dark field."
+    },
+    "light": {
+      "$type": "color",
+      "$value": "{palette.gold}",
+      "$description": "Stage lights on a dark field."
+    }
+  },
+  "chart": {
+    "ink": {
+      "$type": "color",
+      "$value": "{palette.graphite}",
+      "$description": "Dark endpoint or secondary silhouette."
+    },
+    "inactive": {
+      "$type": "color",
+      "$value": "{palette.mist}",
+      "$description": "Unselected quantitative marks."
+    },
+    "grid": {
+      "$type": "color",
+      "$value": "{palette.trace}",
+      "$description": "Background marks with no quantitative weight."
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": "{palette.amber}",
+      "$description": "Temporary emphasis on the active path."
+    },
+    "echo": {
+      "$type": "color",
+      "$value": "{palette.peach}",
+      "$description": "Light reflected from an illustrated orange subject."
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.accent}",
+      "$description": "The selected series, region or pictogram."
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      },
+      "$description": "Logical card artboard width."
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 194,
+        "unit": "px"
+      },
+      "$description": "Logical card artboard height."
+    },
+    "pitch": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "Center spacing for flat illustrations."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4.3,
+        "unit": "px"
+      },
+      "$description": "Primary flat dot radius. Keep neighboring marks separate."
+    },
+    "trace-radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.35,
+        "unit": "px"
+      },
+      "$description": "Background dot radius at the default pitch."
+    }
+  },
+  "layout": {
+    "max-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1176,
+        "unit": "px"
+      },
+      "$description": "Desktop gallery maximum width."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.18}",
+      "$description": "Desktop gallery gutter."
+    },
+    "compact-gap": {
+      "$type": "dimension",
+      "$value": "{space.13}",
+      "$description": "Narrow gallery gutter."
+    },
+    "two-columns": {
+      "$type": "dimension",
+      "$value": {
+        "value": 800,
+        "unit": "px"
+      },
+      "$description": "Maximum width of the two-column gallery."
+    },
+    "one-column": {
+      "$type": "dimension",
+      "$value": {
+        "value": 520,
+        "unit": "px"
+      },
+      "$description": "Maximum width of the single-column gallery."
+    }
+  },
+  "card": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{space.24}",
+      "$description": "Outer corner radius."
+    },
+    "compact-radius": {
+      "$type": "dimension",
+      "$value": "{space.20}",
+      "$description": "Small-screen corner radius."
+    },
+    "inset": {
+      "$type": "dimension",
+      "$value": "{space.14}",
+      "$description": "Resting artwork inset."
+    },
+    "bottom": {
+      "$type": "dimension",
+      "$value": "{space.22}",
+      "$description": "Space after the footer."
+    },
+    "copy-top": {
+      "$type": "dimension",
+      "$value": "{space.17}",
+      "$description": "Space before the card title."
+    },
+    "copy-side": {
+      "$type": "dimension",
+      "$value": "{space.11}",
+      "$description": "Extra inset for the caption."
+    },
+    "legend-gap": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "Space above the legend rule."
+    },
+    "hover-lift": {
+      "$type": "dimension",
+      "$value": "{space.3}",
+      "$description": "Distance a hovered card rises."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.13333333,
+              0.10980392,
+              0.05490196
+            ],
+            "hex": "#221c0e",
+            "alpha": 0.01568627
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 4,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.14117647,
+              0.14117647,
+              0.05098039
+            ],
+            "hex": "#24240d",
+            "alpha": 0.1254902
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 20,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -16,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Default paper surface."
+    },
+    "hover-shadow": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.09019608,
+              0.09803922,
+              0.07058824
+            ],
+            "hex": "#171912",
+            "alpha": 0.01568627
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 3,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 5,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.09019608,
+              0.09803922,
+              0.07058824
+            ],
+            "hex": "#171912",
+            "alpha": 0.20784314
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 14,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -17,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Raised interactive card."
+    }
+  },
+  "control": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Corner radius of each choice."
+    },
+    "track-radius": {
+      "$type": "dimension",
+      "$value": "{space.15}",
+      "$description": "Outer segmented-control radius."
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 37,
+        "unit": "px"
+      },
+      "$description": "Minimum desktop segment height."
+    },
+    "touch-height": {
+      "$type": "dimension",
+      "$value": "{space.40}",
+      "$description": "Phone segment height."
+    },
+    "outline": {
+      "$type": "dimension",
+      "$value": "{space.3}",
+      "$description": "Focus stroke and offset."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.09411765,
+            0.10196078,
+            0.07058824
+          ],
+          "hex": "#181a12",
+          "alpha": 0.04705882
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 4,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Selected segment."
+    }
+  },
+  "dialog": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 29,
+        "unit": "px"
+      },
+      "$description": "Outer inspector radius."
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 890,
+        "unit": "px"
+      },
+      "$description": "Maximum inspector width."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.30}",
+      "$description": "Inspector column spacing."
+    }
+  },
+  "solar": {
+    "shadow": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.17647059,
+              0.16470588,
+              0.13333333
+            ],
+            "hex": "#2d2a22",
+            "alpha": 0.01568627
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 4,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.14509804,
+              0.14117647,
+              0.10588235
+            ],
+            "hex": "#25241b",
+            "alpha": 0.06666667
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 7,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 14,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -10,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.10196078,
+              0.10588235,
+              0.08235294
+            ],
+            "hex": "#1a1b15",
+            "alpha": 0.02352941
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          },
+          "inset": true
+        }
+      ],
+      "$description": "Solar panel."
+    },
+    "page": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9372549,
+          0.9372549,
+          0.92941176
+        ],
+        "hex": "#efefed"
+      },
+      "$description": "Solar study page."
+    },
+    "ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.10588235,
+          0.10980392,
+          0.10588235
+        ],
+        "hex": "#1b1c1b"
+      },
+      "$description": "Solar study ink."
+    },
+    "sub": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.39215686,
+          0.39607843,
+          0.38039216
+        ],
+        "hex": "#646561"
+      },
+      "$description": "Solar study sub."
+    },
+    "grid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.90588235,
+          0.90980392,
+          0.89803922
+        ],
+        "hex": "#e7e8e5"
+      },
+      "$description": "Solar study grid."
+    },
+    "accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.96470588,
+          0.36078431,
+          0.1372549
+        ],
+        "hex": "#f65c23"
+      },
+      "$description": "Solar study accent."
+    },
+    "focus": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.58039216,
+          0.23921569,
+          0.10588235
+        ],
+        "hex": "#943d1b"
+      },
+      "$description": "Solar study focus."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 23,
+        "unit": "px"
+      },
+      "$description": "Solar radius."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "Solar gap."
+    },
+    "inset": {
+      "$type": "dimension",
+      "$value": "{space.24}",
+      "$description": "Solar inset."
+    },
+    "paper": {
+      "$type": "color",
+      "$value": "{color.paper}",
+      "$description": "Solar paper."
+    }
+  },
+  "desk": {
+    "shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.19607843,
+            0.14901961,
+            0.04313725
+          ],
+          "hex": "#32260b",
+          "alpha": 0.04705882
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 3,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 5,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -4,
+          "unit": "px"
+        }
+      },
+      "$description": "Operational panel."
+    },
+    "page": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.95294118,
+          0.95294118,
+          0.9372549
+        ],
+        "hex": "#f3f3ef"
+      },
+      "$description": "Ticket desk page."
+    },
+    "sub": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4,
+          0.41176471,
+          0.38823529
+        ],
+        "hex": "#666963"
+      },
+      "$description": "Ticket desk sub."
+    },
+    "line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.90588235,
+          0.90588235,
+          0.88235294
+        ],
+        "hex": "#e7e7e1"
+      },
+      "$description": "Ticket desk line."
+    },
+    "focus": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.63921569,
+          0.25098039,
+          0.08627451
+        ],
+        "hex": "#a34016"
+      },
+      "$description": "Ticket desk focus."
+    },
+    "grid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.90588235,
+          0.90588235,
+          0.88627451
+        ],
+        "hex": "#e7e7e2"
+      },
+      "$description": "Ticket desk grid."
+    },
+    "rail": {
+      "$type": "dimension",
+      "$value": {
+        "value": 228,
+        "unit": "px"
+      },
+      "$description": "Desk rail."
+    },
+    "inset-min": {
+      "$type": "dimension",
+      "$value": "{space.20}",
+      "$description": "Desk inset min."
+    },
+    "inset-max": {
+      "$type": "dimension",
+      "$value": "{space.32}",
+      "$description": "Desk inset max."
+    },
+    "trace-radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.42,
+        "unit": "px"
+      },
+      "$description": "Desk trace radius."
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{color.ink}",
+      "$description": "Desk ink."
+    },
+    "paper": {
+      "$type": "color",
+      "$value": "{color.paper}",
+      "$description": "Desk paper."
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.accent}",
+      "$description": "Desk accent."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{card.radius}",
+      "$description": "Desk radius."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{layout.gap}",
+      "$description": "Desk gap."
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0.72,
+        0.19,
+        1
+      ],
+      "$description": "Ticket desk interaction easing."
+    }
+  },
+  "type": {
+    "family": {
+      "$type": "fontFamily",
+      "$value": [
+        "Helvetica Neue",
+        "Helvetica",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "System sans stack. Enable tabular figures for measurements."
+    },
+    "body": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Default interface size."
+    },
+    "label": {
+      "$type": "dimension",
+      "$value": {
+        "value": 17,
+        "unit": "px"
+      },
+      "$description": "Card title."
+    },
+    "caption": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Value suffixes and desktop navigation."
+    },
+    "legend": {
+      "$type": "dimension",
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      },
+      "$description": "Card footer and technical captions."
+    },
+    "reading": {
+      "$type": "dimension",
+      "$value": {
+        "value": 54,
+        "unit": "px"
+      },
+      "$description": "Upper bound for a large reading."
+    },
+    "reading-min": {
+      "$type": "dimension",
+      "$value": {
+        "value": 39,
+        "unit": "px"
+      },
+      "$description": "Lower bound of the desktop fluid reading."
+    },
+    "reading-phone": {
+      "$type": "dimension",
+      "$value": {
+        "value": 45,
+        "unit": "px"
+      },
+      "$description": "Single-column reading."
+    },
+    "heading": {
+      "$type": "dimension",
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      },
+      "$description": "Upper bound for the gallery title."
+    },
+    "prompt": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Detail question."
+    },
+    "notes": {
+      "$type": "dimension",
+      "$value": {
+        "value": 15,
+        "unit": "px"
+      },
+      "$description": "Detail body copy."
+    },
+    "regular": {
+      "$type": "fontWeight",
+      "$value": 400,
+      "$description": "Body text."
+    },
+    "medium": {
+      "$type": "fontWeight",
+      "$value": 500,
+      "$description": "Titles and exact readings."
+    },
+    "emphasis": {
+      "$type": "fontWeight",
+      "$value": 550,
+      "$description": "Small emphasized headings."
+    },
+    "body-leading": {
+      "$type": "number",
+      "$value": 1.42,
+      "$description": "Body line-height multiplier."
+    },
+    "reading-leading": {
+      "$type": "number",
+      "$value": 1.09,
+      "$description": "Reading line-height multiplier."
+    },
+    "body-tracking": {
+      "$type": "number",
+      "$value": -0.016,
+      "$description": "Relative body spacing in em. Multiply by 1em."
+    },
+    "reading-tracking": {
+      "$type": "number",
+      "$value": -0.058,
+      "$description": "Relative reading spacing in em. Multiply by 1em."
+    },
+    "label-tracking": {
+      "$type": "number",
+      "$value": -0.029,
+      "$description": "Relative label spacing in em. Multiply by 1em."
+    }
+  },
+  "motion": {
+    "ease": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.18,
+        0.75,
+        0.2,
+        1
+      ],
+      "$description": "Gallery hover and inspector easing."
+    },
+    "hover": {
+      "$type": "duration",
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "Button and card hover."
+    },
+    "dialog": {
+      "$type": "duration",
+      "$value": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "$description": "Open an inspector."
+    },
+    "settle": {
+      "$type": "duration",
+      "$value": {
+        "value": 2250,
+        "unit": "ms"
+      },
+      "$description": "Rendering budget for one-time gallery scenes."
+    },
+    "change": {
+      "$type": "duration",
+      "$value": {
+        "value": 850,
+        "unit": "ms"
+      },
+      "$description": "Rendering budget for a comparison transition."
+    },
+    "sunrise": {
+      "$type": "duration",
+      "$value": {
+        "value": 10000,
+        "unit": "ms"
+      },
+      "$description": "Gallery sunrise loop."
+    },
+    "trail": {
+      "$type": "duration",
+      "$value": {
+        "value": 7600,
+        "unit": "ms"
+      },
+      "$description": "Mountain ascent and return."
+    },
+    "curtain": {
+      "$type": "duration",
+      "$value": {
+        "value": 7600,
+        "unit": "ms"
+      },
+      "$description": "Curtain-up loop."
+    },
+    "conversation": {
+      "$type": "duration",
+      "$value": {
+        "value": 4200,
+        "unit": "ms"
+      },
+      "$description": "Gallery conversation cycle."
+    },
+    "arch": {
+      "$type": "duration",
+      "$value": {
+        "value": 6000,
+        "unit": "ms"
+      },
+      "$description": "Gallery arrival sweep."
+    },
+    "skyline": {
+      "$type": "duration",
+      "$value": {
+        "value": 19200,
+        "unit": "ms"
+      },
+      "$description": "Desk sky and lighting cycle."
+    },
+    "seating": {
+      "$type": "duration",
+      "$value": {
+        "value": 9600,
+        "unit": "ms"
+      },
+      "$description": "Desk seating scene."
+    },
+    "audience": {
+      "$type": "duration",
+      "$value": {
+        "value": 5000,
+        "unit": "ms"
+      },
+      "$description": "Audience pictogram cycle."
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Use [AGENTS.md](../AGENTS.md) for this repository's change and test workflow and [DESIGN.md](../DESIGN.md) for the visual rules. Find a supported story in [stories.json](../stories.json) before drawing a new one. Keep examples synthetic. Regenerate derived files from source and run `npm test`.

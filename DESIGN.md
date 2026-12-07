@@ -1,0 +1,94 @@
+---
+version: alpha
+name: Chunky Pixel
+description: Dashboard stories in whole dots and projected 3D.
+colors:
+  page: "#f1f1ee"
+  paper: "#ffffff"
+  ink: "#20211e"
+  sub: "#656862"
+  line: "#e4e5df"
+  accent: "#f75a24"
+  focus: "#a83811"
+  night-paper: "#171e21"
+  night-ink: "#fffdfa"
+  night-sub: "#bec4c2"
+typography:
+  body:
+    fontFamily: "Helvetica Neue"
+    fontSize: 16px
+    fontWeight: 400
+  label:
+    fontFamily: "Helvetica Neue"
+    fontSize: 17px
+    fontWeight: 500
+  reading:
+    fontFamily: "Helvetica Neue"
+    fontSize: 54px
+    fontWeight: 500
+  caption:
+    fontFamily: "Helvetica Neue"
+    fontSize: 14px
+    fontWeight: 400
+rounded:
+  card: 24px
+  control: 12px
+  dialog: 29px
+spacing:
+  gutter: 18px
+  inset: 14px
+  pitch: 10px
+motion:
+  hover:
+    duration: 200ms
+    timingFunction: "cubic-bezier(0.18, 0.75, 0.2, 1)"
+  dialog:
+    duration: 250ms
+    timingFunction: "cubic-bezier(0.18, 0.75, 0.2, 1)"
+components:
+  story-card:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.inset}"
+---
+
+## Overview
+
+Chunky Pixel pairs an exact reading with a recognizable action. A clock sits below the rising sun. A reply follows a message. An arrival rush occupies a fixed span of an arch. These are the three reference cards. See [the full selection guide](docs/design.md) for the 3D studies and analytical tradeoffs.
+
+## Colors
+
+Use paper on a fog-colored page. Set readings in ink and supporting text in secondary ink. Persimmon marks a selection or the subject of a scene. Use a label, position or shape as a second cue. Reserve night paper for settings where light describes a space, such as a stage. Orange on white is an accent, unsuitable for small text.
+
+## Typography
+
+Use Helvetica Neue with system sans fallbacks. Align tabular figures on the baseline. Put the label over the answer and the denominator or unit beside it. Allow a wrap before shortening an exact value. Dotted numerals belong to distinctive readings such as the solar clock.
+
+## Layout
+
+Compose an overview from complementary questions. Put the most important reading first. Use at most three gallery columns, two at 800 px and one at 520 px. Keep captions aligned and clear of artwork. Pair overviews with accessible details and a table whenever a decision needs exact comparisons.
+
+## Elevation & Depth
+
+White cards have a short contact shadow and a broad, faint shadow. Give a physical subject a projection, shared camera, foreshortening and occlusion. Keep dim dots along the edge of a shadow or receding ground. A hollow seat is data. A small point in the surrounding grid is texture.
+
+## Shapes
+
+Keep every dot whole, including the last mark in a count. Flat artwork uses a 360 × 194 canvas, about 8.6 px foreground dots at a 10 px pitch, and 2.7 px background dots. Fine points belong to projected surfaces, background texture and secondary details. Preserve breathing room at the largest animated radius.
+
+## Components
+
+The story card is a figure with a canvas and a visible caption. Use the [catalog](stories.json) to choose by question and inspect the binding. Use [the starter](examples/starter/index.html) to wire shared input. The gallery wraps each preview in a button that opens a keyboard-accessible comparison. Only interactive cards lift on hover.
+
+## Motion
+
+Name the action before animating it. Loop an unfolding scene or a measured period. Guide the eye once to a destination. Emphasize only the difference on change. Do not add playback controls or generic orbiting highlights. Keep the resolved picture readable with reduced motion and suspend offscreen work. Preserve count, denominator and threshold through every frame.
+
+## Do's and Don'ts
+
+- Show the unfilled grid where it helps complete a silhouette. Leave the caption quiet.
+- Never clip a row of dots to give a bar a flat edge. Keep the exact quantity in type.
+- Never turn an unknown value into zero or a fixture into an apparent live reading.
+- Use a precise comparison chart when dot rounding would hide a meaningful difference.
+- Edit [the token source](tokens/chunky.tokens.json) and [this design guidance](src/design.md), then run `npm run build`. The front matter is generated from the [resolved values](tokens/resolved.json).

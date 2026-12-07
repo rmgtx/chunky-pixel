@@ -1,0 +1,97 @@
+'use client';
+import {useEffect,useState,useRef} from 'react';
+import {ArrowLeft,ChartNoAxesCombined,CalendarDays,ChevronDown,ChevronRight,CircleHelp,Download,LayoutGrid,ScanLine,Tickets,UsersRound} from 'lucide-react';
+import {showDayLong,num,stamp,calendarDay} from '../format';
+import type {Dashboard} from '../fixture';
+import {Mark} from './Mural';
+import {Report,Arrivals,Lineup,daysOf} from './Report';
+import Bookings from './Bookings';
+import Audience from './Audience';
+import PerformanceView from './Performance';
+
+const nav=[
+ ['overview','Overview',LayoutGrid],['bookings','Bookings',ChartNoAxesCombined],['audience','Audience',UsersRound],['shows','Shows',Tickets],['check-ins','Arrivals',ScanLine]
+] as const;
+const glossary=[
+ ['Tickets and seats','Every number here comes from a fictional festival with twelve performances. Reservations count all tickets in each order. Each order belongs to one performance.'],
+ ['Check-ins','Every arriving ticket counts once. In this example each group arrives together or stays home. Repeat entries would be separate.'],
+ ['Turnout','Turnout divides check-ins by eligible tickets. The largest cluster represents the show with the most check-ins in view. Choose a performance to see one dot per ticket. Seat positions are illustrative.'],
+ ['Booking dates','Booking pace groups tickets by their booking day in Central time. Saved updates show how many tickets had been reserved at each point.'],
+ ['Audience','Each buyer gives one answer per question. Ticket and arrival views apply that answer to the whole order. Unknown answers stay in the denominator. A language request covers one ticket in the group.'],
+ ['Arrivals','Read the arch from earlier arrivals on the left to later arrivals on the right. Orange dots show the selected interval’s rounded share. Use the interval selector for exact counts. Each audience dot below the curtain represents one percentage point. Orange shows the share scanned before the scheduled start. Times are relative to the scheduled start. “Start” covers the first 15 minutes. “Early” includes first scans more than 45 minutes before the show, and “Late” starts 30 minutes after it.']
+];
+const label=(s:string)=>nav.find(n=>n[0]===s)?.[1]??'Overview';
+type Route={section:string;show:string;night:string};
+function read():Route{
+ const url=new URL(location.href),hash=url.hash.slice(1);
+ const section=nav.some(n=>n[0]===hash)?hash:hash==='guide'?'guide':'overview';
+ return {section,show:url.searchParams.get('show')??'',night:url.searchParams.get('night')??''};
+}
+export default function Studio({data}:{data:Dashboard}){
+ const [route,setRoute]=useState<Route>({section:'overview',show:'',night:''});
+ const [expanded,expand]=useState(''),content=useRef<HTMLElement>(null);
+ const list=data.shows;
+ const days=daysOf(list),chosen=list.find(p=>p.id===route.show||p.ids.includes(route.show));
+ const {section}=route,scoped=['overview','shows','check-ins'].includes(section);
+ const night=days.includes(route.night)&&scoped?route.night:'';
+ const subset=night?list.filter(p=>p.date===night):list;
+ useEffect(()=>{
+   const load=()=>{
+     const next=read();
+     next.show=window.history.state?.show??next.show;
+     next.night=window.history.state?.night??next.night;
+     setRoute(next);
+   };load();
+   window.addEventListener('hashchange',load);window.addEventListener('popstate',load);
+   return ()=>{window.removeEventListener('hashchange',load);window.removeEventListener('popstate',load)};
+ },[]);
+ const pageTitle=(chosen?showDayLong(chosen.date)+' · '+chosen.time:label(section))+' · Ticket Desk · Fictional data';
+ useEffect(()=>{window.scrollTo(0,0);document.title=pageTitle},[section,chosen?.id,pageTitle]);
+ function go(next:string,show='',day=route.night,replace=false){
+   window.history[replace?'replaceState':'pushState']({show,night:day},'','#'+next);
+   setRoute({section:next,show,night:day});
+   if(next!==section||show!==route.show)content.current?.focus({preventScroll:true});
+ }
+ const open=(id:string)=>go(section,id,route.night,!!chosen);
+ const stats={data,list:subset,open},common={data,list,history:data.history,open};
+ const csv='data:text/csv;charset=utf-8,'+encodeURIComponent([
+   ['Day','Date','Time','Type','Issued','Capacity','Remaining','Snapshot'],
+   ...data.shows.map(s=>[s.day,s.date,s.time,'GA',s.issued,s.capacity,Math.max(0,s.capacity-s.issued),data.updatedAt])
+ ].map(row=>row.join(',')).join('\r\n'));
+ const year=days[0]?.slice(0,4)??'';
+ const dates=days.length?calendarDay(days[0])+' – '+calendarDay(days[days.length-1])+', '+year:'No scheduled shows';
+ return <div className="td-root" onClick={e=>{
+  const a=(e.target as Element).closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();const target=a.getAttribute('href')!.slice(1);go(target,'',target==='audience'||target==='bookings'?'':route.night);if(target===section)window.scrollTo(0,0);
+ }}>
+   <aside className="td-rail">
+    <a href="#overview" className="td-brand"><Mark/><span>Ticket Desk<small>Winter Festival · Fictional data</small></span></a>
+    <nav aria-label="Ticket Desk">{nav.map(([id,text,Icon])=><a key={id} href={'#'+id} aria-current={(chosen?'shows':section)===id?'page':undefined}><Icon/>{text}</a>)}</nav>
+    <div className="td-dates"><h2>Show nights</h2>
+     {days.map(d=>{const shows=list.filter(p=>p.date===d);return <div key={d}>
+       <button aria-expanded={expanded===d} onClick={()=>expand(expanded===d?'':d)}><span>{shows[0].day}, {calendarDay(d)}</span><ChevronRight/></button>
+       {expanded===d&&<div className="td-slots">{shows.map(p=><button key={p.id} onClick={()=>open(p.id)}>{p.time}<small>{p.arrived==null?p.phase:num(p.arrived)+' in'}</small></button>)}</div>}
+     </div>})}
+    </div>
+    <div className="td-tools">
+     <a href="#guide" aria-label="Data guide"><CircleHelp/><span>Data guide</span></a>
+     <div className="td-source"><div><b>Fictional data</b><small>{stamp(data.updatedAt)}</small></div></div>
+    </div>
+   </aside>
+   <main className="td-main" ref={content} tabIndex={-1}>
+    <div className="td-view" key={chosen?'single':section}>
+     {chosen?<><button className="td-back" onClick={()=>go(section,'',route.night,true)}><ArrowLeft/>Back to {label(section).toLowerCase()}</button><PerformanceView {...common} show={chosen}/></>:<>
+      <header className="td-title">
+       <div><h1>{section==='overview'?(night?'Night overview':'Season overview'):section==='guide'?'Data guide':label(section)}</h1></div>
+       <div className="td-actions">
+        {scoped&&<label><CalendarDays/><span>{night?showDayLong(night):dates}</span><ChevronDown/><select aria-label="Show night" value={night} onChange={e=>go(section,'',e.target.value,true)}><option value="">All nights</option>{days.map(d=><option key={d} value={d}>{showDayLong(d)}</option>)}</select></label>}
+        {section!=='guide'&&<a download="fictional-reservations.csv" href={csv} aria-label="Export all reservations as CSV" title="Export all reservations as CSV"><Download/><span>Export CSV</span></a>}
+       </div>
+      </header>
+      {section==='overview'?<Report key={night} {...stats}/>:section==='shows'?<Lineup {...stats}/>:section==='bookings'?<Bookings {...common}/>:section==='audience'?<Audience {...common}/>:section==='check-ins'?<Arrivals key={night} {...stats}/>:<div className="surface td-guide">{glossary.map(([title,para])=><section key={title}><h2>{title}</h2><p>{para}</p></section>)}<section><h2>Source</h2><p>Fictional data · {stamp(data.updatedAt)}</p></section></div>}
+     </>}
+    </div>
+    <footer className="td-footer"><span>Winter Festival · Fictional data · {year}</span><span>All times Central</span></footer>
+   </main>
+ </div>
+}

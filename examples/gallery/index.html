@@ -1,0 +1,1437 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<title>Story cards · Chunky Pixel</title>
+<style>
+/* Generated from chunky.tokens.json by scripts/tokens.mjs */
+:root {
+  --cp-card-bottom: var(--cp-space-22);
+  --cp-card-compact-radius: var(--cp-space-20);
+  --cp-card-copy-side: var(--cp-space-11);
+  --cp-card-copy-top: var(--cp-space-17);
+  --cp-card-hover-lift: var(--cp-space-3);
+  --cp-card-hover-shadow: 0px 3px 5px 0px #17191204, 0px 14px 24px -17px #17191235;
+  --cp-card-inset: var(--cp-space-14);
+  --cp-card-legend-gap: var(--cp-space-16);
+  --cp-card-radius: var(--cp-space-24);
+  --cp-card-shadow: 0px 2px 4px 0px #221c0e04, 0px 8px 20px -16px #24240d20;
+  --cp-chart-accent: var(--cp-color-accent);
+  --cp-chart-echo: var(--cp-palette-peach);
+  --cp-chart-grid: var(--cp-palette-trace);
+  --cp-chart-height: 194px;
+  --cp-chart-highlight: var(--cp-palette-amber);
+  --cp-chart-inactive: var(--cp-palette-mist);
+  --cp-chart-ink: var(--cp-palette-graphite);
+  --cp-chart-pitch: var(--cp-space-10);
+  --cp-chart-radius: 4.3px;
+  --cp-chart-trace-radius: 1.35px;
+  --cp-chart-width: 360px;
+  --cp-color-accent: var(--cp-palette-persimmon);
+  --cp-color-focus: var(--cp-palette-rust);
+  --cp-color-ink: var(--cp-palette-ink);
+  --cp-color-line: var(--cp-palette-stone);
+  --cp-color-link-hover: var(--cp-palette-clay);
+  --cp-color-page: var(--cp-palette-fog);
+  --cp-color-paper: var(--cp-palette-white);
+  --cp-color-sub: var(--cp-palette-ash);
+  --cp-control-height: 37px;
+  --cp-control-outline: var(--cp-space-3);
+  --cp-control-radius: var(--cp-space-12);
+  --cp-control-shadow: 0px 1px 4px 0px #181a120c;
+  --cp-control-touch-height: var(--cp-space-40);
+  --cp-control-track-radius: var(--cp-space-15);
+  --cp-desk-accent: var(--cp-color-accent);
+  --cp-desk-ease: cubic-bezier(0.2, 0.72, 0.19, 1);
+  --cp-desk-focus: #a34016;
+  --cp-desk-gap: var(--cp-layout-gap);
+  --cp-desk-grid: #e7e7e2;
+  --cp-desk-ink: var(--cp-color-ink);
+  --cp-desk-inset-max: var(--cp-space-32);
+  --cp-desk-inset-min: var(--cp-space-20);
+  --cp-desk-line: #e7e7e1;
+  --cp-desk-page: #f3f3ef;
+  --cp-desk-paper: var(--cp-color-paper);
+  --cp-desk-radius: var(--cp-card-radius);
+  --cp-desk-rail: 228px;
+  --cp-desk-shadow: 0px 3px 5px -4px #32260b0c;
+  --cp-desk-sub: #666963;
+  --cp-desk-trace-radius: 1.42px;
+  --cp-dialog-gap: var(--cp-space-30);
+  --cp-dialog-radius: 29px;
+  --cp-dialog-width: 890px;
+  --cp-layout-compact-gap: var(--cp-space-13);
+  --cp-layout-gap: var(--cp-space-18);
+  --cp-layout-max-width: 1176px;
+  --cp-layout-one-column: 520px;
+  --cp-layout-two-columns: 800px;
+  --cp-motion-arch: 6000ms;
+  --cp-motion-audience: 5000ms;
+  --cp-motion-change: 850ms;
+  --cp-motion-conversation: 4200ms;
+  --cp-motion-curtain: 7600ms;
+  --cp-motion-dialog: 250ms;
+  --cp-motion-ease: cubic-bezier(0.18, 0.75, 0.2, 1);
+  --cp-motion-hover: 200ms;
+  --cp-motion-seating: 9600ms;
+  --cp-motion-settle: 2250ms;
+  --cp-motion-skyline: 19200ms;
+  --cp-motion-sunrise: 10000ms;
+  --cp-motion-trail: 7600ms;
+  --cp-night-grid: var(--cp-palette-twilight);
+  --cp-night-ink: var(--cp-palette-ivory);
+  --cp-night-light: var(--cp-palette-gold);
+  --cp-night-line: var(--cp-palette-slate);
+  --cp-night-paper: var(--cp-palette-midnight);
+  --cp-night-sub: var(--cp-palette-silver);
+  --cp-palette-amber: #ffb452;
+  --cp-palette-ash: #656862;
+  --cp-palette-clay: #a4370f;
+  --cp-palette-fog: #f1f1ee;
+  --cp-palette-gold: #ffe4a7;
+  --cp-palette-graphite: #20211f;
+  --cp-palette-ink: #20211e;
+  --cp-palette-ivory: #fffdfa;
+  --cp-palette-midnight: #171e21;
+  --cp-palette-mist: #dedfdb;
+  --cp-palette-peach: #ffc59d;
+  --cp-palette-persimmon: #f75a24;
+  --cp-palette-rust: #a83811;
+  --cp-palette-silver: #bec4c2;
+  --cp-palette-slate: #374042;
+  --cp-palette-stone: #e4e5df;
+  --cp-palette-trace: #e8e9e5;
+  --cp-palette-twilight: #354044;
+  --cp-palette-white: #ffffff;
+  --cp-solar-accent: #f65c23;
+  --cp-solar-focus: #943d1b;
+  --cp-solar-gap: var(--cp-space-16);
+  --cp-solar-grid: #e7e8e5;
+  --cp-solar-ink: #1b1c1b;
+  --cp-solar-inset: var(--cp-space-24);
+  --cp-solar-page: #efefed;
+  --cp-solar-paper: var(--cp-color-paper);
+  --cp-solar-radius: 23px;
+  --cp-solar-shadow: 0px 2px 4px 0px #2d2a2204, 0px 7px 14px -10px #25241b11, inset 0px 0px 0px 1px #1a1b1506;
+  --cp-solar-sub: #646561;
+  --cp-space-10: 10px;
+  --cp-space-11: 11px;
+  --cp-space-12: 12px;
+  --cp-space-13: 13px;
+  --cp-space-14: 14px;
+  --cp-space-15: 15px;
+  --cp-space-16: 16px;
+  --cp-space-17: 17px;
+  --cp-space-18: 18px;
+  --cp-space-2: 2px;
+  --cp-space-20: 20px;
+  --cp-space-22: 22px;
+  --cp-space-24: 24px;
+  --cp-space-28: 28px;
+  --cp-space-3: 3px;
+  --cp-space-30: 30px;
+  --cp-space-32: 32px;
+  --cp-space-36: 36px;
+  --cp-space-4: 4px;
+  --cp-space-40: 40px;
+  --cp-space-48: 48px;
+  --cp-space-6: 6px;
+  --cp-space-8: 8px;
+  --cp-type-body: 16px;
+  --cp-type-body-leading: 1.42;
+  --cp-type-body-tracking: -0.016;
+  --cp-type-caption: 14px;
+  --cp-type-emphasis: 550;
+  --cp-type-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cp-type-heading: 60px;
+  --cp-type-label: 17px;
+  --cp-type-label-tracking: -0.029;
+  --cp-type-legend: 13px;
+  --cp-type-medium: 500;
+  --cp-type-notes: 15px;
+  --cp-type-prompt: 24px;
+  --cp-type-reading: 54px;
+  --cp-type-reading-leading: 1.09;
+  --cp-type-reading-min: 39px;
+  --cp-type-reading-phone: 45px;
+  --cp-type-reading-tracking: -0.058;
+  --cp-type-regular: 400;
+}
+.cp-story {
+  background:var(--cp-color-paper);color:var(--cp-color-ink);margin:0;
+  font:var(--cp-type-regular) var(--cp-type-body)/var(--cp-type-body-leading) var(--cp-type-family);
+  font-variant-numeric:tabular-nums;padding:var(--cp-card-inset) var(--cp-card-inset) var(--cp-card-bottom);
+  border-radius:var(--cp-card-radius);box-shadow:var(--cp-card-shadow);container-type:inline-size;
+}
+.cp-story.cp-night { --cp-color-ink:var(--cp-night-ink);--cp-color-paper:var(--cp-night-paper);--cp-color-sub:var(--cp-night-sub) }
+.cp-story canvas {width:100%;height:auto;display:block}
+.cp-story figcaption {padding:var(--cp-card-copy-top) var(--cp-card-copy-side) 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;overflow-wrap:anywhere}
+.cp-story span {width:100%;font-size:var(--cp-type-label);font-weight:var(--cp-type-medium);letter-spacing:calc(var(--cp-type-label-tracking) * 1em)}
+.cp-story strong {font-weight:var(--cp-type-medium);font-size:clamp(30px,14cqi,var(--cp-type-reading));letter-spacing:calc(var(--cp-type-reading-tracking) * 1em);line-height:var(--cp-type-reading-leading)}
+.cp-story small {font-size:var(--cp-type-caption);color:var(--cp-color-sub)}
+
+*{box-sizing:border-box}
+:root{--page:var(--cp-color-page);--ink:var(--cp-color-ink);--sub:var(--cp-color-sub);--paper:var(--cp-color-paper);--accent:var(--cp-color-accent);--line:var(--cp-color-line);--ease:var(--cp-motion-ease)}
+body{margin:0;background:var(--page);color:var(--ink);font:var(--cp-type-body)/1.42 var(--cp-type-family);letter-spacing:-.016em;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,a{font:inherit;letter-spacing:inherit;color:inherit;background:none;text-decoration:none;cursor:pointer;border:0;padding:0}
+button{text-align:inherit}
+button:focus-visible,a:focus-visible{outline:var(--cp-control-outline) solid var(--cp-color-focus);outline-offset:3px}
+button,canvas,svg{display:block}
+h1,h2,h3,strong,p{margin:0;font-weight:500}
+[hidden]{display:none!important}
+main{width:min(var(--cp-layout-max-width),93vw);margin:auto}
+header,nav,.brand,.heading,.filters,.legend,.read,.foot,.tools,.choices{display:flex;align-items:center}
+header,.heading,.legend,.foot,.tools{justify-content:space-between}
+header{padding:23px 0 22px;border-bottom:1px solid #dcdcD5}
+.brand{font-size:18px;line-height:1.1;letter-spacing:-.035em;font-weight:550;gap:11px}
+.brand svg{width:31px;height:31px}
+nav{gap:24px;font-size:14px;font-weight:500}
+nav a,.foot a{display:inline-flex;align-items:center;gap:6px}
+nav svg,.foot svg{width:14px;height:14px}
+nav a:hover,.foot a:hover{color:var(--cp-color-link-hover)}
+.heading{margin:32px 0 24px;gap:18px;flex-wrap:wrap}
+h1{font-size:clamp(39px,4.3vw,60px);letter-spacing:-.064em;line-height:1.12}
+h1 sup{font-size:17px;color:var(--sub);letter-spacing:-.02em;vertical-align:top;display:inline-block;padding:8px 0 0 10px}
+.filters,.choices{padding:4px;gap:2px;background:#e4e5df;border-radius:15px}
+.filters button,.choices button{font-size:14px;color:#575a54;min-height:var(--cp-control-height);padding:0 16px;border-radius:var(--cp-control-radius);font-weight:500;text-align:center;white-space:nowrap}
+.filters button:hover,.choices button:hover{color:var(--ink)}
+.filters [aria-pressed=true],.choices [aria-pressed=true]{color:var(--ink);background:white;box-shadow:var(--cp-control-shadow)}
+#guidance{font-size:15px;color:var(--sub);line-height:1.45;margin:-5px 0 21px 2px}#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cp-layout-gap)}
+.tile,.example{display:block;background:var(--paper);border-radius:var(--cp-card-radius);min-width:0;padding:var(--cp-card-inset) var(--cp-card-inset) var(--cp-card-bottom);position:relative;color:var(--ink);box-shadow:var(--cp-card-shadow)}
+.tile{width:100%;transition:translate var(--cp-motion-hover) var(--ease),box-shadow var(--cp-motion-hover)}
+.tile:hover{translate:0 calc(-1 * var(--cp-card-hover-lift));box-shadow:var(--cp-card-hover-shadow)}
+.night{--paper:var(--cp-night-paper);--ink:var(--cp-night-ink);--sub:var(--cp-night-sub);--line:var(--cp-night-line)}
+canvas{width:100%;height:auto;aspect-ratio:360/194}
+.copy{display:block;padding:var(--cp-card-copy-top) var(--cp-card-copy-side) 0}
+.legend{color:var(--sub);font-size:13px;gap:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:16px;letter-spacing:-.008em}
+.legend svg{width:16px;height:16px;transition:translate var(--cp-motion-hover)}
+.tile:hover .legend svg{translate:2px -2px}
+.title{display:block;font-size:var(--cp-type-label);letter-spacing:-.029em;font-weight:500}
+.read{gap:12px;align-items:baseline;margin-top:4px;flex-wrap:wrap;row-gap:4px}
+.read strong{font-size:clamp(39px,3.75vw,var(--cp-type-reading));letter-spacing:-.058em;line-height:1.09}
+.read small{font-size:14px;color:var(--sub);letter-spacing:-.015em}
+.foot{font-size:13px;gap:15px;color:var(--sub);padding:24px 3px 42px;flex-wrap:wrap}
+dialog{width:min(var(--cp-dialog-width),94vw);padding:24px 28px 30px;background:var(--page);border:none;border-radius:var(--cp-dialog-radius);color:var(--ink);max-height:93dvh;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#11151165;backdrop-filter:blur(5px)}
+.tools{gap:14px;margin-bottom:20px}
+.tools h2{font-size:28px;letter-spacing:-.045em;line-height:1.12}
+#close{display:grid;place-items:center;height:39px;width:39px;border-radius:50%;background:white;flex:none}
+#close svg{width:18px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:var(--cp-dialog-gap);align-items:center}
+.choices{margin-top:15px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.choices button{padding:6px 2px;white-space:normal;font-size:13px}
+.explain h3{font-size:24px;letter-spacing:-.037em;line-height:1.22}
+.explain p{font-weight:400;line-height:1.5;font-size:15px;color:#545751;margin-top:9px}
+.explain h4{font-size:15px;margin:18px 0 -5px;font-weight:550}
+dialog[open]{animation:rise var(--cp-motion-dialog) var(--ease)}
+@keyframes rise{from{opacity:.3;translate:0 10px}}
+@media(max-width:990px){#gallery{gap:13px}.copy{padding:13px 6px 0}.read{gap:5px 9px}.read small{font-size:13px}.tile{padding:12px 11px 16px}.filters button{padding-inline:11px}.read strong{font-size:36px}}
+@media(max-width:800px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.heading{margin:20px 0 16px}.read strong{font-size:42px}.filters{width:100%}.filters button{flex:1}.details{gap:18px}dialog{padding:20px}}
+@media(max-width:650px){.details{grid-template-columns:1fr}.tools h2{font-size:24px}.tools{margin-bottom:14px}.explain h3{font-size:21px}.choices{margin-top:10px}.brand{font-size:15px;gap:6px}.brand svg{width:26px;height:26px}nav{gap:10px;font-size:13px}nav a{gap:2px}.read strong{font-size:36px}.read small{display:block;width:100%}.legend{margin-top:12px;padding-top:11px}.title{font-size:16px}.filters button{padding-inline:4px;font-size:13px}.tile{border-radius:var(--cp-card-compact-radius)}}
+@media(max-width:520px){#gallery{grid-template-columns:1fr}main{width:calc(100% - 28px);max-width:435px}.heading{gap:14px}header{padding:17px 0;flex-wrap:wrap;gap:10px}.brand{font-size:14px}nav svg{display:none}.filters{gap:0;padding:3px}.filters button{min-height:40px;font-size:12px}.tile{padding:13px 14px 19px}.read strong{font-size:45px}.read small{width:auto}.copy{padding-inline:9px}.title{font-size:17px}}
+@media(max-width:370px){.filters{display:grid;grid-template-columns:repeat(3,1fr)}header{gap:10px;flex-wrap:wrap}nav{font-size:12px}.brand{font-size:13px}.filters button{font-size:11px}.read strong{font-size:39px}.read small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.browse,.browse label{display:flex;align-items:center}
+.browse{gap:12px;max-width:100%}
+.browse label{position:relative}
+.browse svg{width:16px;position:absolute;right:0;pointer-events:none}
+select{appearance:none;font:500 14px "Helvetica Neue",Arial,sans-serif;color:var(--ink);letter-spacing:-.02em;cursor:pointer;background:transparent;border:0;padding:10px 17px 10px 2px}
+select:focus-visible{outline:var(--cp-control-outline) solid var(--cp-color-focus);border-radius:6px}
+@media(max-width:800px){.browse{width:100%}.filters{min-width:0}.filters button{padding-inline:4px}}
+@media(max-width:540px){.heading{gap:12px}.browse{display:contents}.browse label{margin-left:auto}.filters{flex-basis:100%}}
+@media(max-width:370px){.filters{display:flex}.filters:has(button:nth-child(6)){display:grid}.filters button{padding-inline:2px}.read{gap:6px}.read strong{font-size:36px}h1{font-size:34px}}
+</style></head><body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 35 35" id="logo" aria-hidden="true"></svg>Chunky Pixel</div><nav><a href="../starter/index.html">Starter</a><a href="../solar/index.html">Solar study</a><a href="../venue/index.html">Ticket Desk</a></nav></header>
+<div class="heading"><h1>Story cards<sup id="count"></sup></h1><div class="browse"><label><select id="dimension" aria-label="Group cards by"><option value="style">Style</option><option value="story">Story</option><option value="cadence">Motion</option><option value="group">Topic</option></select><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label><div class="filters" role="group" aria-label="Filter cards"></div></div></div>
+<p id="guidance" hidden></p>
+<section id="gallery" aria-label="Story card examples"></section>
+<div class="foot"><span>Select a card for its data and design notes. All examples use fictional data.</span><a href="../solar/index.html">See the solar dashboard</a></div>
+</main>
+<dialog id="viewer" aria-labelledby="pattern"><div class="tools"><h2 id="pattern"></h2><button id="close" aria-label="Close example"><svg viewBox="0 0 20 20"><path d="m4 4 12 12M4 16 16 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+<div class="details"><div><div id="sample" class="example"></div><div class="choices" role="group" aria-label="Compare readings"></div></div><div class="explain"></div></div></dialog>
+<script>(() => {
+'use strict';
+// Generated by scripts/build.mjs. Edit stories.json, tokens, and src/.
+const tokens={"card.bottom":"22px","card.compact-radius":"20px","card.copy-side":"11px","card.copy-top":"17px","card.hover-lift":"3px","card.hover-shadow":"0px 3px 5px 0px #17191204, 0px 14px 24px -17px #17191235","card.inset":"14px","card.legend-gap":"16px","card.radius":"24px","card.shadow":"0px 2px 4px 0px #221c0e04, 0px 8px 20px -16px #24240d20","chart.accent":"#f75a24","chart.echo":"#ffc59d","chart.grid":"#e8e9e5","chart.height":"194px","chart.highlight":"#ffb452","chart.inactive":"#dedfdb","chart.ink":"#20211f","chart.pitch":"10px","chart.radius":"4.3px","chart.trace-radius":"1.35px","chart.width":"360px","color.accent":"#f75a24","color.focus":"#a83811","color.ink":"#20211e","color.line":"#e4e5df","color.link-hover":"#a4370f","color.page":"#f1f1ee","color.paper":"#ffffff","color.sub":"#656862","control.height":"37px","control.outline":"3px","control.radius":"12px","control.shadow":"0px 1px 4px 0px #181a120c","control.touch-height":"40px","control.track-radius":"15px","desk.accent":"#f75a24","desk.ease":"cubic-bezier(0.2, 0.72, 0.19, 1)","desk.focus":"#a34016","desk.gap":"18px","desk.grid":"#e7e7e2","desk.ink":"#20211e","desk.inset-max":"32px","desk.inset-min":"20px","desk.line":"#e7e7e1","desk.page":"#f3f3ef","desk.paper":"#ffffff","desk.radius":"24px","desk.rail":"228px","desk.shadow":"0px 3px 5px -4px #32260b0c","desk.sub":"#666963","desk.trace-radius":"1.42px","dialog.gap":"30px","dialog.radius":"29px","dialog.width":"890px","layout.compact-gap":"13px","layout.gap":"18px","layout.max-width":"1176px","layout.one-column":"520px","layout.two-columns":"800px","motion.arch":"6000ms","motion.audience":"5000ms","motion.change":"850ms","motion.conversation":"4200ms","motion.curtain":"7600ms","motion.dialog":"250ms","motion.ease":"cubic-bezier(0.18, 0.75, 0.2, 1)","motion.hover":"200ms","motion.seating":"9600ms","motion.settle":"2250ms","motion.skyline":"19200ms","motion.sunrise":"10000ms","motion.trail":"7600ms","night.grid":"#354044","night.ink":"#fffdfa","night.light":"#ffe4a7","night.line":"#374042","night.paper":"#171e21","night.sub":"#bec4c2","palette.amber":"#ffb452","palette.ash":"#656862","palette.clay":"#a4370f","palette.fog":"#f1f1ee","palette.gold":"#ffe4a7","palette.graphite":"#20211f","palette.ink":"#20211e","palette.ivory":"#fffdfa","palette.midnight":"#171e21","palette.mist":"#dedfdb","palette.peach":"#ffc59d","palette.persimmon":"#f75a24","palette.rust":"#a83811","palette.silver":"#bec4c2","palette.slate":"#374042","palette.stone":"#e4e5df","palette.trace":"#e8e9e5","palette.twilight":"#354044","palette.white":"#ffffff","solar.accent":"#f65c23","solar.focus":"#943d1b","solar.gap":"16px","solar.grid":"#e7e8e5","solar.ink":"#1b1c1b","solar.inset":"24px","solar.page":"#efefed","solar.paper":"#ffffff","solar.radius":"23px","solar.shadow":"0px 2px 4px 0px #2d2a2204, 0px 7px 14px -10px #25241b11, inset 0px 0px 0px 1px #1a1b1506","solar.sub":"#646561","space.10":"10px","space.11":"11px","space.12":"12px","space.13":"13px","space.14":"14px","space.15":"15px","space.16":"16px","space.17":"17px","space.18":"18px","space.2":"2px","space.20":"20px","space.22":"22px","space.24":"24px","space.28":"28px","space.3":"3px","space.30":"30px","space.32":"32px","space.36":"36px","space.4":"4px","space.40":"40px","space.48":"48px","space.6":"6px","space.8":"8px","type.body":"16px","type.body-leading":"1.42","type.body-tracking":"-0.016","type.caption":"14px","type.emphasis":"550","type.family":"\"Helvetica Neue\", Helvetica, Arial, sans-serif","type.heading":"60px","type.label":"17px","type.label-tracking":"-0.029","type.legend":"13px","type.medium":"500","type.notes":"15px","type.prompt":"24px","type.reading":"54px","type.reading-leading":"1.09","type.reading-min":"39px","type.reading-phone":"45px","type.reading-tracking":"-0.058","type.regular":"400"};
+const catalog=[{"id":"terrain","group":"Places","title":"Net climb","form":"Mountain trail","question":"How much higher is the finish?","meaning":"The black dot marks the trailhead. The orange ring marks the finish. Net climb is the difference between their elevations, even if the trail dips along the way.","needs":"A terrain model and a route in the same coordinates. Both endpoints use the same elevation reference.","limit":"Use an elevation profile to compare gradients or total uphill effort.","start":0,"dark":false,"style":"3D","story":"Paths","cadence":"Loop","action":"The view turns to separate the ridges as light follows the switchbacks uphill. The trail holds at the summit before the next climb.","source":"src/art/terrain.js","binding":"study","samples":[{"label":"Summit","value":"1,080 m","detail":"6 to 1,086 m"},{"label":"West ridge","value":"705 m","detail":"40 to 745 m"},{"label":"East ridge","value":"635 m","detail":"11 to 646 m"}]},{"id":"venue","group":"Places","title":"Section occupancy","form":"Seating bowl","question":"Which seats are still open?","meaning":"Each section has 150 seats. Orange seats are taken in the selected section. Gray seats are taken elsewhere. A hollow dot marks an open seat.","needs":"A seating plan with a location, section and occupancy status for every seat at one instant. This is a fictional venue.","limit":"Use a table for exact comparisons. General admission data cannot tell you which seats are open.","start":0,"dark":true,"style":"3D","story":"Places","cadence":"Once","action":"The viewpoint pivots toward the selected bank. Light travels from the stage to its back row, revealing the open seats along the way.","source":"src/art/venue.js","binding":"study","samples":[{"label":"Center","value":"88%","detail":"132 of 150 seats"},{"label":"West","value":"74%","detail":"111 of 150 seats"},{"label":"East","value":"62%","detail":"93 of 150 seats"}]},{"id":"turbine","group":"Signals","title":"Rotor speed","form":"Wind turbine","question":"How fast is the rotor turning?","meaning":"The orange blade marks a complete revolution each time it passes the top. All three blades turn together at the selected rate.","needs":"Revolutions per minute, held constant for each sample. Divide 60 by that rate to get seconds per turn.","limit":"Use a time series for changing speed. A power reading needs a separate measurement.","start":0,"dark":false,"style":"3D","story":"Scenes","cadence":"Loop","action":"The blade takes exactly one indicated period to turn. Compare Ridge and Valley to see the difference between a five-second and a seven-and-a-half-second rotation.","source":"src/art/turbine.js","binding":"data","samples":[{"label":"Ridge","value":"12 rpm","detail":"5 s per turn","data":{"rpm":12}},{"label":"Coast","value":"15 rpm","detail":"4 s per turn","data":{"rpm":15}},{"label":"Valley","value":"8 rpm","detail":"7.5 s per turn","data":{"rpm":8}}]},{"id":"swell","group":"Time","title":"Swell period","form":"Wave surface","question":"How far apart are the crests in time?","meaning":"Orange dots follow the high edge of each wave. Pick a fixed spot and watch the interval between crests. The dots on the surface describe shape.","needs":"A wave period in seconds. This idealized repeating swell uses illustrative height and direction.","limit":"Use a buoy trace to inspect individual waves, irregular timing or measured heights.","start":0,"dark":false,"style":"3D","story":"Scenes","cadence":"Loop","action":"A wave advances across the grid. The pattern returns once per measured period, so a longer interval means a slower rhythm.","source":"src/art/ocean.js","binding":"data","samples":[{"label":"Outer reef","value":"6 s","detail":"between crests","data":{"seconds":6}},{"label":"Inlet","value":"4 s","detail":"between crests","data":{"seconds":4}},{"label":"Offshore","value":"8 s","detail":"between crests","data":{"seconds":8}}]},{"id":"storage","group":"Shares","title":"Storage in use","form":"Exploded stack","question":"How many bays are available?","meaning":"Each block represents one bay. Orange blocks are occupied. Pale dotted outlines keep the unoccupied space visible. Each of the three levels holds 20 bays.","needs":"A fixed layout and the occupied or open state of each bay. This example fills a layer before moving up.","limit":"Use a floor plan for picking locations, or a table if a single empty bay would change the decision.","start":0,"dark":false,"style":"3D","story":"Counts","cadence":"Once","action":"The stack separates vertically to expose the upper faces of bays hidden beneath the next level. No inventory moves between levels.","source":"src/art/storage.js","binding":"data","samples":[{"label":"Depot A","value":"37 of 60","detail":"23 open","data":{"used":37}},{"label":"Depot B","value":"52 of 60","detail":"8 open","data":{"used":52}},{"label":"Depot C","value":"19 of 60","detail":"41 open","data":{"used":19}}]},{"id":"moon","group":"Shares","title":"Moon illumination","form":"Lunar phase","question":"How much of the Moon looks bright?","meaning":"The warm surface is sunlit. The dim dots preserve the outline of the Moon in shadow. The percentage describes the illuminated share of the visible disk.","needs":"The fraction illuminated and which side is lit. These examples show three illustrative waxing phases.","limit":"Use a dated calendar to find the next full moon. These phases have no assigned dates.","start":0,"dark":true,"style":"3D","story":"Scenes","cadence":"Once","action":"Light moves across a fixed sphere until the bright area reaches the chosen fraction. Time is compressed to show how the shadow curves.","source":"src/art/moon.js","binding":"data","samples":[{"label":"Gibbous","value":"68%","detail":"waxing gibbous","data":{"fraction":0.68}},{"label":"Crescent","value":"22%","detail":"waxing crescent","data":{"fraction":0.22}},{"label":"Nearly full","value":"94%","detail":"waxing gibbous","data":{"fraction":0.94}}]},{"id":"sun","group":"Time","title":"Sunrise","form":"Horizon","question":"When does the day begin?","meaning":"Use a familiar scene to identify a moment at a glance. The time below it is the reading. The moving sun illustrates sunrise and does not track the current hour.","needs":"A local time, calendar date and time zone. Use a second timestamp if the event can slip.","limit":"Use a timeline when a viewer needs to compare several events or measure the time between them.","start":0,"dark":false,"style":"Flat","story":"Scenes","cadence":"Loop","action":"The sun climbs above the hills and drops behind them again. The clock stays on the selected city’s sunrise.","source":"src/art/shapes.js","binding":"data","samples":[{"label":"Lisbon","value":"07:21","detail":"Lisbon","data":{"time":"07:21","location":"Lisbon"}},{"label":"Austin","value":"07:17","detail":"Austin","data":{"time":"07:17","location":"Austin"}},{"label":"Kyoto","value":"05:41","detail":"Kyoto","data":{"time":"05:41","location":"Kyoto"}}]},{"id":"chat","group":"Signals","title":"Referral source","form":"Pixel portrait","question":"What brought people here?","meaning":"A two-way conversation represents a personal referral. The illustration identifies the answer. The percentage uses all orders in that edition, including unanswered orders.","needs":"A named response, its order count and the number of eligible orders. Here each edition has 1,000 orders.","limit":"Use a recognizable subject when one result deserves attention. Open the full breakdown for comparisons.","start":0,"dark":false,"style":"Flat","story":"Scenes","cadence":"Loop","action":"The dots in the first bubble form a message. The second bubble answers, showing how a recommendation travels.","source":"src/art/shapes.js","binding":"data","samples":[{"label":"Spring","value":"40%","detail":"400 by word of mouth","data":{"referred":400,"total":1000}},{"label":"Summer","value":"37%","detail":"370 by word of mouth","data":{"referred":370,"total":1000}},{"label":"Fall","value":"46%","detail":"460 by word of mouth","data":{"referred":460,"total":1000}}]},{"id":"arch","group":"Venue","title":"Final 15 minutes","form":"Arrival arch","question":"How concentrated was the rush at the doors?","meaning":"The arch reads from earlier on the left to later on the right. Orange marks the share of first scans in the final 15 minutes before the start. The center star is illustrative.","needs":"One verified first scan per ticket, a scheduled start and mutually exclusive time windows. Earlier scans precede the selected window.","limit":"Small intervals can round to zero dots. Keep an interval selector or table for exact counts, as the Ticket Desk does.","start":0,"dark":false,"style":"Flat","story":"Paths","cadence":"Loop","action":"A sweep follows arrival order from early to late. The orange span stays fixed so you can judge the size of the rush.","source":"src/art/shapes.js","binding":"data","samples":[{"label":"Festival","value":"43%","detail":"430 first scans","data":{"earlier":350,"count":430,"total":1000}},{"label":"Matinee","value":"52.5%","detail":"210 first scans","data":{"earlier":120,"count":210,"total":400}},{"label":"Evening","value":"45%","detail":"135 first scans","data":{"earlier":110,"count":135,"total":300}}]},{"id":"curtain","group":"Venue","title":"Before showtime","form":"Curtain up","question":"How many guests were inside when the show began?","meaning":"The audience has 100 dots. Each orange dot represents one rounded percentage point of first scans before showtime. The remaining dots represent scans at or after the start.","needs":"First scans with timestamps and a scheduled start. Each ticket counts once.","limit":"Use the arrival arch to see how close to showtime people arrived.","start":0,"dark":true,"style":"Flat","story":"Scenes","cadence":"Loop","action":"The curtains part at showtime. The house below stays in full view so the split is clear at every frame.","source":"src/art/curtainArt.js","binding":"data","samples":[{"label":"Festival","value":"78%","detail":"780 of 1,000","data":{"before":780,"total":1000}},{"label":"Matinee","value":"82.5%","detail":"330 of 400","data":{"before":330,"total":400}},{"label":"Evening","value":"81.7%","detail":"245 of 300","data":{"before":245,"total":300}}]},{"id":"party","group":"Venue","title":"Tickets per order","form":"Ticket stubs","question":"What size order is most common?","meaning":"Each stub is a ticket in one order. Four is the most common size in this fictional sample of 1,000 orders.","needs":"Count valid tickets in each order. Divide the number of orders of the chosen size by all orders.","limit":"Use a frequency table to compare many sizes. One order can cover several households.","start":0,"dark":false,"style":"Flat","story":"Scenes","cadence":"Loop","action":"Each ticket takes a stamp in turn. The complete order holds long enough to count. A stamp illustrates issuance, never attendance.","source":"src/art/ticketArt.js","binding":"data","samples":[{"label":"Four","value":"4 tickets","detail":"240 orders · 24%","data":{"size":4,"orders":240,"total":1000}},{"label":"Two","value":"2 tickets","detail":"180 orders · 18%","data":{"size":2,"orders":180,"total":1000}},{"label":"Six","value":"6 tickets","detail":"125 orders · 12.5%","data":{"size":6,"orders":125,"total":1000}}]},{"id":"distribution","group":"Shares","title":"Arrival window","form":"Arrival groups","question":"Did most guests arrive in the final 15 minutes?","meaning":"One dot is one guest. The dotted dividers separate the three time windows. Wider groups contain more people. Width does not measure minutes.","needs":"A scheduled start and a first arrival time for each guest. This example uses a fictional group of 100.","limit":"Use the arrival arch when more than three time windows matter, or a timeline for exact minutes.","start":1,"dark":false,"style":"Flat","story":"Counts","cadence":"On change","action":"Selecting a window highlights only its guests. The other two groups stay in place for comparison.","source":"src/art/extra.js","binding":"study","samples":[{"label":"Earlier","value":"20%","detail":"20 arrived earlier"},{"label":"Final 15 min","value":"60%","detail":"60 of 100 guests"},{"label":"At or after","value":"20%","detail":"20 at or after start"}]},{"id":"flow","group":"Signals","title":"Traffic mix","form":"Braided flow","question":"Which source brings the most visits?","meaning":"Ten strands enter at the left and merge at the right. Five represent search, three represent referrals and two represent direct visits. A traveling highlight traces the selected source.","needs":"Mutually exclusive categories with the same denominator. Each strand here represents 100 of 1,000 visits.","limit":"A braid works for a few broad streams. Use a table when two small sources are close in size.","start":0,"dark":false,"style":"Flat","story":"Paths","cadence":"Loop","action":"Follow one source through the crossings to the shared outlet. Only the selected strands carry light.","source":"src/art/extra.js","binding":"study","samples":[{"label":"Search","value":"50%","detail":"500 from search"},{"label":"Referrals","value":"30%","detail":"300 referrals"},{"label":"Direct","value":"20%","detail":"200 direct"}]},{"id":"theatre","group":"Shares","title":"Tickets scanned","form":"Amphitheater","question":"How full did the house feel?","meaning":"Each of the 120 dots represents one reserved ticket. Orange marks a verified first scan. The wave changes the light on a seat while its category stays fixed.","needs":"Reserved tickets and verified first scans for the same performance. The seating arrangement is illustrative.","limit":"Use a real floor plan only when the source includes assigned seats. For very large venues, give each mark an explicit multiple.","start":0,"dark":true,"style":"Flat","story":"Counts","cadence":"Once","action":"Light touches the scanned seats in row order and stops at the last one. This is a count, independent of scan order.","source":"src/art/shapes.js","binding":"data","samples":[{"label":"Matinee","value":"70%","detail":"84 of 120","data":{"scanned":84}},{"label":"Evening","value":"87.5%","detail":"105 of 120","data":{"scanned":105}},{"label":"Late","value":"55%","detail":"66 of 120","data":{"scanned":66}}]},{"id":"globe","group":"Places","title":"Site output","form":"Dotted globe","question":"Where did the reading come from?","meaning":"The active marker locates the selected site. Coastline dots describe land. The caption gives the site’s daily generation in kilowatt-hours.","needs":"Coordinates, a readable place name and the same reporting period at every site. Coastlines use Natural Earth data from the solar study.","limit":"Locations too close to separate on a globe need a local map or a list. Keep markers the same size when output is shown in the caption.","start":0,"dark":false,"style":"3D","story":"Places","cadence":"Once","action":"The globe turns to bring the selected site into view and rests there. Selecting a city takes the shortest turn.","source":"src/art/shapes.js","binding":"study","samples":[{"label":"Lisbon","value":"64 kWh","detail":"Lisbon"},{"label":"Austin","value":"52 kWh","detail":"Austin"},{"label":"Kyoto","value":"39 kWh","detail":"Kyoto"}]},{"id":"ridge","group":"Time","title":"Peak output","form":"Dotted path","question":"When did demand or output crest?","meaning":"Thirteen hourly readings run left to right. The black dot marks the highest reading. The orange path connects samples on a common 0–10 kWh scale. The lighter dots give the line depth.","needs":"An ordered series with a consistent interval and a known unit. The selected city determines the time zone.","limit":"Leave breaks for missing hours. For precise comparisons, pair the curve with the hourly table in the solar study.","start":0,"dark":false,"style":"Flat","story":"Paths","cadence":"Once","action":"The trace follows the climb and stops at the highest hourly reading. The dark peak remains visible throughout.","source":"src/art/shapes.js","binding":"study","samples":[{"label":"Lisbon","value":"9 kWh","detail":"12–1 PM"},{"label":"Austin","value":"8 kWh","detail":"2–3 PM"},{"label":"Kyoto","value":"6 kWh","detail":"10–11 AM"}]},{"id":"calendar","group":"Time","title":"Weekly activity","form":"Calendar field","question":"Does a pattern repeat each week?","meaning":"Read Monday to Sunday down each column, with the oldest week on the left. Larger dots mean more visits. The ink column is the selected week.","needs":"Twelve weeks of daily values in one local calendar. The caption adds up all seven days of the selection.","limit":"Give a missing day a distinct mark. When viewers need a precise day-to-day change, use a path or table.","start":0,"dark":false,"style":"Flat","story":"Counts","cadence":"On change","action":"A brief accent reads down the newly selected week. Each dot keeps the size assigned by its daily visit count.","source":"src/art/shapes.js","binding":"study","samples":[{"label":"Week 9","value":"362","detail":"visits · week 9"},{"label":"Week 10","value":"409","detail":"visits · week 10"},{"label":"Week 11","value":"440","detail":"visits · week 11"}]},{"id":"warning","group":"Signals","title":"Offline devices","form":"Status field","question":"Which devices need a closer look?","meaning":"Each symbol represents one device at a stable address in a fleet of forty. Orange crosses identify devices that missed their check-in. The other devices are plus signs.","needs":"A stable device order, last contact time and a threshold for a missed check-in. Reserve a third state for unavailable telemetry.","limit":"Keep the shape difference alongside color. A real incident response screen also needs device names, owners and a route to detail.","start":0,"dark":true,"style":"Flat","story":"Counts","cadence":"On change","action":"Only missed check-ins receive an accent when you switch regions. No flashing or simulated outages.","source":"src/art/shapes.js","binding":"study","samples":[{"label":"East","value":"3","detail":"of 40 offline"},{"label":"West","value":"1","detail":"of 40 offline"},{"label":"Central","value":"5","detail":"of 40 offline"}]},{"id":"wind","group":"Places","title":"Wind direction","form":"Compass rose","question":"Which direction dominates?","meaning":"The eight spokes run clockwise from north. A row represents approximately three observations from that bearing. The dark spoke is selected.","needs":"One hundred observations sorted by bearing. This sample has 12, 23, 9, 6, 12, 17, 8 and 13 readings, starting at north.","limit":"Use this for direction. For categories with no spatial order, a compass can imply a relationship the data does not have.","start":0,"dark":false,"style":"Flat","story":"Places","cadence":"Loop","action":"Read the wind from its source toward the center. Only the chosen bearing carries the inward pulse.","source":"src/art/shapes.js","binding":"study","samples":[{"label":"Northeast","value":"23%","detail":"from northeast"},{"label":"Southwest","value":"17%","detail":"from southwest"},{"label":"Northwest","value":"13%","detail":"from northwest"}]},{"id":"target","group":"Shares","title":"Daily target","form":"Goal ring","question":"How much of the goal is complete?","meaning":"One hundred dots mark one percentage point each, starting at the top and moving clockwise in pairs. The dark endpoint belongs to the completed portion.","needs":"A measured value and a positive target in the same units. The caption retains the measured and target amounts.","limit":"When the goal is exceeded, fill the ring and report the surplus separately. Use a continuous scale for decisions below one percentage point.","start":0,"dark":false,"style":"Flat","story":"Counts","cadence":"On change","action":"Switch sites to see just the percentage points gained or lost. The center gives the remaining energy.","source":"src/art/shapes.js","binding":"data","samples":[{"label":"North","value":"81%","detail":"81 of 100 kWh","data":{"value":81,"goal":100}},{"label":"East","value":"62%","detail":"62 of 100 kWh","data":{"value":62,"goal":100}},{"label":"South","value":"94%","detail":"94 of 100 kWh","data":{"value":94,"goal":100}}]},{"id":"route","group":"Places","title":"Journey time","form":"Route diagram","question":"How long does this leg take?","meaning":"The four stops represent the station, market, bridge and gate, in that order. A traveling light identifies the selected leg. Read the duration in the caption.","needs":"A sequence of stops and a duration per leg. The route is schematic. Its length and animation speed do not encode travel time.","limit":"Use a scaled map when physical distance matters. Use a timetable when people need exact departures.","start":0,"dark":false,"style":"Flat","story":"Paths","cadence":"Loop","action":"The highlight leaves the selected origin, follows that leg and stops at the next station. The rest of the route stays still.","source":"src/art/shapes.js","binding":"study","samples":[{"label":"To market","value":"12 min","detail":"Station to market"},{"label":"To bridge","value":"8 min","detail":"Market to bridge"},{"label":"To gate","value":"16 min","detail":"Bridge to gate"}]}];
+const storyExtras={};
+// Same 360 × 194 stage in the gallery and in Arrivals. The drapes occupy
+// their own rows, so no curtain position can hide even one audience mark.
+function drawCurtain(ctx, t, share) {
+  function dot(x,y,r,color) {
+    ctx.fillStyle=color;
+    ctx.beginPath(); ctx.arc(x,y,r,0,2*Math.PI); ctx.fill();
+  }
+  function ease(x) {
+    x=Math.max(0,Math.min(1,x));
+    return x*x*(3-2*x);
+  }
+  const beat=t<0?4:(t+.76)%7.6;
+  const open=ease(beat/2.15)-ease((beat-5.85)/1.75);
+  const light=ease((beat-.9)/1.45)-ease((beat-5.22)/1.05);
+  const velvet=['#e64a19','#ff6b25','#ff8c35','#f65b1c','#bd3215','#8d291b'];
+  for (let v=0;v<11;v++) for (let i=-17;i<=17;i++) {
+    const x=180+i*10.1, y=6+10*v, a=Math.abs(i);
+    const edge=open*(4.1+8.6*Math.sin(Math.min(1,v/8)*Math.PI/2)-Math.max(0,v-7)*.93);
+    const hem=1.8+1.25*Math.cos((a-4)*Math.PI/8)-1.7*open;
+    if (a>=edge || v<hem) {
+      // The pleats travel out with the fabric as it gathers at the wings.
+      const fold=Math.floor(a-edge+6+v*.065)%6;
+      const trim=v===10 || (a-edge<1 && a>=edge);
+      dot(x,y,4.3,trim?'#ffad49':velvet[fold]);
+    } else {
+      const d=Math.abs(v-5)+a;
+      const ray=(i===0&&d<=4)||(v===5&&a<=3)||d<=2;
+      if (ray) {
+        const focus=ease(light*1.65-d*.16);
+        dot(x,y,(4.45-.42*d)*(.6+.4*focus),focus>.55?'#fff3bd':'#ffb23f');
+      } else {
+        const cone=Math.abs(a-(10-v*.95))<.55+v*.19;
+        dot(x,y,cone?1.2+light*1.28:1.18,cone&&light>.3?'#af8050':'#40494b');
+      }
+    }
+  }
+  // Twenty seats per row. A center aisle and shallow curve read as a house.
+  const early=share==null?null:Math.round(100*share);
+  for (let j=0;j<5;j++) for (let i=0;i<20;i++) {
+    const u=i-9.5, x=180+u*(13.45+j*.77)+Math.sign(u)*5;
+    const y=138+j*12.25-16*(u/9.5)**2;
+    const inside=early!=null && j*20+i<early;
+    dot(x,y,5.05,inside?'#ff7935':early==null?'#364146':'#6a7b80');
+  }
+}
+
+// A ticket is one whole silhouette throughout the impression. The ink is
+// illustrative. It never distinguishes scanned tickets from unscanned ones.
+const star = ['...#...', '...#...', '#######', '.#####.', '..###..', '.##.##.', '.#...#.'];
+const smallStar = ['..#..','#####','.###.','.###.','.#.#.'];
+const paper = '#f75720', stub = '#ff9956';
+const ink = [paper, '#cd4921', '#a03f21', '#733522', '#4d2c20', '#262620'];
+const ease = v => Math.min(1, Math.max(0, v));
+
+/** @param {CanvasRenderingContext2D} ctx @param {number} t @param {number} count */
+function drawTickets(ctx, t, count) {
+  const n = parseInt(String(count), 10);
+  if (!(n > 0)) return;
+  const rows = n <= 3 ? 1 : Math.max(2, Math.round(Math.sqrt(n / 2.3)));
+  const columns = Math.ceil(n / rows);
+  const upright = n === 2 || n === 3;
+  const w = n === 1 ? 23 : n <= 4 ? 17 : columns === 3 ? 13 : 11;
+  const h = n === 1 ? 13 : n === 2 ? 11 : 9;
+  const dx = upright ? h : w, dy = upright ? w : h;
+  const pitch = Math.min(342 / (columns * (dx + 1.9) - 1.9), 174 / (rows * (dy + 1.55) - 1.55));
+  const tear = w - (w >= 17 ? 5 : 4);
+  const stamp = w <= 13 ? smallStar : star;
+  const center = (stamp.length - 1) / 2;
+  const step = Math.min(.43, 2.6 / n);
+  const end = step * (n - 1) + .75;
+  const clock = t < 0 ? end : t % (end + 2.6);
+  const fresh = ease((clock - end - 2.22) / .38);
+  for (let i = 0; i < n; i++) {
+    const row = Math.floor(i / columns), col = i % columns;
+    const across = Math.min(columns, n - row * columns);
+    const x = 180 + (col - (across - 1) / 2) * (dx + 1.9) * pitch;
+    const y = 97 + (row - (rows - 1) / 2) * (dy + 1.55) * pitch;
+    const age = clock - i * step;
+    const strike = Math.sin(Math.PI * ease((age - .08) / .24)) ** 2;
+    const rebound = Math.sin(Math.PI * ease((age - .3) / .32)) ** 2;
+    ctx.save();
+    ctx.translate(x, y + pitch * (.47 * strike - .14 * rebound));
+    if (upright) ctx.rotate(Math.PI / 2);
+    const scale = pitch * (1 - .055 * strike + .013 * rebound);
+    ctx.scale(scale, scale);
+    const cx = Math.floor(tear / 2), cy = (h - 1) / 2;
+    for (let j = 0; j < h; j++) for (let k = 0; k < w; k++) {
+      const side = Math.min(k, w - 1 - k), edge = Math.min(j, h - 1 - j);
+      if (side + edge === 0 || side + Math.abs(j - cy) < (w > 13 ? 2 : 1) ||
+          (k === tear && (edge === 0 || j % 2))) continue;
+      const sx = k - cx, sy = j - cy;
+      const a = upright ? -sy : sx, b = upright ? sx : sy;
+      const seal = stamp[center + b]?.[center + a] === '#';
+      const r = Math.hypot(sx, sy);
+      const impression = ease((age - .13 - r * .025) / .055) * (1 - fresh);
+      const flash = Math.abs(age - .21 - r * .04) < .07;
+      ctx.fillStyle = seal && impression > 0 ? ink[Math.round(impression * 5)] :
+        flash ? '#ffbc48' : k > tear ? stub : paper;
+      const radius = k === tear ? .24 : seal ? .42 + .05 * impression : .42;
+      ctx.beginPath();
+      ctx.arc(k - (w - 1) / 2, j - cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+// Natural Earth, contour samples from the companion solar study.
+const landRows=["011111","0111111111111","0111111111111111111","0011111111111111111111111","0001111111111111111111111111110","00001111111100101111111111111111111100","00011111111110001011111111111111111111111110","00000111111111100000011111111111111111111111111100","00000011111111111100000001111111111111111111111111111100","00000000000000111111100000000111111111111111111111111111111100","00000000000000000000001000000000111111111111111111111111111111111110","00000000000000000000000010000000000000111111111111111111111111111111111100","00000000000000000000000001100000000000000000000011111111001111111111111111110000","00000000000000000000000000010000000000000000000000000011110100011111111111111110000000","00000000000000000000000000000010000000000000000000000000000010000000000010010000000000000000","0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","0000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000011100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","00000000000000000000000000000000000000000111000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","0000000000000000000000000000000000000000000110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000001110000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000","0000000000000000000000000000000000000000000000111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000001110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000","0000000000000000000000000000000000000000000000000111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011000","000000000000000000000000000000000000000000000000000111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001100000000001000","0000000000000000000000000000000000000000000000000001111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010","00000000000000000000000000000000000000000000000000000111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110","000000000000000000000000000000000000000000000000000000111111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111000000000000011","0000000000000000000000000000000000000000000000000000000111111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111000000000000100","0000000000000000000000000000000000000000000000000000000011111111010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110000000011111111000000000000000","00000000000000000000000000000000000000000000000000000000001111111111000000000000000000000000000000000000001111100000000000000000000000000000000000000000000001111100000111111111000000000000000","00000000000000000000000000000000000000000000000000000000000111111111110000000000000000000000000000000000000111111000000000000000000000000000000000000000000000001111111011111111111100000000000000","00000000000000000000000000000000000000000000000000000000000011111111111100000000000000000000000000000000000011111111000000000000000000000000000000000000000000000011111111111111111111100000000000000","000000000000000000000000000000000000000000000000000000000000011111111111110000000000000000000000000000000000001111111110000000000000000000000000000000000000000000000111111111111111111111100000000000000","00000000000000000000000000000000000000000000000000000000000000111111111111100000000000000000000000000000000000011111111100000000000000000000000000000000000000000000001111111111111111111111000000000000000","00000000000000000000000000000000000000000000000000000000000000011111111111110000000000000000000000000000000000001111111111100000010000000000000000000000000000000000000001111111111111111111111000000000000000","00000000000000000000000000000000000000000000000000000000000000001111111111111110000000000000000000000000000000000111111111111100001110000000000000000000000000000000000000011111111111111111111110000000000000000","0000000000000000000000000000000000000000000000000000000000000000011111111111111111000000000000000000000000000000001111111111111000011100000000000000000000000000000000000000011111111111111111111100000000010000000","0000000000000000000000000000000000000000000000000000000000000000001111111111111111100000000000000000000000000000000111111111111100000011000000000000000000000000000000000000000000111111111111111111000000000100000000","000000000000000000000000000000000000000000000000000000000000000000111111111111111111100000000000000000000000000000001111111111111100000111000000000000000000000000000000000000000000011111111111111100000000000000000000","00000000000000000000000000000000000000000000000000000000000000000011111111111111111111000000000000000000000000000000011111111111111100001110000000000000000000000000000000000000000000001111111111011100000000000000000001","000000000000000000000000000000000000000000000000000000000000000001111111111111111111110000000000000000000000000000000111111111111111110000111000000000000000000000000000000000000000000000111111100011000000000000000000000","00000000000000000000000000000000000000000000000000000000000000001111111111111111111111100000000000000000000000000000000111111111111111110000110000000000000000000000000000000000000000000000100111000010000000000000000000000","000000000000000000000000000000000000000000000000000000000000000011111111111111111111111100000000000000000000000000000000111111111111111110000000000000000000000000000000000000000000000000000000111100010000000000000000000000","00000000000000000000000000000000000000000000000000000000000000001111111111111111111111111000000000000000000000000000000001111111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111100000000000000000000000000000011111111111111111000000000000000000000000000000000000000000000000000010000000000000010000000000000000000","0000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111100000000000000000000000000000011111111111111110000000000000000000000000000000000000000000011110000000000000011110100000001000000000000","00000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111000000000000000000000000000000111111111111111100000000000000000000000000000000000000000001000000000000000000011111101000000000000000000","00000000000000000000000000000000000000000000000000000000000000011111111111111111111111111100000000000000000000000000000001111111111111111110000000000000000000000000000000000000000110000000010100000000111111000000000000000000000","000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111000000000000000000000000000000011111111111111111110000000000000000000000000000000000000001110001110011000010111111100000100000000000000000","000000000000000000000000000000000000000000000000000000000000000111111111111111111111110000000000000000000000000000000000111111111111111111111000000000000000000000000000000000000011100011110011000000110000000000000000000000000000","000000000000000000000000000000000000000000000000000000000000000011111111111111111110000000000000000000000000000000000000111111111111111111111100000000000000000000000000000000000111000011111010000100000000000000000000000000000000","000000000000000000000000000000000000000000000000000000000000000001111111111111111110000000000000000000000000000000000000111111111111111111111110000000000000000000000000000000000110100011111000000100000000000000000000000000000000","000000000000000000000000000000000000000000000000000000000000000001111111111111111100000000000000000000000000000000000000011111111111111111111111000000000000000000000000000000001101000000111000000000000000000000000000000000000000","00000000000000000000000000000000000000000000000000000000000000000111111111111111100000000000000000000000000011000000011111111111111111111111111100000000000000000000000000000011011000000011100000000000000000000000000000000000000","00000000000000000000000000000000000000000000000000000000000000000111111111111100000000000000000000000000000111111111111111111111111111111111111110000000000000000000000000000000010000000001000010000000000000000000000000000000000","0000000000000000000000000000000000000000000000000000000000000010111111111111000000000000000000000000000001111111111111111111111111111111111111111000000000000000000010000000000010000000000000111000000000000000000000000000000000","000000000000000000000000000000000000000000000000000000000000100100110111111000000000000000000000000000001111111111111111111111111111111111111111100000000000000001000000000000000000000000000001000000000000000000000000000000000","00000000000000000000000000000000000000000000000000000000000100000011110000000000000000000000000000000001111111111111111111111111111111111111001100000000000000001100000000000000011100000000100000000000000000000000000000000000","000000000000000000000000000000000000000000000000000000000011000000000000000000000000000000000000000001111111111111111111111111111111111111100000000000000000001110000000000010111110000000000000000000000000000000000000000000","00000000000000000000000000000000000000000000000000000001111100000000000000000000000000000000000000000111111111111111111111111111111111110111100000000000000001110000000000011111110000000100000000000000000000000000000000000","000000000000000000000000000000000000000000000000000101111110000000000000000000000000000000000000000011111111111111111111111111111111110011111100000000000001111000000000011111110000000100000000000000000000000000000000000","00000000000000000000000000000000000000000000000011111111000000000000000000000000000000000000000000001111111111111111111111111111111110011111111000000000001111110000000111111100000000110000000000000000000000000000000000","000000000000000000000000000000000000000000000011111000110000000001100000000000000000000000000000000111111111111111111111111111111110011111111110000000001111111000000111111100100000000000000000000000000000000000000000","0000000000000000000000000000000000000000000001111100001100000010000000000000000000000000000000000011111111111111111111111111111111011111111111000000000111111110001111111110000000000000000000000000000000000000000000","0000000000001000000000000000000000000000000011111000000010110000000000000000000000000000000000001111111111111111111111111111111101111111111110000001111111111110111111111111000000000000000000000000000000000000000","00000000000000000000000000000000000000000001111100000000000000000000000000000000000000000000000011111111111111111111111111111101111111111110000001111111111111111111111111111001000000000000000000000000000000000","00000000000000000000000000000000000000010111111100000000010000000000000000000000000000000000000111111111111111111111111111100111111100010011101111111111111111111111111111110000000000000000000000000000000000","00000000000000000000000000000000000000101111111000000000100000000000000000000000000000000000001111111111111111111111111110111111110010111111111111111111111111111111111111000000000000000000000000000000000","000000000000000000000000000000000000010111111110000000010000000000000000000000000000000000000001111111111111111111111110111111110011111111111111111111111111111111111111100000000000000000000000000000000","00000000000000000000000000000000000001111111111111001110000000000000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000","00000000000000000000000000000000000111111111111111111100000000000000000000000000000000000000111111111111110011110000111111111111111111111111111111111111111111111110000000000000000000000000000000","00000000000000000000000000000000001111111111111111111100000000000000000000000000000000000001111111111100000000000001111111111111111111111111111111111111111111110000011000000000000000000000000","0000000000000000000000000000000111111111111111111111110000000000000000000000000000000000000111111111000000000000011111111111111111111111111111111111111111110000001111000000000000000000000","0000000000000000000000000000001111111111111111111111110000000000000000000000000000000000010001111100000000000101111111111111111111111111111111111111111111000110001100000000000000000000","000000000000000000000000000001111111111111111111111100000000000000000000000000000000001111000000010001101111111111100111111111111111111111111111111111000110000010000000000000000000","00000000000000000000000000001111111111111111111111110000000000000000000000000000000011110000000010110111111111111011111111111111111111111111111111100010000001000000000000000000","0000000000000000000000000001111111111111111111111110000000000000000000000000000000111110000001101111111111111100011111111111111111111111111111111111000001000000000000000000","000000000000000000000000001111111111111111111111111000000000000000000000000000001111110000100111100000001110011111111111111111111111111111111111110000110000000000000000","0000000000000000000000000011111111111111111111111110100000000000000000000000000001111111011111100000111001111111111111111111111111111111111111100010000000000000000","000000000000000000000000011111111111111111111111111110000000000000000000000000011111111111111000011110011111111111111111111111111111111111111000000000000000000","0000000000000000000000001111111111111111111111101100001000000000000000000000111111111111111111111111111111111111111111111111111111111111101000000000000000","000000000000000000000001111111111111111111111110100110000000000000000000000111111111111111111111111111111111111111111111111111111111110000000000000000","0000000000000000000001111111111111111111111111111000000000000000000000010011111111111111111111111111111111111111111111111111111111100000000000000","00000000000000000000011111111111111111101111111110000000000000000001011011111111111111111111111111111111111111111111111111111000000100000000","000000000000000000111111111111111111101111111110000000000000000011010001111111111111111111111111111111111111111111111111110000110000000","0000000000000000001111111111111111100111111100000000000000000000100010000111111111111111111111111111111111111111111000000011000000","00000000010000000111111111111111000011111100000000000000000001000011101111111111111111111111111111111111111111100000011100000","00000000100000011111111111111000001111100000000000000000001000101100111111111111111111111111111111111111111000000100000","000000111110111111111111111100000110000000000000000000000001111000011111111111111111111111111111111111111100010000","0000011111111111111111111110000110000000110000000000000001110011111111111111111111111111111111111111111101110","0001011111111111111111111100000010000111000000000000001110111111111111111111111111111111111111111111111","0010101111111111111111111010111000011100000110000000111011001111111111111111111111111111111111111","01101111111111111111111110001110011110000010000000111110111111111111111111111111111111111111","00001111111111110010110101110001111100000000000111111011111111111111111111111111111111","00001111111111011111010111001111111000000000011100000011111111111111111111111111","00000100000001110001111000011111100000000000000010010111111111110111100000","00000000000110111010000011111100000000000000100000111111111001000000","00000000001000000000001111110000000000000100001111000000000000","00000000001100100001111110000000000000100001110000100000","00000000000001101111111000010000000000000000000000","00000000000110111111000010000000001000000000","00000000010111111100000010000100000000","0000000011101000000000000000000","0000000000000000000000000","0000000000000000000","0000000000000","000000"];
+
+/* Ten strands for share of traffic. Five rows of twenty guests show arrival timing.
+   Both layouts are computed once in 360 × 194 design space. */
+(() => {
+  'use strict';
+  const tau=2*Math.PI;
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const smooth=x=>clamp(x)**2*(3-2*clamp(x));
+  const dot=(ctx,x,y,r,ink)=>{
+    ctx.fillStyle=ink;
+    ctx.beginPath();
+    ctx.arc(x,y,r,0,tau);
+    ctx.fill();
+  };
+  function ramp(from,to){
+    const a=[16,8,0].map(n=>(from>>n)&255), b=[16,8,0].map(n=>(to>>n)&255);
+    return Array.from({length:33},(_,i)=>'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*i/32)).join(',')+')');
+  }
+  const palette=[
+    ramp(0xf75a24,0xffcf61),ramp(0x20211f,0x989991),ramp(0xff8b30,0xffe07d)
+  ];
+  const inactive=['#f5b097','#898b84','#ffd08c'];
+  // Three bundles pass alternately above and below each other. The final
+  // ten lanes share the same centerline, with no marks drawn through a crossing.
+  const bandSize=[5,3,2], spacing=9.45;
+  const controls=[
+    [39,36,40,55,87,118,132,123,96,74,71,72.5,75,81,85,84],
+    [99,107,109,91,63,47,44,53,84,105,109,110.3,112.8,118.8,122.8,121.8],
+    [148,156,158,152,135,104,88,81,76,96,126,133.925,136.425,142.425,146.425,145.425]
+  ];
+  function center(knots,u){
+    const f=u*(knots.length-1),i=Math.floor(f),x=f-i;
+    const a=knots[Math.max(0,i-1)],b=knots[i],c=knots[Math.min(knots.length-1,i+1)],d=knots[Math.min(knots.length-1,i+2)];
+    return b+.5*x*((c-a)+x*((2*a-5*b+4*c-d)+x*(-a+3*b-3*c+d)));
+  }
+  const braid=[],field=[];
+  for(let i=0;i<36;i++){
+    const u=i/35,x=5+i*10;
+    const order=u<.37?[0,1,2]:u<.52?[2,0,1]:[1,0,2];
+    const visible=[];
+    for(const k of order){
+      const count=bandSize[k],mid=center(controls[k],u);
+      for(let lane=0;lane<count;lane++){
+        const offset=lane-(count-1)/2;
+        const y=mid+offset*spacing;
+        if(visible.some(v=>Math.abs(v-y)<9.3))continue;
+        visible.push(y);
+        braid.push({x,y,u,k,offset});
+      }
+    }
+    for(let j=0;j<19;j++){
+      const y=7+10*j;
+      if(visible.every(v=>Math.abs(v-y)>8.5))field.push([x,y]);
+    }
+  }
+  function flow(ctx,t,w,h,selection=0){
+    ctx.save();
+    ctx.scale(w/360,h/194);
+    for(const [x,y] of field)dot(ctx,x,y,1.22,'#ebece7');
+    // Follow the chosen source into the common outlet, then hold the result.
+    // At rest and with reduced motion the same bundle remains identifiable.
+    const head=t<0?-1:(t%5.4)/2.7-.20;
+    for(const {x,y,u,k,offset} of braid){
+      if(k!==selection){dot(ctx,x,y,3.62,inactive[k]);continue}
+      const d=head-u-offset*.014*(1-smooth((u-.52)/.38));
+      const light=smooth(1-Math.abs(d)/(d<0?.115:.235));
+      dot(ctx,x,y,4.09+.45*light,palette[k][Math.round(32*light)]);
+    }
+    ctx.restore();
+  }
+
+  // Each column holds five guests. The gutters indicate the two time
+  // boundaries. Width represents people, never elapsed minutes.
+  const periods=[
+    {label:'Earlier',cols:4,x:15.5},
+    {label:'Final 15 min',cols:12,x:92},
+    {label:'At or after',cols:4,x:296.5}
+  ];
+  const warm=ramp(0xf75a24,0xffb042);
+  function distribution(ctx,t,w,h,selection=1){
+    ctx.save();
+    ctx.scale(w/360,h/194);
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    const type=(size,weight)=>{ctx.font=weight+' '+size+'px "Helvetica Neue", Helvetica, Arial, sans-serif'};
+    for(const [i,{label,cols,x}] of periods.entries()){
+      const focus=i===selection,center=x+(cols-1)*8;
+      ctx.fillStyle=focus?'#20211f':'#62655f';
+      type(22,550);
+      ctx.fillText(cols*5+'%',center,22);
+      type(15,500);
+      ctx.fillText(label,center,46);
+      for(let col=0;col<cols;col++){
+        // A single accent moves across the selection in under half a second.
+        // The number, position and category of all 100 marks stay fixed.
+        const age=t-.25*col/(cols-1);
+        const light=focus&&age>0&&age<.21?Math.sin(Math.PI*age/.21)**2:0;
+        for(let row=0;row<5;row++){
+          dot(ctx,x+16*col,73+row*16,focus?6.85+.55*light:6.23,
+            focus?warm[Math.round(32*light)]:'#cbcdc6');
+        }
+      }
+    }
+    type(15,500);
+    for(const [x,label] of [[77.75,'−15 min'],[282.25,'Start']]){
+      for(let j=0;j<14;j++)dot(ctx,x,65+7*j,j===13?2.9:1.38,j===13?'#252622':'#969992');
+      ctx.fillStyle='#53564f';
+      ctx.fillText(label,x,177);
+    }
+    ctx.restore();
+  }
+  Object.assign(storyExtras,{flow,distribution});
+})();
+
+const O=tokens['chart.accent'], I=tokens['chart.ink'], Q=tokens['chart.inactive'],
+  F=tokens['chart.grid'], G=tokens['chart.highlight'], tau=2*Math.PI;
+const pulse=(p,n=6)=>Math.pow(.5+.5*Math.cos(p),n);
+function dot(c,x,y,r,k){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=k;c.fill()}
+function grid(fn){
+ const pitch=parseFloat(tokens['chart.pitch']);
+ for(let j=0;j<19;j++)for(let i=0;i<36;i++)fn(i*pitch+5,j*pitch+7,i,j);
+}
+function backdrop(c,skip=()=>false){grid((x,y)=>{if(!skip(x,y))dot(c,x,y,parseFloat(tokens['chart.trace-radius']),F)})}
+function sun(c,t,s){
+ const phase=t*tau/seconds('sunrise'),ox=189+61*Math.sin(phase+s*.6),oy=118-46*Math.cos(phase+s*.6);
+ grid((x,y,i,j)=>{
+  const d=Math.hypot(x-ox,y-oy),wave=pulse(d*.39-phase*5);
+  const hill=150-44*Math.exp(-((x-88)**2)/4850)-21*Math.exp(-((x-297)**2)/2400);
+  const land=y>hill,ring=Math.max(0,1-Math.abs(d-79)/20);
+  let r=1.35+wave*ring*1.75,ink=ring>.1&&wave>.43?'#ffb592':F;
+  if(d<60){ink=y>oy+14?'#f95219':y<oy-14?'#ff8531':'#ff6a1e';r=4.23+.31*wave}
+  if(land){r=4.12;ink=j===18?O:(x>ox-70&&x<ox+70?'#ffc59d':Q)}
+  dot(c,x,y,r,ink);
+ })
+}
+const seats=Array.from({length:8},(_,r)=>Array.from({length:8+r*2},(_,i)=>{
+ const a=(i/((8+r*2)-1)-.5)*2.08;
+ const R=63+r*12.5;
+ return [180+R*Math.sin(a)*1.15,19+R*Math.cos(a),r,i];
+})).flat();
+function theatre(c,t,s,prev,data){
+ const total=data.scanned;
+ for(let i=0;i<seats.length;i++){
+  const [x,y,r]=seats[i],shine=t>=0&&i<total?Math.max(0,1-Math.abs(t-.23-i/total*1.65)/.24):0;
+  dot(c,x,y,4.3+shine*.91,i<total?(shine>.5?'#ffc775':'#ff7133'):(shine>.5?'#929d9d':'#566369'));
+ }
+ for(let i=0;i<25;i++){
+  const x=13+(i*139)%334,y=10+(i*31)%40;
+  if(Math.abs(x-180)>33&&Math.abs(x-180)<124&&y>35)continue;
+  if(Math.abs(x-180)>30)dot(c,x,y,1.12+pulse(i)*1.2,'#e6ae6b')
+ }
+ for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)if(!i||!j||Math.abs(i)+Math.abs(j)<3)
+ dot(c,180+i*8,37+j*8,3.5-.54*(Math.abs(i)+Math.abs(j)),'#ffe4a7');
+}
+const land=landRows.flatMap((row,i)=>{const a=(i-56)*Math.PI/114;return Array.from(row,(v,j)=>{let b=j*tau/row.length-Math.PI;return [Math.cos(a)*Math.sin(b),Math.sin(a),Math.cos(a)*Math.cos(b),+v]})});
+function globe(c,t,s,prev){
+ backdrop(c,(x,y)=>Math.hypot(x-180,y-97)<100);
+ const [lat,lon]=[[38.72,-9.14],[30.27,-97.74],[35.01,135.77]][s].map(v=>v*tau/360);
+ const from=prev==null?lon-.14-.88:[-9.14,-97.74,135.77][prev]*tau/360-.14;
+ const delta=((lon-.14-from+tau*1.5)%tau)-Math.PI;
+ const a=from+delta*easeInOut(t,1.55),ca=Math.cos(a),sa=Math.sin(a),ck=Math.cos(.27),sk=Math.sin(.27);
+ function project(x,y,z){const b=z*ca+x*sa;return [180+93*(x*ca-z*sa),97-93*(y*ck-b*sk),y*sk+b*ck]}
+ for(const [x,y,z,v] of land){
+  const [u,w,d]=project(x,y,z);if(d<.1)continue;
+  c.globalAlpha=d*.75+.25;
+  dot(c,u,w,v?.48+.61*d:.25+.27*d,v?'#333733':'#bbc0b8');
+ }
+ c.globalAlpha=1;
+ const [x,y,depth]=project(Math.cos(lat)*Math.sin(lon),Math.sin(lat),Math.cos(lat)*Math.cos(lon));
+ if(depth>.06) {dot(c,x,y,6.2,'#fff');dot(c,x,y,4.5,O)}
+}
+function easeInOut(t,length){
+ const v=t<0?1:Math.min(1,t/length);
+ return v*v*(3-2*v);
+}
+const readings=[[1,2,4,6,7,9,8,6,7,6,5,2,1],[1,1,3,4,5,4,6,8,7,5,4,3,1],[1,2,3,5,4,6,3,2,3,4,3,2,1]];
+function ridge(c,t,s){
+ const points=readings[s],peak=points.indexOf(Math.max(...points));
+ const y=i=>172-16*points[i];
+ const head=peak*easeInOut(t,1.6);
+ grid((x,b)=>{const u=(x-18)/27;if(u<0||u>12)return;const j=Math.min(11,Math.floor(u)),delta=b-(y(j)+(y(j+1)-y(j))*(u-j));
+  if(delta>10&&delta<48)dot(c,x,b,Math.max(1,3.8-delta/15),'#ffbe93');else if(delta>50)dot(c,x,b,1.3,F)});
+ for(let i=0;i<12;i++){
+  const n=Math.round(Math.hypot(27,y(i+1)-y(i))/9);
+  for(let q=0;q<n;q++){
+   const a=q/n,u=i+a,h=t<0||u>peak?0:Math.max(0,1-Math.abs(u-head)/1.45)*(1-easeInOut(Math.max(0,t-1.6),.42));
+   dot(c,18+u*27,y(i)*(1-a)+y(i+1)*a,3.49+h*.54,h>.65?'#fcaa27':O)
+  }
+ }
+ dot(c,342,y(12),3.6,O);dot(c,18+peak*27,y(peak),5.5,I);
+}
+function target(c,t,s,prev,data,prior){
+ const pct=completion(data),old=prior?completion(prior):pct;
+ backdrop(c,(x,y)=>{let d=Math.hypot(x-180,y-98);return d<95});
+ for(let i=0;i<100;i++){
+  const a=(Math.floor(i/2)+.8)*tau/50.7,r=i%2?80:68;
+  const q=pct===old?0:(i+.5-old)/(pct-old),age=t-q*.38;
+  const h=q>0&&q<1&&age>=0&&age<.24?Math.sin(Math.PI*age/.24)**2:0;
+  dot(c,180+Math.sin(a)*r,98-Math.cos(a)*r,(i%2?4.18:3.74)+h*.48,i>=pct?(h>.4?'#b1b4ac':Q):i===pct-1?I:h>.3?G:O);
+ }
+ c.save();c.textAlign='center';c.fillStyle=I;c.font='500 36px "Helvetica Neue",Arial,sans-serif';
+ const remaining=Number(Math.abs(data.goal-data.value).toFixed(3)).toLocaleString('en-US');
+ c.font='500 '+Math.min(36,Math.floor(160/remaining.length))+'px "Helvetica Neue",Arial,sans-serif';
+ c.fillText(remaining,180,98);c.fillStyle='#60645c';c.font='500 14px "Helvetica Neue",Arial,sans-serif';
+ c.fillText(data.value>data.goal?'kWh over':'kWh left',180,119);c.restore();
+
+}
+const activity=Array.from({length:7*12},(_,i)=>((i*67+Math.floor(i/7)*13+Math.floor(i/11)*37)%101));
+const sessions=[[55,72,45,53,47,68,22],[71,51,83,64,50,46,44],[43,56,64,82,75,64,56]];
+function calendar(c,t,s){
+
+ for(let i=0;i<84;i++){
+  const x=Math.floor(i/7),y=i%7,isHere=x===s+8;
+  const n=sessions[x-8]?.[y]??activity[i],amp=isHere&&t>=0&&Math.abs(t-y*.054-.12)<.115;
+  dot(c,42+x*25,23+y*24.5,2.3+.071*n,isHere?(amp?'#a83c14':I):n>65?O:n>32?'#ffab71':'#dedfd9');
+ }
+}
+function wind(c,t,s){
+ const speeds=[12,23,9,6,12,17,8,13],f=[1,5,7][s];
+ for(let dir=0;dir<8;dir++){
+  const angle=tau*dir/8;
+  for(let row=0;row<8;row++){
+   const rad=19+row*10.05,n=1+Math.floor(row*.77);
+   if(dir%4===0&&row>5)continue;
+   for(let j=0;j<n;j++){
+    const a=angle+(j-(n-1)*.5)*9.65/rad,u=dir!==f||t<0?0:Math.max(0,1-Math.abs(row-(Math.round(speeds[dir]/3)+1-9*(t%4.4)/1.9))/1.6);
+    const active=row<Math.round(speeds[dir]/3);
+    dot(c,180+rad*Math.sin(a),97-rad*Math.cos(a),active?4.04+u*.49:1.37,active?dir===f?(u>.4?'#7b4636':I):O:F)
+   }
+  }
+ }
+ dot(c,180,97,5.5,I);
+ c.save();c.textAlign='center';c.textBaseline='middle';c.font='500 15px "Helvetica Neue",Arial,sans-serif';
+ c.fillStyle='#62655f';
+ for(const [letter,x,y] of [['N',180,12],['E',286,97],['S',180,182],['W',74,97]]){
+   c.fillText(letter,x,y);
+ }
+ c.restore();
+}
+function route(c,t,s){
+ const dest=[[34,137],[110,47],[231,143],[322,48]];
+ const paths=[];
+ for(let i=0;i<3;i++){
+  const [a,b]=dest[i],[d,e]=dest[i+1];
+  for(let j=0;j<120;j++){const p=j/120, x=a+(d-a)*p,y=b+(e-b)*(.5-.5*Math.cos(p*Math.PI));paths.push([x,y,i,p])}
+ }
+ grid((x,y)=>{
+  let near=Infinity,which=0,u=0;
+  for(const [a,b,i,p] of paths){const q=(x-a)**2+(y-b)**2;if(q<near){near=q;which=i;u=p}}
+  if(dest.some(([a,b])=>Math.hypot(x-a,y-b)<15))return;
+  const lift=t<0||which!==s?0:Math.max(0,1-Math.abs(u-((t%4.8)-.48)/2.15)/.21);
+  dot(c,x,y,near<70?3.7+.8*lift:1.26,near<70?which===s?(lift>.5?G:O):'#9c9e98':F);
+ });
+ dest.forEach(([x,y],i)=>{dot(c,x,y,10.3,i===s+1?O:I);dot(c,x,y,4.35,'#fff')});
+}
+function chat(c,t,s){
+ const phase=t*tau/seconds('conversation');
+ grid((x,y,i,j)=>{
+  const a=Math.hypot(Math.max(0,Math.abs(i-14)-6),Math.max(0,Math.abs(j-6)-1.5));
+  const b=Math.hypot(Math.max(0,Math.abs(i-23)-5),Math.max(0,Math.abs(j-11)-1.5));
+  let k=F,r=1.34;
+  if(a<5.3||(i>=8&&i<=21-j&&j>=10&&j<=14)){k=O;r=4.25;
+   for(let q=0;q<3;q++)if(Math.hypot(i-(10+4*q),j-6+Math.round(1.4*pulse(phase-q*1.35,5)))<1.15)r=0;
+  }else if(a>6.4&&(b<4.8||(i>=j+11&&i<=29&&j>=14))){
+   k=I;r=4.19;
+   if((j===10||j===13)&&i>22&&i<26+(s+1)*.7+Math.sin(phase))r=0;
+  }
+  if(r)dot(c,x,y,r,k)
+ })
+}
+function warning(c,t,s){
+ const failures=[3,1,5][s],bad=[4,15,21,30,35];
+ for(let j=0;j<5;j++)for(let i=0;i<8;i++){
+   const n=i+j*8,x=47+i*38,y=23+j*37,urgent=bad.slice(0,failures).includes(n);
+   const flash=urgent&&t>=0&&t<.62?Math.sin(Math.PI*t/.62)**2:0;
+   for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++){
+     if(urgent?Math.abs(u)!==Math.abs(v):Math.abs(u)+Math.abs(v)>1)continue;
+     dot(c,x+u*7.8,y+v*7.8,urgent?3.5+.26*flash:2.95,urgent?flash>.68?G:O:'#667779')
+   }
+ }
+}
+const art={sun,globe,ridge,calendar,theatre,wind,target,chat,warning,route,...storyExtras};
+const archRows=Array.from({length:6},(_,i)=>{
+ const r=93+11*i,n=Math.round(Math.PI*r/11);
+ return Array.from({length:n+7},(_,j)=>{
+  const a=Math.max(0,Math.min(1,(j-3)/n))*Math.PI;
+  return [180-r*Math.cos(a),154-r*Math.sin(a)+11*Math.max(0,3-j,j-n-3),(j+.5)/(n+7)];
+ })
+}).flat().sort((a,b)=>a[2]-b[2]);
+art.arch=(c,t,s,prev,{earlier:start,count,total})=>{
+ const a=Math.round(start*archRows.length/total),b=Math.round((start+count)*archRows.length/total);
+ archRows.forEach(([x,y,u],i)=>{
+  const wave=pulse(t*tau/seconds('arch')-u*6,14),active=i>=a&&i<b;
+  dot(c,x,y,4.18+.58*wave,active?wave>.55?'#ff9a29':O:i<a?'#deded8':'#a9aaa2');
+ });
+ for(let x=-4;x<=4;x++)for(let y=-5;y<=5;y++)if(!x||!y||Math.abs(x)+Math.abs(y)<3){
+   const d=Math.hypot(x,y);dot(c,180+x*8.3,127+y*8.3,3.66-d*.43+.42*Math.sin(t*tau/3-d),O)
+ }
+};
+art.curtain=(c,t,s,prev,data)=>drawCurtain(c,t,data.before/data.total);
+art.party=(c,t,s,prev,data)=>drawTickets(c,t,data.size);
+
+// The marked blade is a revolution counter. Every part of the rotor is sampled
+// in its own plane before the nacelle yaw and the camera projection are applied.
+(() => {
+  const turn = Math.PI * 2;
+  const yaw = -.56, pitch = .215;
+  const sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch);
+  const focal = 405, hub = 15.8, nose = 15, ground = -78;
+  const toWorld = (x,y,z) => [cy*x+sy*z, hub+y, cy*z-sy*x];
+  function project(x,y,z) {
+    const depth = y*sp+z*cp, scale = focal/(focal-depth);
+    return [184+x*scale, 96-(y*cp-z*sp)*scale, scale, depth];
+  }
+  const inks = ['#171c1e','#242826','#343a37','#4d544f','#707871','#969c95','#b9beb7','#d1d5cf'];
+  const warm = ['#cd3514','#ec4415','#f95b1d','#ff7127','#ff893f','#ffad67'];
+  function mark(ctx,x,y,r,k) {
+    ctx.beginPath();ctx.arc(x,y,r,0,turn);ctx.fillStyle=k;ctx.fill();
+  }
+  const land = [], tower = [], motor = [], dots = [];
+  for(let j=0;j<19;j++)for(let i=0;i<36;i++){
+    const x=i*10+5,y=j*10+7;
+    if(y<131) dots.push([x,y,1.12,'#e8e9e5']);
+  }
+  // A shallow, rolling field of dots recedes toward the far edge of the site.
+  for(let j=-21;j<=6;j++) for(let i=-55;i<=55;i++) {
+    const x=i*5.5, z=j*9;
+    const hills = Math.min(1,(x/98)**2+(z/190)**2) *
+      (9+6.5*Math.sin(.03*x+.008*z)+3.6*Math.cos(.035*z+.008*x));
+    const [u,v,k] = project(x,ground+hills,z);
+    if(u<5||u>355||v<5||v>189)continue;
+    const shade=Math.round((Math.sin(.033*x+.008*z)*.5+.5)*2);
+    land.push([u,v,k*(1.05+(j+21)*.014),['#d7dbd6','#e2e4df','#eaeae6'][shade],x,z]);
+  }
+  // A tapered cylinder with its lit side facing the same direction as the hub.
+  for(let row=0;row<36;row++){
+    const h=row/35, radius=9.9-4.65*h;
+    const half=Math.round(radius*Math.PI/3.14);
+    for(let i=0;i<=half;i++) {
+      const a=Math.PI*(i/half-.5);
+      const [u,v,k]=project(radius*Math.sin(a),ground+(hub-ground)*h,radius*Math.cos(a));
+      const light=.5+.5*Math.cos(a+.9);
+      tower.push([u,v,k*(1.22-light*.4),inks[Math.round(6*light**2)]]);
+    }
+  }
+  for(let j=-10;j<=6;j++) {
+    const z=j*2.25, radius=8.8-.72*Math.max(0,-j-6)**1.35;
+    for(let i=0;i<=13;i++) {
+      const a=-.34+Math.PI*i/13;
+      const [u,v,k]=project(...toWorld(radius*Math.cos(a),radius*Math.sin(a),z));
+      const light=.5+.5*Math.sin(a-.66);
+      motor.push([u,v,k*(1.02-.37*light),j===-8?warm[2]:inks[Math.round(6*light)]]);
+    }
+  }
+  // The nacelle's domed spinner faces the viewer at an angle.
+  const spinner=[];
+  for(let j=0;j<=7;j++) {
+    const a=j*Math.PI/14, radius=9.6*Math.cos(a);
+    const n=Math.max(1,Math.round(radius*turn/2.56));
+    for(let i=0;i<n;i++){
+      const b=i*turn/n, x=radius*Math.cos(b), y=radius*Math.sin(b),z=9.6*Math.sin(a);
+      if(sy*x*-1+sp*y+cy*z<0)continue;
+      const [u,v,k]=project(...toWorld(x,y,nose+z));
+      const light=Math.max(0,(y*.75+z*.62-x*.27)/9.6);
+      spinner.push([u,v,k*(1.19-.25*light),inks[Math.round(6*light)]]);
+    }
+  }
+  const blade=[];
+  // Airfoil sections are wider at the shoulder and twist toward the tip.
+  for(let i=0;i<31;i++){
+    const p=i/30,r=8+p*64;
+    const chord=6+8.8*Math.min(1,p/.19)-12.6*p**1.48;
+    const n=Math.max(1,Math.round(chord/2.26));
+    const twist=.39-.29*p;
+    for(let j=0;j<n;j++) {
+      const f=(j+.5)/n, cross=(f-.5)*chord;
+      const tangent=(p**3)*4.2+cross*Math.cos(twist);
+      const z=nose+1.1+cross*Math.sin(twist)+1.4*Math.sin(f*Math.PI);
+      blade.push([r,tangent,z,f]);
+    }
+  }
+  function group(ctx,points) {for(const [x,y,r,c] of points)mark(ctx,x,y,r,c)}
+  // Only the rotor moves. Rasterize the stationary field and tower once at
+  // the display resolution so the surrounding gallery can keep its cadence.
+  let plate;
+  function landscape() {
+    plate=document.createElement('canvas');
+    plate.width=900;plate.height=485;
+    const ctx=plate.getContext('2d');
+    ctx.scale(2.5,2.5);
+    group(ctx,dots);
+    for(const [u,v,r,ink,x,z] of land) {
+      const shade=x>=0&&x<79&&Math.abs(z+x*.22)<9-x*.055;
+      mark(ctx,u,v,r,shade?'#adb3a9':ink);
+    }
+    group(ctx,tower);
+    group(ctx,motor);
+  }
+  art.turbine=(ctx,t,s,prev,data)=>{
+    const rpm=data.rpm;
+    const angle=-.32+(t<0?0:t)*turn*rpm/60;
+    if(!plate)landscape();
+    ctx.drawImage(plate,0,0,360,194);
+    // Each blade traces the same orbit with exactly one third of a turn offset.
+    const faces=[];
+    for(let j=0;j<3;j++) {
+      const a=angle+turn*j/3, sin=Math.sin(a), cos=Math.cos(a);
+      for(const [r,cross,z,f] of blade) {
+        const [u,v,k]=project(...toWorld(r*sin+cross*cos,r*cos-cross*sin,z));
+        const light=.48+.34*(f-.5)+.21*Math.cos(a+.5);
+        const ink=j===0?warm[Math.round(5*light)]:inks[Math.floor(4*light)];
+        mark(ctx,u,v,k*1.65,'#fff');
+        faces.push([u,v,k*(.852+.085*(1-f)),ink]);
+      }
+    }
+    group(ctx,faces);
+    // Knock out the far-side blade roots under the near surface of the spinner.
+    const [x,y,k]=project(...toWorld(0,0,nose));
+    mark(ctx,x,y,9.85*k,'#fff');
+    group(ctx,spinner);
+  };
+})();
+
+// A folded height field. Trail vertices and ground take the same projection.
+// Elevations in this illustrative landscape are 10 m per vertical unit.
+(() => {
+  const clamp = x => Math.min(1,Math.max(0,x));
+  const ease = x => clamp(x)**2 * (3-2*clamp(x));
+  const sq = x => x*x;
+  function height(x,y){
+    const fold = 5*Math.sin(y*.086+x*.035)+3*Math.sin(x*.16-y*.055);
+    const hill = (cx,cy,rx,ry,h,slant=0) =>
+      h*Math.exp(-sq((x-cx+fold+slant*(y-cy))/rx)-sq((y-cy)/ry));
+    return hill(24,-34,38,49,93,.27) + hill(27,-32,16,19,14)
+      + hill(-71,-12,32,42,66,-.28) + hill(-105,5,28,38,28)
+      + hill(89,5,33,47,63,.39) + hill(120,-30,20,23,21)
+      + hill(-14,19,48,27,25,.39) + hill(-36,-56,39,31,28)
+      + hill(23,57,53,21,10,-.4) + hill(121,52,23,27,12);
+  }
+  const routes=[
+    [[-88,79],[-53,71],[-29,56],[-39,45],[-25,34],[6,24],[-7,13],[10,3],[21,-5],[15,-15],[29,-33]],
+    [[3,78],[-29,68],[-41,56],[-38,47],[-71,36],[-86,28],[-66,20],[-61,9],[-79,-12]],
+    [[-17,85],[23,77],[51,66],[83,59],[96,52],[78,41],[67,32],[78,23],[94,16],[87,4]]
+  ];
+  const ground=[];
+  const steps=88, rows=50;
+  for(let j=0;j<=rows;j++){
+    const y=89-j*3.56;
+    const row=[];
+    for(let i=0;i<=steps;i++){
+      const x=(i-steps/2)*3.53;
+      const z=height(x,y), dx=(height(x+1,y)-height(x-1,y))/2,dy=(height(x,y+1)-height(x,y-1))/2;
+      // The light rakes across the folds from the upper left.
+      const normal=(.84*dx-.28*dy+.51)/Math.hypot(1,dx,dy);
+      const distance=clamp((y+87)/160);
+      const fade=ease((Math.abs(x)-136)/30)*.65+ease((y-64)/27)*.72;
+      const density=clamp(.70-.49*normal+.21*distance-.6*fade);
+      const r=.42+density*.8+.18*distance;
+      const grey=Math.round(222-194*density);
+      row.push({x,y,z,r,ink:'rgb('+grey+','+(grey+2)+','+Math.max(0,grey-2)+')'});
+    }
+    ground.push(row);
+  }
+  function project(x,y,z,cs,sn){
+    return [180+x*cs-y*sn,130+.394*(x*sn+y*cs)-.91*z];
+  }
+  // Sample the trail on the surface, then space its dots by projected length
+  // in the middle view. Keeping their identities fixed avoids flicker on turn.
+  function buildTrail(knots){
+    const path=[];
+    let length=0,last;
+    for(let i=0;i<knots.length-1;i++)for(let j=0;j<28;j++){
+      const t=j/28, a=knots[Math.max(0,i-1)],b=knots[i],c=knots[i+1],d=knots[Math.min(i+2,knots.length-1)];
+      const [x,y]=[0,1].map(q=>b[q]+.5*t*(c[q]-a[q]+t*(2*a[q]-5*b[q]+4*c[q]-d[q]+t*(3*(b[q]-c[q])+d[q]-a[q]))));
+      const z=height(x,y),p=project(x,y,z,Math.cos(.24),Math.sin(.24));
+      if(last)length+=Math.hypot(p[0]-last[0],p[1]-last[1]);
+      last=p;path.push({x,y,z,length});
+    }
+    const [x,y]=knots.at(-1),z=height(x,y);
+    const dots=[], count=Math.round(length/6.1);
+    let k=0;
+    for(let i=0;i<count;i++){
+      const d=length*i/count;
+      while(k<path.length-1&&path[k].length<d)k++;
+      dots.push(path[k]);
+    }
+    dots.push({x,y,z});
+    return dots;
+  }
+  const trails=routes.map(buildTrail);
+  const edge=new Float32Array(724);
+  const dot=(ctx,x,y,r,ink)=>{
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=ink;ctx.fill();
+  };
+  art.terrain=(ctx,t,s)=>{
+    const beat=t<0?5.75:t%7.6;
+    const climb=ease((beat-.35)/4.72);
+    const view=climb-ease((beat-5.6)/2);
+    const yaw=.10+.28*view,cs=Math.cos(yaw),sn=Math.sin(yaw);
+    edge.fill(200);
+    // Project rows from front to back. Interpolate each row into a skyline
+    // buffer so the near face hides the entire back slope between dots.
+    for(const row of ground){
+      let lx,ly;
+      for(const p of row){
+        const [x,y]=project(p.x,p.y,p.z,cs,sn);
+        const k=Math.round(x*2);
+        const pitch=edge[k]-y;
+        if(pitch>.86&&x>p.r&&x<360-p.r&&y>p.r&&y<194-p.r){
+          const radius=Math.min(p.r,.44*pitch+.16*sn);
+          dot(ctx,x,y,radius,p.ink);
+        }
+        if(lx!==undefined)for(let a=Math.max(0,lx+1);a<=Math.min(723,k);a++){
+          const sample=ly+(y-ly)*(a-lx)/(k-lx);
+          if(sample<edge[a])edge[a]=sample;
+        }
+        lx=k;ly=y;
+      }
+    }
+    for(let x=5;x<360;x+=10)for(let y=7;y<194;y+=10)
+      if(y+4<edge[x*2])dot(ctx,x,y,1.18,'#e9eae6');
+    const trail=trails[s], end=trail.length-1;
+    const points=trail.map(p=>project(p.x,p.y,p.z,cs,sn));
+    for(const [x,y] of points)dot(ctx,x,y,3.48,'white');
+    points.forEach(([x,y],i)=>{
+      const d=climb*end-i, lit=t>=0&&d>=0&&d<5?1-d/5:0;
+      dot(ctx,x,y,2.34+.45*lit,lit>.56?'#ffab28':'#fa511b');
+    });
+    if(t>=0&&climb>0&&climb<1){
+      const tip=climb*end,index=Math.floor(tip),u=tip-index;
+      const [ax,ay]=points[index],[bx,by]=points[index+1];
+      const px=ax+(bx-ax)*u,py=ay+(by-ay)*u;
+      const size=3.55*ease(Math.min(tip,end-tip)/1.75);
+      dot(ctx,px,py,size+.72,'white');dot(ctx,px,py,size,'#f46a1e');
+    }
+    const [x,y]=points[end];
+    dot(ctx,x,y,6.05,'white');dot(ctx,x,y,4.85,'#f7551b');dot(ctx,x,y,2.1,'white');
+    const [x0,y0]=points[0];
+    dot(ctx,x0,y0,4.4,'white');dot(ctx,x0,y0,3.15,'#232420');
+  };
+})();
+
+// Section occupancy. Coordinates are measured from the center of the stage.
+// The stage and floor use finer marks than the rows of assignable seats.
+(() => {
+  const pos = [0,-1.055,1.055], filled = [132,111,93];
+  const banks = pos.map((theta,k)=>{
+    const seats=[];
+    for(let row=0;row<12;row++){
+      const radius=59+row*8.22, count=row+7;
+      for(let seat=0;seat<count;seat++){
+        const a=theta+(.5-(seat+.5)/count)*.968;
+        seats.push({x:radius*Math.sin(a),z:-radius*Math.cos(a),y:4+row*5.25,row,
+          score:((seats.length*71+(k+1)*23)%151)/151+row*.031});
+      }
+    }
+    seats.sort((a,b)=>a.score-b.score).forEach((p,i)=>p.taken=i<filled[k]);
+    // Precompute a small neighborhood. Perspective can compress the tangential
+    // spacing at the ends of a row, so size each mark to its nearest neighbor.
+    for(const a of seats)a.near=seats.filter(b=>a!==b&&Math.hypot(a.x-b.x,a.z-b.z,a.y-b.y)<15);
+    return seats;
+  });
+  const smooth=q=>q<0?0:q>=1?1:q*q*(3-2*q);
+  const stage=[];
+  for(let row=0;row<4;row++){
+    const r=36+row*3.4, n=Math.round(2*Math.PI*r/4);
+    for(let j=0;j<n;j++){
+      const a=2*Math.PI*j/n;
+      if(row>0&&Math.cos(a)<-.1)continue;
+      stage.push([r*Math.sin(a),r*Math.cos(a),5.5-row*2,row]);
+    }
+  }
+  const support=[];
+  for(let k=0;k<3;k++){
+    for(let j=0;j<=40;j++){
+      const a=pos[k]+(j/40-.5)*1.015;
+      for(let h=0;h<=11;h++)support.push([154*Math.sin(a),-154*Math.cos(a),h*5.5,j%8===0,a]);
+    }
+  }
+  art.venue=(c,t,s,previous)=>{
+    const goal=-.38*pos[s], from=previous==null?-.43:-.38*pos[previous];
+    const u=t<0?1:smooth(t/1.22);
+    const yaw=from+(goal-from)*u;
+    const cy=Math.cos(yaw),sy=Math.sin(yaw),pitch=.636, cs=Math.cos(pitch),sn=Math.sin(pitch);
+    function project(x,z,height){
+      const d=z*cy+x*sy,k=1.04*590/(590-d*cs-height*sn);
+      return [180+k*(x*cy-z*sy),145+k*(d*sn-height*cs),k];
+    }
+    function mark(x,y,r,color,hollow=false) {
+      if(x-r<0||x+r>360||y-r<0||y+r>194)return;
+      c.beginPath();c.arc(x,y,r,0,Math.PI*2);
+      if(hollow){c.strokeStyle=color;c.lineWidth=.77;c.stroke()}
+      else {c.fillStyle=color;c.fill()}
+    }
+    c.save();
+    for(let i=-21;i<=21;i++)for(let j=-19;j<=7;j++){
+      const [x,y,f]=project(i*11,j*11,-3);
+      mark(x,y,.99*f,'#313d41');
+    }
+    for(const [x,z,y,post,angle] of support){
+      const fade=smooth((Math.abs(angle+yaw)-1.3)/.27);
+      if(!fade)continue;
+      c.globalAlpha=fade*.84;
+      const [a,b,f]=project(x,z,y);
+      mark(a,b,(post?1.22:.75)*f,post?'#485356':'#354246');
+    }
+    c.globalAlpha=1;
+    for(let k=0;k<3;k++){
+      const focus=k===s;
+      for(const p of banks[k])p.at=project(p.x,p.z,p.y);
+      for(const p of banks[k]){
+        const [x,y,f]=p.at;
+        let gap=6.72*f;
+        for (const n of p.near){
+          const [a,b]=n.at;
+          gap=Math.min(gap,Math.sqrt((a-x)**2+(b-y)**2));
+        }
+        const radius=gap*.415;
+        const light=focus&&t>=0?Math.max(0,1-Math.abs(t-.88-p.row*.088)/.23):0;
+        const color=focus?(light>.58?'#ffe3a0':light>.12?'#ffac47':p.row<5?'#ff8039':'#ff6328'):(p.row<4?'#b2bab7':'#839195');
+        mark(x,y,p.taken?radius:radius*.63,p.taken?color:focus?'#bb7955':'#647377',!p.taken);
+      }
+    }
+    for(const side of [-1,1]){
+      const fade=smooth((side*yaw+.30)/.28);
+      if(!fade)continue;
+      c.globalAlpha=fade*.86;
+      const theta=1.58*side;
+      for(let j=0;j<26;j++){
+        const r=61+j*3.66, h=j*2.28;
+        for(let i=0;i<h;i+=4.5){
+          const [x,y,f]=project(r*Math.sin(theta),-r*Math.cos(theta),i);
+          mark(x,y,f*(j%4===0?1.05:.72),j%4===0?'#576467':'#3b484d');
+        }
+      }
+    }
+    c.globalAlpha=1;
+    for(const [x,z,y,row] of stage){
+      const [a,b,f]=project(x,z,y);
+      mark(a,b,(row?1.39:1.68)*f,['#ffdda0','#dfa26a','#a9724c','#745344'][row]);
+    }
+    for(let j=-5;j<=5;j++)for(let i=-5;i<=5;i++){
+      const d=Math.abs(i)+Math.abs(j);
+      if(i&&j&&d>3)continue;
+      const [x,y,f]=project(i*5.1,j*5.1,5.5);
+      const light=t<0?0:Math.max(0,1-Math.abs(t-.53-d*.036)/.22);
+      mark(x,y,(1.72-d*.12+.21*light)*f,light>.35?'#fffdf5':'#fff0be');
+    }
+    c.restore();
+  };
+})();
+
+// A traveling surface. A fixed point sees one crest per period, independent
+// of the projection and the number of particles drawn on the surface.
+(() => {
+
+  const mesh=[];
+  const colors=['#cdd1ce','#a5aca9','#7a837f','#515b58','#343b38','#202521','#181b18'];
+  for(let row=0;row<=45;row++){
+    const z=(row-22.5)*4.4;
+    const k=535/(535-z);
+    for(let col=-39;col<=39;col++){
+      const x=col*4.12;
+      // A slight change in heading along the front gives the swell its bow.
+      const u=(x*.89+z*.56+13*Math.sin(z*.024+x*.006))/168*2*Math.PI;
+      mesh.push({x,z,k,u});
+    }
+  }
+  art.swell=(ctx,t,s,prev,data)=>{
+    const p=(t<0?.12:t/data.seconds)*Math.PI*2;
+    const front=new Float32Array(721).fill(202);
+    let lastX, lastY;
+    const range=2*Math.PI;
+    const samples2=[];
+    // Compute a small near-to-far visibility mask. Marks behind the face of a
+    // breaking crest do not bleed through the front of the wave.
+    for(let i=mesh.length-1;i>=0;i--){
+      const {x,z,k,u}=mesh[i];
+      const a=u-p+.68,co=Math.cos(a),si=Math.sin(a);
+      const rise=co+.19*Math.cos(2*a+.28)+.055*Math.cos(3*a);
+      const b=(x*.012-z*.019)+p;
+      const h=28*rise+5*Math.cos(b)+3.1*Math.sin(2*a+z*.055);
+      const px=180+k*(x-8*si)*.985;
+      const py=94+k*(.392*z-h*.96);
+      const slot=Math.round(px*2);
+      const gap=front[slot]-py;
+      if(lastX>slot)for(let j=Math.max(0,slot);j<Math.min(721,lastX);j++){
+        front[j]=Math.min(front[j],py+(lastY-py)*(j-slot)/(lastX-slot));
+      }
+      lastX=slot;lastY=py;
+      if(px<2.4||px>357.6||py<2.4||py>191.6||gap<.31)continue;
+      const fade=Math.min(1,(px-1)/31,(359-px)/31,(z+110)/40);
+      const side=.5+.5*Math.sin(a+.32);
+      const intensity=Math.max(0,Math.min(6,Math.round((.58*side+.21*(co+1)+.12*z/100)*6)));
+      const crest=rise+.12*Math.sin(z*.06+2*a);
+      const color=crest>1.03?'#f7541d':crest>.85?'#ff8d48':crest>.7?'#ffc597':colors[intensity];
+      const radius=Math.min(k*(crest>.7?1.55:.88+.44*side+.19*(co+1)),.27+gap*.5);
+      samples2.push([px,py,radius,color,fade]);
+    }
+    ctx.save();
+    for(let j=0;j<19;j++)for(let i=0;i<36;i++){
+      const x=5+10*i,y=7+10*j;
+      const above=y<front[x*2]-6;
+      if(above||y>154||x<21||x>339){
+        ctx.beginPath();ctx.arc(x,y,1.15,0,range);ctx.fillStyle='#e6e8e4';ctx.fill();
+      }
+    }
+    for(let i=samples2.length-1;i>=0;i--){
+      const [x,y,r,col,opacity]=samples2[i];
+      ctx.globalAlpha=opacity;ctx.fillStyle=col;
+      ctx.beginPath();ctx.arc(x,y,r,0,range);ctx.fill();
+    }
+    ctx.restore();
+  };
+})();
+
+// Orthographic view of a fixed lunar sphere. A directional light rotates
+// through its phases. The projected lit fraction is (1 + cos(angle)) / 2.
+(() => {
+
+  const spots=[[-.32,-.30,.32],[.08,-.18,.20],[.34,-.04,.225],[.62,-.26,.123],
+    [-.74,.075,.19],[-.29,.029,.217],[-.054,.25,.089],[-.5,.38,.07],[.45,.47,.076],
+    [.04,.66,.088],[-.48,.19,.037],[.16,-.64,.08],[.24,.008,.078],[.36,-.35,.09],
+    [-.61,-.55,.054],[-.14,-.38,.045],[.70,.29,.03],[.58,.58,.053],[.53,-.119,.055]];
+  const sky=[],surface=[];
+  for(let y=0;y<19;y++)for(let x=0;x<36;x++){
+    const u=5+x*10,v=7+y*10;
+    if(Math.hypot(u-180,v-97)>99)sky.push([u,v]);
+  }
+  // Sample latitude rings at nearly equal arc lengths so that the limb
+  // recedes naturally, with visibly smaller, closer marks.
+  for(let j=0;j<93;j++){
+    const lat=((j+.5)/93-.5)*Math.PI, r=Math.cos(lat);
+    const n=Math.max(2,Math.round(93*r));
+    for(let i=0;i<n;i++){
+      const lon=((i+.5)/n-.5)*Math.PI;
+      const x=r*Math.sin(lon),y=Math.sin(lat),z=r*Math.cos(lon);
+      const xx=x*.97-y*.243,yy=y*.97+x*.243;
+      let rock=1;
+      for(const [a,b,radius] of spots){
+        const d=Math.hypot(xx-a,yy-b)/radius+.058*Math.sin(x*54)*Math.cos(y*37);
+        if(d<1)rock=Math.min(rock,.54+.24*d);
+        else if(d<1.17&&radius<.115)rock=1.24;
+      }
+      surface.push([180+91*xx,97+91*yy,x,z,rock*(.92+.08*Math.cos(x*94+y*71))]);
+    }
+  }
+  const palette=['#af552c','#df6026','#fa7e30','#ff9e43','#ffb958','#ffcb78','#ffdc93','#ffe5af','#fff0cb','#fff7de'];
+  art.moon=(c,t,s,prev,data,prior)=>{
+    for(const [x,y] of sky)dot(c,x,y,1.17,'#354044');
+    const to=Math.acos(2*data.fraction-1);
+    const from=!prior?Math.PI-.27:Math.acos(2*prior.fraction-1);
+    const a=from+(to-from)*easeInOut(t,1.95);
+    const lx=Math.sin(a),lz=Math.cos(a);
+    for(const [u,v,x,z,rock] of surface){
+      const light=x*lx+z*lz;
+      if(light<=0){
+        dot(c,u,v,.41+.31*z,z<.20?'#536369':'#3e4b50');
+      }else{
+        const strength=Math.pow(light,.48)*rock;
+        const index=Math.min(9,Math.floor(10.6*strength));
+        dot(c,u,v,Math.min(1.36,(.51+.71*Math.sqrt(z))*(.86+.33*strength)),palette[index]);
+      }
+    }
+  };
+})();
+
+// Sixty equal bins. Open bays keep the same dotted geometry as occupied
+// ones. Separate the three decks along their vertical axis for inspection.
+(() => {
+  const sides=[
+    ['#ff9555','#ff621e','#ce4013'],
+    ['#ffb073','#ff7628','#e2511a'],
+    ['#ff9a57','#f85c1d','#b93918']
+  ];
+  const bays=[];
+  for(let level=0;level<3;level++)for(let i=0;i<5;i++)for(let j=0;j<4;j++){
+    bays.push({level,i,j,order:level*20+(3-j)*5+i});
+  }
+  const project=(i,j,h,spread)=>{
+    const x=(i-2.5)*.8-(j-2)*.6,z=(i-2.5)*.6+(j-2)*.8;
+    return [180+x*38,97+z*7.35-(h-1.5)*17.5-spread];
+  };
+  const blocks=bays.map(({i,j,level,order})=>{
+    const points=[];
+    for(let side=0;side<3;side++){
+      const cols=side===2?6:8,rows=side===0?6:5;
+      for(let u=0;u<cols;u++)for(let v=0;v<rows;v++){
+        const a=.06+.88*(u+.5)/cols,b=.06+.88*(v+.5)/rows;
+        const dx=side===2?.96:a,dy=side===1?.96:side===2?a:b,dh=side===0?.96:b;
+        const [x,y]=project(i+dx,j+dy,level+dh,0);
+        points.push([x,y,side,u===0||v===0||u===cols-1||v===rows-1]);
+      }
+    }
+    const hull=[[0,0,1],[1,0,1],[1,0,0],[1,1,0],[0,1,0],[0,1,1]].map(([a,b,h])=>project(i+a,j+b,level+h,0));
+    return {points,hull,order,level,depth:i*.6+j*.8+level*8};
+  }).sort((a,b)=>a.depth-b.depth);
+  art.storage=(ctx,t,s,prev,data)=>{
+    const n=data.used,k=easeInOut(t,1.45);
+    backdrop(ctx,(x,y)=>Math.abs(x-180)<130&&Math.abs(y-97)<95-Math.abs(x-180)*.16);
+    for(const {points,hull,order,level} of blocks){
+      const dy=(1-level)*44.5*k;
+      const occupied=order<n;
+      {
+        ctx.beginPath();
+        for(const [x,y] of hull)ctx.lineTo(x,y+dy);
+        ctx.closePath();ctx.fillStyle=occupied?'white':'rgba(255,255,255,.83)';ctx.fill();
+      }
+      for(const [x,y,face,edge] of points){
+        if(!occupied&&!edge)continue;
+        const r=occupied?[1.02,1.39,1.38][face]:.81;
+        dot(ctx,x,y+dy,r,occupied?sides[level][face]:['#c9cfca','#b2bab4','#969e99'][face]);
+      }
+    }
+  };
+})();
+
+// Pure readings and DOM bindings share one validation path. No arbitrary
+// caption overrides: a value and its geometry must describe the same data.
+const lookup = new Map(catalog.map(card => [card.id, card]));
+const format = new Intl.NumberFormat('en-US', {maximumFractionDigits:3});
+const num = n => format.format(n);
+const percent = ratio => num(Math.round(ratio * 1000) / 10) + '%';
+const completion = d => Math.min(100,Math.round(d.value / d.goal * 100));
+const seconds = name => parseFloat(tokens['motion.' + name]) / 1000;
+const width = parseFloat(tokens['chart.width']), height = parseFloat(tokens['chart.height']);
+
+function cardFor(id) {
+  const item=lookup.get(id);
+  if (!item) throw new RangeError('Unknown story: ' + id);
+  return item;
+}
+function readStory(id, data) {
+  const item=cardFor(id);
+  if(item.binding!=='data') throw new TypeError(id+' is a study. Use a sample or implement a data binding.');
+  if(!data || typeof data!=='object' || Array.isArray(data)) throw new TypeError('Expected a data object for '+id);
+  const required=Object.keys(item.samples[0].data);
+  if(Object.keys(data).length!==required.length || required.some(k=>!Object.hasOwn(data,k)))
+    throw new TypeError('Expected exactly: '+required.join(', '));
+  const check=(ok,why)=>{if(!ok)throw new RangeError(id+': '+why)};
+  const range=(k,lo,hi,integer=true)=>{
+    const n=data[k];
+    check((integer?Number.isSafeInteger(n):Number.isFinite(n)) && n>=lo && n<=hi,k+' out of range');
+    return n;
+  };
+  const count=k=>range(k,0,Number.MAX_SAFE_INTEGER);
+  if('total' in data)range('total',1,Number.MAX_SAFE_INTEGER);
+  const {total}=data;
+  let value, detail;
+  switch(id){
+    case 'sun':
+      check(typeof data.time==='string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(data.time),'use local HH:mm');
+      check(typeof data.location==='string' && data.location.trim(),'supply a location');
+      value=data.time; detail=data.location;break;
+    case 'target': {
+      const actual=range('value',0,1e9,false),goal=range('goal',.001,1e9,false);
+      value=percent(actual/goal); detail=num(actual)+' of '+num(goal)+' kWh';break;
+    }
+    case 'arch': {
+      const n=count('count');check(count('earlier')<=total-n,'windows exceed total');
+      value=percent(n/total); detail=num(n)+' first scan'+(n===1?'':'s');break;
+    }
+    case 'curtain':
+      check(count('before')<=total,'before exceeds total');
+      value=percent(data.before/total);detail=num(data.before)+' of '+num(total);break;
+    case 'party':
+      check(count('orders')<=total,'orders exceeds total');
+      value=range('size',1,8)+(data.size===1?' ticket':' tickets');
+      detail=num(data.orders)+(data.orders===1?' order':' orders')+' · '+percent(data.orders/total);break;
+    case 'theatre':
+      value=percent(range('scanned',0,120)/120);detail=data.scanned+' of 120';break;
+    case 'storage':
+      value=range('used',0,60)+' of 60';detail=(60-data.used)+' open';break;
+    case 'moon': {
+      const f=range('fraction',0,1,false);
+      value=percent(f); detail=f===0?'new moon':f===1?'full moon':f===.5?'first quarter':f<.5?'waxing crescent':'waxing gibbous';break;
+    }
+    case 'chat':
+      check(count('referred')<=total,'referred exceeds total');
+      value=percent(data.referred/total);detail=num(data.referred)+' by word of mouth';break;
+    case 'turbine':
+      value=num(range('rpm',1,60,false))+' rpm';detail=num(60/data.rpm)+' s per turn';break;
+    case 'swell':
+      value=num(range('seconds',1,120,false))+' s';detail='between crests';break;
+    default: throw new Error('No binding for '+id);
+  }
+  return {title:item.title,value,detail};
+}
+
+function paint(ctx,item,t,index,previous,data,prior){
+  ctx.save();
+  try {
+    ctx.clearRect(0,0,width,height);
+    if(t<0&&['sun','arch','chat'].includes(item.id))t=0;
+    if(storyExtras[item.id])storyExtras[item.id](ctx,t,width,height,index);
+    else art[item.id](ctx,t,index,previous,data,prior);
+  } finally {ctx.restore()}
+}
+
+function mountStory(host,id,options={}){
+  const item=cardFor(id);
+  if(!host || host.nodeType!==1 || host.childNodes.length)throw new TypeError('Provide an empty host element');
+  const figure=document.createElement('figure');
+  figure.className='cp-story'+(item.dark?' cp-night':'');
+  figure.innerHTML='<canvas aria-hidden="true" width="900" height="485"></canvas><figcaption><span></span><strong></strong><small></small></figcaption>';
+  const canvas=figure.querySelector('canvas'),ctx=canvas.getContext('2d');
+  ctx.scale(canvas.width/width,canvas.height/height);
+  const pref=matchMedia('(prefers-reduced-motion: reduce)');
+  let current,previous,visible=false,disposed=false,frame=0,age=0,last=0;
+  const draw=t=>paint(ctx,item,t,current.index,previous?.index,current.data,previous?.data);
+  const limit=()=>item.cadence==='Loop'?Infinity:item.cadence==='Once'?seconds('settle'):previous?seconds('change'):0;
+  function tick(now){
+    frame=0;
+    if(now-last>=31){
+      age+=(now-last)/1000;last=now;draw(age);
+    }
+    if(age<limit()) frame=requestAnimationFrame(tick);
+  }
+  function sync(){
+    cancelAnimationFrame(frame);frame=0;
+    if(disposed)return;
+    if(pref.matches){draw(-1);return}
+    if(visible&&!document.hidden&&age<limit()){last=performance.now();frame=requestAnimationFrame(tick)}
+  }
+  function update(next){
+    if(disposed)throw new Error('Story was destroyed');
+    if(!next || typeof next!=='object' || Array.isArray(next) || Object.keys(next).some(k=>!['data','sample'].includes(k)) || ('sample' in next && 'data' in next))
+      throw new TypeError('Use either {sample} or {data}');
+    const index='sample' in next?next.sample:item.start;
+    if(!Number.isInteger(index)||!item.samples[index])throw new RangeError('Invalid sample');
+    const sample=item.samples[index],data='data' in next?next.data:sample.data;
+    const reading=item.binding==='data'||'data' in next?readStory(id,data):sample;
+    previous=current;current={index,data:data&&{...data}};age=0;
+    figure.querySelector('span').textContent=item.title;
+    figure.querySelector('strong').textContent=reading.value;
+    figure.querySelector('small').textContent=reading.detail;
+    draw(pref.matches||limit()===0?-1:0);sync();
+  }
+  update(options);
+  host.append(figure);
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});
+  observer.observe(figure);
+  pref.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  return {update,destroy(){
+    disposed=true;cancelAnimationFrame(frame);observer.disconnect();
+    pref.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync);
+    figure.remove();
+  }};
+}
+
+(() => {
+const $=s=>document.querySelector(s);
+const arrow='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 14.5 14 4M4 4h10v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+for(let i=0;i<25;i++)$('#logo').innerHTML+='<circle cx="'+(3.5+i%5*7)+'" cy="'+(3.5+Math.floor(i/5)*7)+'" r="'+(Math.abs(i%5-2)+Math.abs(Math.floor(i/5)-2)<3?3.08:1.38)+'" fill="'+(i===12?I:O)+'"/>';
+document.querySelectorAll('nav a,.foot a').forEach(a=>a.insertAdjacentHTML('beforeend',arrow));
+const viewer=$('#viewer'),pref=matchMedia('(prefers-reduced-motion: reduce)');
+let inspected=null,then=0,raf=0;
+const pictures=new Map(),visible=new Set();
+const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target)}schedule()});
+function makeCard(el,item,detail){
+ el.classList.toggle('night',item.dark);
+ el.innerHTML='<canvas width="900" height="485" aria-hidden="true"></canvas><span class="copy"><span class="title">'+item.title+'</span><span class="read"><strong></strong><small></small></span>'+(detail?'':'<span class="legend">'+item.story.slice(0,-1)+' · '+item.form+arrow+'</span>')+'</span>';
+ const canvas=el.querySelector('canvas'),ctx=canvas.getContext('2d');
+ ctx.scale(2.5,2.5);
+ pictures.set(canvas,{item,detail,ctx,index:item.start,age:0,previous:null});observer.observe(canvas);
+ update(el,item,item.start);
+ draw(canvas,pref.matches||item.cadence==='On change'?-1:0);
+}
+function update(el,item,i){
+ const {value:v,detail:sub}=item.samples[i];el.querySelector('strong').textContent=v;el.querySelector('small').textContent=sub;
+}
+function draw(canvas,t){
+ const {item,ctx,index,previous}=pictures.get(canvas);
+ paint(ctx,item,t,index,previous,item.samples[index].data,item.samples[previous]?.data);
+}
+function active(v){
+ if(!v||v.detail!==viewer.open)return false;
+ if(v.item.cadence==='Loop')return true;
+ if(v.item.cadence==='Once')return v.age<seconds('settle');
+ return v.previous!=null&&v.age<seconds('change');
+}
+function render(now){
+ raf=0;
+ if(now-then>=31){
+  const dt=(now-then)/1000;then=now;
+  for(const canvas of visible){
+   const view=pictures.get(canvas);
+   if(!active(view))continue;
+   view.age+=dt;draw(canvas,view.age);
+  }
+ }
+ if([...visible].some(c=>active(pictures.get(c))))raf=requestAnimationFrame(render);
+}
+function schedule(){
+ cancelAnimationFrame(raf);raf=0;
+ if(pref.matches){for(const c of pictures.keys())draw(c,-1);return}
+ if(document.hidden||!visible.size)return;
+ then=performance.now();raf=requestAnimationFrame(render);
+}
+function select(i){
+ const canvas=$('#sample canvas'),v=pictures.get(canvas);
+ if(v.index!==i){v.previous=v.index;v.index=i;v.age=0;draw(canvas,pref.matches?-1:0)}
+ update($('#sample'),inspected,i);
+ document.querySelectorAll('.choices button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ schedule();
+}
+function releaseSample(){
+ const canvas=$('#sample canvas');
+ if(!canvas)return;
+ observer.unobserve(canvas);visible.delete(canvas);pictures.delete(canvas);
+}
+function inspect(item){
+ releaseSample();
+ inspected=item;
+ $('#pattern').textContent=item.form;
+ makeCard($('#sample'),item,true);
+ $('.choices').replaceChildren();
+ item.samples.forEach(({label},i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>select(i);$('.choices').append(b)});
+ $('.explain').innerHTML='<h3>'+item.question+'</h3><p>'+item.meaning+'</p><h4>'+item.story.slice(0,-1)+' · '+item.cadence+'</h4><p>'+item.action+'</p><h4>Data needed</h4><p>'+item.needs+'</p><h4>When to switch</h4><p>'+item.limit+'</p>';
+ viewer.showModal();select(item.start);viewer.scrollTop=0;
+}
+$('#close').onclick=()=>viewer.close();
+viewer.onclose=()=>{if(viewer.open)return;releaseSample();inspected=null;schedule()};
+viewer.onclick=e=>{if(e.target===viewer){const r=viewer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close()}};
+for(const item of catalog){
+ const tile=document.createElement('button');tile.className='tile';tile.dataset.group=item.group;tile.dataset.id=item.id;
+ tile.setAttribute('aria-haspopup','dialog');tile.onclick=()=>inspect(item);$('#gallery').append(tile);makeCard(tile,item,false);
+}
+const guidance={
+ '3D':'Seven studies in depth. Choose a card to try three readings and see what the movement reveals.',
+ Flat:'Whole dots form the picture. Smaller marks keep the grid visible in the spaces between.',
+ Scenes:'Show a familiar action. The sun rises, a friend replies, or a curtain opens.',
+ Paths:'Trace a meaningful sequence from its origin to its destination. Keep the route visible at rest.',
+ Places:'Orient the viewer. A globe turns toward a site, and wind travels in from its source.',
+ Counts:'Give each mark a fixed meaning. Keep the whole visible while the reader compares its parts.',
+ Loop:'Repeat an action when seeing it again helps explain the subject or follow a path.',
+ Once:'Guide the eye to a place, a peak or the end of a count. Hold the result.',
+ 'On change':'Keep the picture still until someone chooses a different reading. Emphasize only what changed.',
+ Venue:'Three fictional examples use ticket orders and timed first scans.'
+};
+const filters={style:['All','3D','Flat'],story:['All','Scenes','Paths','Places','Counts'],cadence:['All','Loop','Once','On change'],group:['All','Time','Shares','Places','Signals','Venue']};
+function filter(group){
+ const key=$('#dimension').value;
+ document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)));
+ let count=0;
+ for(const tile of document.querySelectorAll('.tile')){
+  const v=pictures.get(tile.querySelector('canvas'));
+  tile.hidden=group!=='All'&&v.item[key]!==group;
+  if(!tile.hidden)count++;
+ }
+ $('#count').textContent=count;
+ $('#guidance').textContent=guidance[group]||'';
+ $('#guidance').hidden=!guidance[group]||($('#dimension').value==='group'&&group!=='Venue');
+}
+function browse(){
+ $('.filters').replaceChildren();
+ for(const group of filters[$('#dimension').value]){
+  const b=document.createElement('button');b.textContent=group;b.onclick=()=>filter(group);$('.filters').append(b);
+ }
+ filter('All');
+}
+$('#dimension').onchange=browse;
+const openStyle=new URLSearchParams(location.search).get('style');
+if(openStyle==='3d'||openStyle==='flat')$('#dimension').value='style';
+browse();
+if(openStyle==='3d'||openStyle==='flat')filter(openStyle==='3d'?'3D':'Flat');
+document.addEventListener('visibilitychange',schedule);pref.addEventListener('change',schedule);
+
+})();
+})();</script></body></html>

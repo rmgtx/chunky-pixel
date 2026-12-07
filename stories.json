@@ -1,0 +1,860 @@
+[
+  {
+    "id": "terrain",
+    "group": "Places",
+    "title": "Net climb",
+    "form": "Mountain trail",
+    "question": "How much higher is the finish?",
+    "meaning": "The black dot marks the trailhead. The orange ring marks the finish. Net climb is the difference between their elevations, even if the trail dips along the way.",
+    "needs": "A terrain model and a route in the same coordinates. Both endpoints use the same elevation reference.",
+    "limit": "Use an elevation profile to compare gradients or total uphill effort.",
+    "start": 0,
+    "dark": false,
+    "style": "3D",
+    "story": "Paths",
+    "cadence": "Loop",
+    "action": "The view turns to separate the ridges as light follows the switchbacks uphill. The trail holds at the summit before the next climb.",
+    "source": "src/art/terrain.js",
+    "binding": "study",
+    "samples": [
+      {
+        "label": "Summit",
+        "value": "1,080 m",
+        "detail": "6 to 1,086 m"
+      },
+      {
+        "label": "West ridge",
+        "value": "705 m",
+        "detail": "40 to 745 m"
+      },
+      {
+        "label": "East ridge",
+        "value": "635 m",
+        "detail": "11 to 646 m"
+      }
+    ]
+  },
+  {
+    "id": "venue",
+    "group": "Places",
+    "title": "Section occupancy",
+    "form": "Seating bowl",
+    "question": "Which seats are still open?",
+    "meaning": "Each section has 150 seats. Orange seats are taken in the selected section. Gray seats are taken elsewhere. A hollow dot marks an open seat.",
+    "needs": "A seating plan with a location, section and occupancy status for every seat at one instant. This is a fictional venue.",
+    "limit": "Use a table for exact comparisons. General admission data cannot tell you which seats are open.",
+    "start": 0,
+    "dark": true,
+    "style": "3D",
+    "story": "Places",
+    "cadence": "Once",
+    "action": "The viewpoint pivots toward the selected bank. Light travels from the stage to its back row, revealing the open seats along the way.",
+    "source": "src/art/venue.js",
+    "binding": "study",
+    "samples": [
+      {
+        "label": "Center",
+        "value": "88%",
+        "detail": "132 of 150 seats"
+      },
+      {
+        "label": "West",
+        "value": "74%",
+        "detail": "111 of 150 seats"
+      },
+      {
+        "label": "East",
+        "value": "62%",
+        "detail": "93 of 150 seats"
+      }
+    ]
+  },
+  {
+    "id": "turbine",
+    "group": "Signals",
+    "title": "Rotor speed",
+    "form": "Wind turbine",
+    "question": "How fast is the rotor turning?",
+    "meaning": "The orange blade marks a complete revolution each time it passes the top. All three blades turn together at the selected rate.",
+    "needs": "Revolutions per minute, held constant for each sample. Divide 60 by that rate to get seconds per turn.",
+    "limit": "Use a time series for changing speed. A power reading needs a separate measurement.",
+    "start": 0,
+    "dark": false,
+    "style": "3D",
+    "story": "Scenes",
+    "cadence": "Loop",
+    "action": "The blade takes exactly one indicated period to turn. Compare Ridge and Valley to see the difference between a five-second and a seven-and-a-half-second rotation.",
+    "source": "src/art/turbine.js",
+    "binding": "data",
+    "samples": [
+      {
+        "label": "Ridge",
+        "value": "12 rpm",
+        "detail": "5 s per turn",
+        "data": {
+          "rpm": 12
+        }
+      },
+      {
+        "label": "Coast",
+        "value": "15 rpm",
+        "detail": "4 s per turn",
+        "data": {
+          "rpm": 15
+        }
+      },
+      {
+        "label": "Valley",
+        "value": "8 rpm",
+        "detail": "7.5 s per turn",
+        "data": {
+          "rpm": 8
+        }
+      }
+    ]
+  },
+  {
+    "id": "swell",
+    "group": "Time",
+    "title": "Swell period",
+    "form": "Wave surface",
+    "question": "How far apart are the crests in time?",
+    "meaning": "Orange dots follow the high edge of each wave. Pick a fixed spot and watch the interval between crests. The dots on the surface describe shape.",
+    "needs": "A wave period in seconds. This idealized repeating swell uses illustrative height and direction.",
+    "limit": "Use a buoy trace to inspect individual waves, irregular timing or measured heights.",
+    "start": 0,
+    "dark": false,
+    "style": "3D",
+    "story": "Scenes",
+    "cadence": "Loop",
+    "action": "A wave advances across the grid. The pattern returns once per measured period, so a longer interval means a slower rhythm.",
+    "source": "src/art/ocean.js",
+    "binding": "data",
+    "samples": [
+      {
+        "label": "Outer reef",
+        "value": "6 s",
+        "detail": "between crests",
+        "data": {
+          "seconds": 6
+        }
+      },
+      {
+        "label": "Inlet",
+        "value": "4 s",
+        "detail": "between crests",
+        "data": {
+          "seconds": 4
+        }
+      },
+      {
+        "label": "Offshore",
+        "value": "8 s",
+        "detail": "between crests",
+        "data": {
+          "seconds": 8
+        }
+      }
+    ]
+  },
+  {
+    "id": "storage",
+    "group": "Shares",
+    "title": "Storage in use",
+    "form": "Exploded stack",
+    "question": "How many bays are available?",
+    "meaning": "Each block represents one bay. Orange blocks are occupied. Pale dotted outlines keep the unoccupied space visible. Each of the three levels holds 20 bays.",
+    "needs": "A fixed layout and the occupied or open state of each bay. This example fills a layer before moving up.",
+    "limit": "Use a floor plan for picking locations, or a table if a single empty bay would change the decision.",
+    "start": 0,
+    "dark": false,
+    "style": "3D",
+    "story": "Counts",
+    "cadence": "Once",
+    "action": "The stack separates vertically to expose the upper faces of bays hidden beneath the next level. No inventory moves between levels.",
+    "source": "src/art/storage.js",
+    "binding": "data",
+    "samples": [
+      {
+        "label": "Depot A",
+        "value": "37 of 60",
+        "detail": "23 open",
+        "data": {
+          "used": 37
+        }
+      },
+      {
+        "label": "Depot B",
+        "value": "52 of 60",
+        "detail": "8 open",
+        "data": {
+          "used": 52
+        }
+      },
+      {
+        "label": "Depot C",
+        "value": "19 of 60",
+        "detail": "41 open",
+        "data": {
+          "used": 19
+        }
+      }
+    ]
+  },
+  {
+    "id": "moon",
+    "group": "Shares",
+    "title": "Moon illumination",
+    "form": "Lunar phase",
+    "question": "How much of the Moon looks bright?",
+    "meaning": "The warm surface is sunlit. The dim dots preserve the outline of the Moon in shadow. The percentage describes the illuminated share of the visible disk.",
+    "needs": "The fraction illuminated and which side is lit. These examples show three illustrative waxing phases.",
+    "limit": "Use a dated calendar to find the next full moon. These phases have no assigned dates.",
+    "start": 0,
+    "dark": true,
+    "style": "3D",
+    "story": "Scenes",
+    "cadence": "Once",
+    "action": "Light moves across a fixed sphere until the bright area reaches the chosen fraction. Time is compressed to show how the shadow curves.",
+    "source": "src/art/moon.js",
+    "binding": "data",
+    "samples": [
+      {
+        "label": "Gibbous",
+        "value": "68%",
+        "detail": "waxing gibbous",
+        "data": {
+          "fraction": 0.68
+        }
+      },
+      {
+        "label": "Crescent",
+        "value": "22%",
+        "detail": "waxing crescent",
+        "data": {
+          "fraction": 0.22
+        }
+      },
+      {
+        "label": "Nearly full",
+        "value": "94%",
+        "detail": "waxing gibbous",
+        "data": {
+          "fraction": 0.94
+        }
+      }
+    ]
+  },
+  {
+    "id": "sun",
+    "group": "Time",
+    "title": "Sunrise",
+    "form": "Horizon",
+    "question": "When does the day begin?",
+    "meaning": "Use a familiar scene to identify a moment at a glance. The time below it is the reading. The moving sun illustrates sunrise and does not track the current hour.",
+    "needs": "A local time, calendar date and time zone. Use a second timestamp if the event can slip.",
+    "limit": "Use a timeline when a viewer needs to compare several events or measure the time between them.",
+    "start": 0,
+    "dark": false,
+    "style": "Flat",
+    "story": "Scenes",
+    "cadence": "Loop",
+    "action": "The sun climbs above the hills and drops behind them again. The clock stays on the selected city’s sunrise.",
+    "source": "src/art/shapes.js",
+    "binding": "data",
+    "samples": [
+      {
+        "label": "Lisbon",
+        "value": "07:21",
+        "detail": "Lisbon",
+        "data": {
+          "time": "07:21",
+          "location": "Lisbon"
+        }
+      },
+      {
+        "label": "Austin",
+        "value": "07:17",
+        "detail": "Austin",
+        "data": {
+          "time": "07:17",
+          "location": "Austin"
+        }
+      },
+      {
+        "label": "Kyoto",
+        "value": "05:41",
+        "detail": "Kyoto",
+        "data": {
+          "time": "05:41",
+          "location": "Kyoto"
+        }
+      }
+    ]
+  },
+  {
+    "id": "chat",
+    "group": "Signals",
+    "title": "Referral source",
+    "form": "Pixel portrait",
+    "question": "What brought people here?",
+    "meaning": "A two-way conversation represents a personal referral. The illustration identifies the answer. The percentage uses all orders in that edition, including unanswered orders.",
+    "needs": "A named response, its order count and the number of eligible orders. Here each edition has 1,000 orders.",
+    "limit": "Use a recognizable subject when one result deserves attention. Open the full breakdown for comparisons.",
+    "start": 0,
+    "dark": false,
+    "style": "Flat",
+    "story": "Scenes",
+    "cadence": "Loop",
+    "action": "The dots in the first bubble form a message. The second bubble answers, showing how a recommendation travels.",
+    "source": "src/art/shapes.js",
+    "binding": "data",
+    "samples": [
+      {
+        "label": "Spring",
+        "value": "40%",
+        "detail": "400 by word of mouth",
+        "data": {
+          "referred": 400,
+          "total": 1000
+        }
+      },
+      {
+        "label": "Summer",
+        "value": "37%",
+        "detail": "370 by word of mouth",
+        "data": {
+          "referred": 370,
+          "total": 1000
+        }
+      },
+      {
+        "label": "Fall",
+        "value": "46%",
+        "detail": "460 by word of mouth",
+        "data": {
+          "referred": 460,
+          "total": 1000
+        }
+      }
+    ]
+  },
+  {
+    "id": "arch",
+    "group": "Venue",
+    "title": "Final 15 minutes",
+    "form": "Arrival arch",
+    "question": "How concentrated was the rush at the doors?",
+    "meaning": "The arch reads from earlier on the left to later on the right. Orange marks the share of first scans in the final 15 minutes before the start. The center star is illustrative.",
+    "needs": "One verified first scan per ticket, a scheduled start and mutually exclusive time windows. Earlier scans precede the selected window.",
+    "limit": "Small intervals can round to zero dots. Keep an interval selector or table for exact counts, as the Ticket Desk does.",
+    "start": 0,
+    "dark": false,
+    "style": "Flat",
+    "story": "Paths",
+    "cadence": "Loop",
+    "action": "A sweep follows arrival order from early to late. The orange span stays fixed so you can judge the size of the rush.",
+    "source": "src/art/shapes.js",
+    "binding": "data",
+    "samples": [
+      {
+        "label": "Festival",
+        "value": "43%",
+        "detail": "430 first scans",
+        "data": {
+          "earlier": 350,
+          "count": 430,
+          "total": 1000
+        }
+      },
+      {
+        "label": "Matinee",
+        "value": "52.5%",
+        "detail": "210 first scans",
+        "data": {
+          "earlier": 120,
+          "count": 210,
+          "total": 400
+        }
+      },
+      {
+        "label": "Evening",
+        "value": "45%",
+        "detail": "135 first scans",
+        "data": {
+          "earlier": 110,
+          "count": 135,
+          "total": 300
+        }
+      }
+    ]
+  },
+  {
+    "id": "curtain",
+    "group": "Venue",
+    "title": "Before showtime",
+    "form": "Curtain up",
+    "question": "How many guests were inside when the show began?",
+    "meaning": "The audience has 100 dots. Each orange dot represents one rounded percentage point of first scans before showtime. The remaining dots represent scans at or after the start.",
+    "needs": "First scans with timestamps and a scheduled start. Each ticket counts once.",
+    "limit": "Use the arrival arch to see how close to showtime people arrived.",
+    "start": 0,
+    "dark": true,
+    "style": "Flat",
+    "story": "Scenes",
+    "cadence": "Loop",
+    "action": "The curtains part at showtime. The house below stays in full view so the split is clear at every frame.",
+    "source": "src/art/curtainArt.js",
+    "binding": "data",
+    "samples": [
+      {
+        "label": "Festival",
+        "value": "78%",
+        "detail": "780 of 1,000",
+        "data": {
+          "before": 780,
+          "total": 1000
+        }
+      },
+      {
+        "label": "Matinee",
+        "value": "82.5%",
+        "detail": "330 of 400",
+        "data": {
+          "before": 330,
+          "total": 400
+        }
+      },
+      {
+        "label": "Evening",
+        "value": "81.7%",
+        "detail": "245 of 300",
+        "data": {
+          "before": 245,
+          "total": 300
+        }
+      }
+    ]
+  },
+  {
+    "id": "party",
+    "group": "Venue",
+    "title": "Tickets per order",
+    "form": "Ticket stubs",
+    "question": "What size order is most common?",
+    "meaning": "Each stub is a ticket in one order. Four is the most common size in this fictional sample of 1,000 orders.",
+    "needs": "Count valid tickets in each order. Divide the number of orders of the chosen size by all orders.",
+    "limit": "Use a frequency table to compare many sizes. One order can cover several households.",
+    "start": 0,
+    "dark": false,
+    "style": "Flat",
+    "story": "Scenes",
+    "cadence": "Loop",
+    "action": "Each ticket takes a stamp in turn. The complete order holds long enough to count. A stamp illustrates issuance, never attendance.",
+    "source": "src/art/ticketArt.js",
+    "binding": "data",
+    "samples": [
+      {
+        "label": "Four",
+        "value": "4 tickets",
+        "detail": "240 orders · 24%",
+        "data": {
+          "size": 4,
+          "orders": 240,
+          "total": 1000
+        }
+      },
+      {
+        "label": "Two",
+        "value": "2 tickets",
+        "detail": "180 orders · 18%",
+        "data": {
+          "size": 2,
+          "orders": 180,
+          "total": 1000
+        }
+      },
+      {
+        "label": "Six",
+        "value": "6 tickets",
+        "detail": "125 orders · 12.5%",
+        "data": {
+          "size": 6,
+          "orders": 125,
+          "total": 1000
+        }
+      }
+    ]
+  },
+  {
+    "id": "distribution",
+    "group": "Shares",
+    "title": "Arrival window",
+    "form": "Arrival groups",
+    "question": "Did most guests arrive in the final 15 minutes?",
+    "meaning": "One dot is one guest. The dotted dividers separate the three time windows. Wider groups contain more people. Width does not measure minutes.",
+    "needs": "A scheduled start and a first arrival time for each guest. This example uses a fictional group of 100.",
+    "limit": "Use the arrival arch when more than three time windows matter, or a timeline for exact minutes.",
+    "start": 1,
+    "dark": false,
+    "style": "Flat",
+    "story": "Counts",
+    "cadence": "On change",
+    "action": "Selecting a window highlights only its guests. The other two groups stay in place for comparison.",
+    "source": "src/art/extra.js",
+    "binding": "study",
+    "samples": [
+      {
+        "label": "Earlier",
+        "value": "20%",
+        "detail": "20 arrived earlier"
+      },
+      {
+        "label": "Final 15 min",
+        "value": "60%",
+        "detail": "60 of 100 guests"
+      },
+      {
+        "label": "At or after",
+        "value": "20%",
+        "detail": "20 at or after start"
+      }
+    ]
+  },
+  {
+    "id": "flow",
+    "group": "Signals",
+    "title": "Traffic mix",
+    "form": "Braided flow",
+    "question": "Which source brings the most visits?",
+    "meaning": "Ten strands enter at the left and merge at the right. Five represent search, three represent referrals and two represent direct visits. A traveling highlight traces the selected source.",
+    "needs": "Mutually exclusive categories with the same denominator. Each strand here represents 100 of 1,000 visits.",
+    "limit": "A braid works for a few broad streams. Use a table when two small sources are close in size.",
+    "start": 0,
+    "dark": false,
+    "style": "Flat",
+    "story": "Paths",
+    "cadence": "Loop",
+    "action": "Follow one source through the crossings to the shared outlet. Only the selected strands carry light.",
+    "source": "src/art/extra.js",
+    "binding": "study",
+    "samples": [
+      {
+        "label": "Search",
+        "value": "50%",
+        "detail": "500 from search"
+      },
+      {
+        "label": "Referrals",
+        "value": "30%",
+        "detail": "300 referrals"
+      },
+      {
+        "label": "Direct",
+        "value": "20%",
+        "detail": "200 direct"
+      }
+    ]
+  },
+  {
+    "id": "theatre",
+    "group": "Shares",
+    "title": "Tickets scanned",
+    "form": "Amphitheater",
+    "question": "How full did the house feel?",
+    "meaning": "Each of the 120 dots represents one reserved ticket. Orange marks a verified first scan. The wave changes the light on a seat while its category stays fixed.",
+    "needs": "Reserved tickets and verified first scans for the same performance. The seating arrangement is illustrative.",
+    "limit": "Use a real floor plan only when the source includes assigned seats. For very large venues, give each mark an explicit multiple.",
+    "start": 0,
+    "dark": true,
+    "style": "Flat",
+    "story": "Counts",
+    "cadence": "Once",
+    "action": "Light touches the scanned seats in row order and stops at the last one. This is a count, independent of scan order.",
+    "source": "src/art/shapes.js",
+    "binding": "data",
+    "samples": [
+      {
+        "label": "Matinee",
+        "value": "70%",
+        "detail": "84 of 120",
+        "data": {
+          "scanned": 84
+        }
+      },
+      {
+        "label": "Evening",
+        "value": "87.5%",
+        "detail": "105 of 120",
+        "data": {
+          "scanned": 105
+        }
+      },
+      {
+        "label": "Late",
+        "value": "55%",
+        "detail": "66 of 120",
+        "data": {
+          "scanned": 66
+        }
+      }
+    ]
+  },
+  {
+    "id": "globe",
+    "group": "Places",
+    "title": "Site output",
+    "form": "Dotted globe",
+    "question": "Where did the reading come from?",
+    "meaning": "The active marker locates the selected site. Coastline dots describe land. The caption gives the site’s daily generation in kilowatt-hours.",
+    "needs": "Coordinates, a readable place name and the same reporting period at every site. Coastlines use Natural Earth data from the solar study.",
+    "limit": "Locations too close to separate on a globe need a local map or a list. Keep markers the same size when output is shown in the caption.",
+    "start": 0,
+    "dark": false,
+    "style": "3D",
+    "story": "Places",
+    "cadence": "Once",
+    "action": "The globe turns to bring the selected site into view and rests there. Selecting a city takes the shortest turn.",
+    "source": "src/art/shapes.js",
+    "binding": "study",
+    "samples": [
+      {
+        "label": "Lisbon",
+        "value": "64 kWh",
+        "detail": "Lisbon"
+      },
+      {
+        "label": "Austin",
+        "value": "52 kWh",
+        "detail": "Austin"
+      },
+      {
+        "label": "Kyoto",
+        "value": "39 kWh",
+        "detail": "Kyoto"
+      }
+    ]
+  },
+  {
+    "id": "ridge",
+    "group": "Time",
+    "title": "Peak output",
+    "form": "Dotted path",
+    "question": "When did demand or output crest?",
+    "meaning": "Thirteen hourly readings run left to right. The black dot marks the highest reading. The orange path connects samples on a common 0–10 kWh scale. The lighter dots give the line depth.",
+    "needs": "An ordered series with a consistent interval and a known unit. The selected city determines the time zone.",
+    "limit": "Leave breaks for missing hours. For precise comparisons, pair the curve with the hourly table in the solar study.",
+    "start": 0,
+    "dark": false,
+    "style": "Flat",
+    "story": "Paths",
+    "cadence": "Once",
+    "action": "The trace follows the climb and stops at the highest hourly reading. The dark peak remains visible throughout.",
+    "source": "src/art/shapes.js",
+    "binding": "study",
+    "samples": [
+      {
+        "label": "Lisbon",
+        "value": "9 kWh",
+        "detail": "12–1 PM"
+      },
+      {
+        "label": "Austin",
+        "value": "8 kWh",
+        "detail": "2–3 PM"
+      },
+      {
+        "label": "Kyoto",
+        "value": "6 kWh",
+        "detail": "10–11 AM"
+      }
+    ]
+  },
+  {
+    "id": "calendar",
+    "group": "Time",
+    "title": "Weekly activity",
+    "form": "Calendar field",
+    "question": "Does a pattern repeat each week?",
+    "meaning": "Read Monday to Sunday down each column, with the oldest week on the left. Larger dots mean more visits. The ink column is the selected week.",
+    "needs": "Twelve weeks of daily values in one local calendar. The caption adds up all seven days of the selection.",
+    "limit": "Give a missing day a distinct mark. When viewers need a precise day-to-day change, use a path or table.",
+    "start": 0,
+    "dark": false,
+    "style": "Flat",
+    "story": "Counts",
+    "cadence": "On change",
+    "action": "A brief accent reads down the newly selected week. Each dot keeps the size assigned by its daily visit count.",
+    "source": "src/art/shapes.js",
+    "binding": "study",
+    "samples": [
+      {
+        "label": "Week 9",
+        "value": "362",
+        "detail": "visits · week 9"
+      },
+      {
+        "label": "Week 10",
+        "value": "409",
+        "detail": "visits · week 10"
+      },
+      {
+        "label": "Week 11",
+        "value": "440",
+        "detail": "visits · week 11"
+      }
+    ]
+  },
+  {
+    "id": "warning",
+    "group": "Signals",
+    "title": "Offline devices",
+    "form": "Status field",
+    "question": "Which devices need a closer look?",
+    "meaning": "Each symbol represents one device at a stable address in a fleet of forty. Orange crosses identify devices that missed their check-in. The other devices are plus signs.",
+    "needs": "A stable device order, last contact time and a threshold for a missed check-in. Reserve a third state for unavailable telemetry.",
+    "limit": "Keep the shape difference alongside color. A real incident response screen also needs device names, owners and a route to detail.",
+    "start": 0,
+    "dark": true,
+    "style": "Flat",
+    "story": "Counts",
+    "cadence": "On change",
+    "action": "Only missed check-ins receive an accent when you switch regions. No flashing or simulated outages.",
+    "source": "src/art/shapes.js",
+    "binding": "study",
+    "samples": [
+      {
+        "label": "East",
+        "value": "3",
+        "detail": "of 40 offline"
+      },
+      {
+        "label": "West",
+        "value": "1",
+        "detail": "of 40 offline"
+      },
+      {
+        "label": "Central",
+        "value": "5",
+        "detail": "of 40 offline"
+      }
+    ]
+  },
+  {
+    "id": "wind",
+    "group": "Places",
+    "title": "Wind direction",
+    "form": "Compass rose",
+    "question": "Which direction dominates?",
+    "meaning": "The eight spokes run clockwise from north. A row represents approximately three observations from that bearing. The dark spoke is selected.",
+    "needs": "One hundred observations sorted by bearing. This sample has 12, 23, 9, 6, 12, 17, 8 and 13 readings, starting at north.",
+    "limit": "Use this for direction. For categories with no spatial order, a compass can imply a relationship the data does not have.",
+    "start": 0,
+    "dark": false,
+    "style": "Flat",
+    "story": "Places",
+    "cadence": "Loop",
+    "action": "Read the wind from its source toward the center. Only the chosen bearing carries the inward pulse.",
+    "source": "src/art/shapes.js",
+    "binding": "study",
+    "samples": [
+      {
+        "label": "Northeast",
+        "value": "23%",
+        "detail": "from northeast"
+      },
+      {
+        "label": "Southwest",
+        "value": "17%",
+        "detail": "from southwest"
+      },
+      {
+        "label": "Northwest",
+        "value": "13%",
+        "detail": "from northwest"
+      }
+    ]
+  },
+  {
+    "id": "target",
+    "group": "Shares",
+    "title": "Daily target",
+    "form": "Goal ring",
+    "question": "How much of the goal is complete?",
+    "meaning": "One hundred dots mark one percentage point each, starting at the top and moving clockwise in pairs. The dark endpoint belongs to the completed portion.",
+    "needs": "A measured value and a positive target in the same units. The caption retains the measured and target amounts.",
+    "limit": "When the goal is exceeded, fill the ring and report the surplus separately. Use a continuous scale for decisions below one percentage point.",
+    "start": 0,
+    "dark": false,
+    "style": "Flat",
+    "story": "Counts",
+    "cadence": "On change",
+    "action": "Switch sites to see just the percentage points gained or lost. The center gives the remaining energy.",
+    "source": "src/art/shapes.js",
+    "binding": "data",
+    "samples": [
+      {
+        "label": "North",
+        "value": "81%",
+        "detail": "81 of 100 kWh",
+        "data": {
+          "value": 81,
+          "goal": 100
+        }
+      },
+      {
+        "label": "East",
+        "value": "62%",
+        "detail": "62 of 100 kWh",
+        "data": {
+          "value": 62,
+          "goal": 100
+        }
+      },
+      {
+        "label": "South",
+        "value": "94%",
+        "detail": "94 of 100 kWh",
+        "data": {
+          "value": 94,
+          "goal": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": "route",
+    "group": "Places",
+    "title": "Journey time",
+    "form": "Route diagram",
+    "question": "How long does this leg take?",
+    "meaning": "The four stops represent the station, market, bridge and gate, in that order. A traveling light identifies the selected leg. Read the duration in the caption.",
+    "needs": "A sequence of stops and a duration per leg. The route is schematic. Its length and animation speed do not encode travel time.",
+    "limit": "Use a scaled map when physical distance matters. Use a timetable when people need exact departures.",
+    "start": 0,
+    "dark": false,
+    "style": "Flat",
+    "story": "Paths",
+    "cadence": "Loop",
+    "action": "The highlight leaves the selected origin, follows that leg and stops at the next station. The rest of the route stays still.",
+    "source": "src/art/shapes.js",
+    "binding": "study",
+    "samples": [
+      {
+        "label": "To market",
+        "value": "12 min",
+        "detail": "Station to market"
+      },
+      {
+        "label": "To bridge",
+        "value": "8 min",
+        "detail": "Market to bridge"
+      },
+      {
+        "label": "To gate",
+        "value": "16 min",
+        "detail": "Bridge to gate"
+      }
+    ]
+  }
+]
