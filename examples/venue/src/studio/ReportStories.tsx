@@ -36,7 +36,7 @@ export function ShowtimeMap({list,open}:{list:Performance[];open:(id:string)=>vo
   <div className="td-graph-foot">Larger clusters mean more check-ins.<span>Choose a show</span></div>
  </section>
 }
-export function CurtainUp({before,all}:{before:number;all:number}){
+export function CurtainUp({before,all,note}:{before:number;all:number;note:string}){
  const ref=usePixelLoop<HTMLCanvasElement>((el,t)=>{
   const ctx=el.getContext('2d');
   if(!ctx)return;
@@ -47,7 +47,7 @@ export function CurtainUp({before,all}:{before:number;all:number}){
  return <section className="surface td-early sm-stage">
  <h2>Before showtime</h2>
  <canvas ref={ref} width="900" height="485" aria-hidden="true"/>
- <div><strong>{pct(before,all,1)}</strong><p>{all?num(before)+' of '+num(all)+' timed first scans':'Waiting for scan times'}</p></div>
+ <div><strong>{all?pct(before,all,1):'—'}</strong><p>{all?num(before)+' of '+num(all)+' timed first scans. ':''}{note}</p></div>
  </section>
 }
 const fan=[9,13,17,20,21].flatMap((n,row)=>Array.from({length:n},(_,i)=>{

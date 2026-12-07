@@ -38,19 +38,46 @@ Use the system sans stack. Keep the negative tracking of display type out of pro
 - **Pending and unavailable.** Use native `disabled` for unavailable buttons. For ongoing work, set `aria-busy="true"`, prevent repeat activation in code and show a specific label such as “Exporting…”. Preserve width and announce the result. Attribute-only disabled links still need activation blocked.
 - **Validation.** Keep an explicit label. Set `aria-invalid="true"` and refer to corrective text with `aria-describedby`. Keep what the user entered. A positive or invalid color always has a text equivalent.
 
-## Pixel buttons under review
+## Lucide and Bookmark actions
 
-![Three local save gestures, shown simultaneously](../examples/foundations/buttons.gif)
+![Save, copy and export in the Controls playground](../examples/foundations/buttons.gif)
 
-The [playground](../examples/foundations/index.html#controls) keeps the action identical so the differences are easy to judge. Each example stores its own temporary choice. Select it again to undo. The [button renderer](../src/foundations/buttons.js) responds to contact, focus and confirmation. There is no ambient loop.
+Start with the space for the symbol. In a dense table use `icon('sort', 16)`. For an ordinary action use `icon('download')` at 18 px. For labeled navigation use `icon('audience', 20)`. Keep the 24-unit viewBox and 2-unit stroke. The SVG is decorative. Label the button with visible text or an accessible name. In React, use the equivalent named Lucide imports. Leave the picker and its calendar, clock and chevron intact.
 
-| Direction | On approach | After a successful action | Useful for |
+For a larger action, reserve a 32 px field in a 56 px button. Keep the target and label in place. Hover and keyboard focus fill a familiar outline, press compresses the field, and confirmation replaces the silhouette with a check. Under reduced motion the field changes directly to the result. Each of the 49 positions stays visible. Small status cues such as sync can use a simpler 5 × 5 field alongside text.
+
+| Action | Intent | Confirmation | Reset |
 | --- | --- | --- | --- |
-| Bookmark | The outlined ribbon fills in rows. | A check replaces the ribbon in the same cells. | Saving a view or pinning a report |
-| Magnetic edges | Both banks follow the pointer. Keyboard focus draws them to center. | Brackets hold the selected value. | Committing a selection |
-| Ticket punch | The stub advances by one pitch. | A light check punches through the paper. | A single high-emphasis ticket action |
+| Bookmark | Fill the ribbon from the top | The view is stored and can be recalled | Select again to remove |
+| Copy | Fill the front sheet from left to right | Clipboard write resolves | Return to Copy after a short acknowledgment |
+| Download | Set the arrow into its tray | CSV prepared and handed to the browser | Return to Export without claiming the file was saved |
 
-These are experiments. Keep the standard control available and try one motif at a time in a product. Preserve the text and hit area. A real save must wait for a successful response before displaying a check. Under reduced motion, change directly to the result.
+The [working buttons](../src/foundations/buttons.js) use the filters in [Controls](../examples/foundations/index.html#controls). Saved views live on the page until reload. Denied clipboard access opens a manual copy dialog. The check only appears after a successful write.
+
+```js
+import { icon, mountPixelAction } from './dist/index.js'
+
+exportButton.insertAdjacentHTML('afterbegin', icon('download'))
+const mark = mountPixelAction(saveButton, 'bookmark')
+async function save() {
+  if (saveButton.hasAttribute('aria-busy')) return
+  saveButton.setAttribute('aria-busy', 'true')
+  mark.setState('pending')
+  try {
+    await storeView()
+    mark.setState('success')
+    label.textContent = 'Saved'
+    status.textContent = 'View saved'
+  } catch {
+    mark.setState('error')
+    status.textContent = 'Could not save this view. Try again.'
+  } finally {
+    saveButton.removeAttribute('aria-busy')
+  }
+}
+```
+
+Use separate buttons for the two treatments. Bind the handler in the host, reserve space for the longest label and provide a live status element. Use `idle` to restore the outline. For a toggle, expose the last confirmed state with `aria-pressed` and a stable name. If removal fails, keep the check and explain why. Call `mark.destroy()` when unmounting.
 
 ## Dropdowns
 

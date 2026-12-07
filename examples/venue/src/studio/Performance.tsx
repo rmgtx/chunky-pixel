@@ -1,5 +1,6 @@
 'use client';
 import Picker from './Picker';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { useId, useMemo, useState, type CSSProperties } from 'react';
 import { usePixelLoop } from './usePixelLoop';
@@ -13,12 +14,6 @@ import { num, pct, plural, showDayLong, signed, stamp } from '../format';
 type Props = { data:Dashboard; list:Performance[]; show:Performance; open:(id:string)=>void; history?:HistoryPoint[] };
 type Cohort = { name:string; count:number; color:string };
 const amber='#ffd178', orange='#ff763b', slate='#617078';
-
-function Arrow({next=false}:{next?:boolean}) {
-  return <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d={next?'m7 4 6 6-6 6':'m13 4-6 6 6 6'}/>
-  </svg>;
-}
 
 // Each concentric arc gets seats in proportion to its length. Round cumulative
 // boundaries once, then spread the remainders symmetrically across seven aisles.
@@ -261,8 +256,8 @@ export default function PerformanceView({data,list,show,open,history}:Props) {
         <Picker className="cp-select" data-icon="calendar" aria-label="Performance" value={show.id} onChange={e=>open(e.target.value)}>
           {list.map(p=><option key={p.id} value={p.id} data-meta={p.arrived===null?p.phase:num(p.arrived)+" in"}>{performanceName(p)}</option>)}
         </Picker>
-        <button className="cp-button cp-icon" type="button" aria-label="Previous performance" disabled={!prev} onClick={()=>prev&&open(prev.id)}><Arrow/></button>
-        <button className="cp-button cp-icon" type="button" aria-label="Next performance" disabled={!next} onClick={()=>next&&open(next.id)}><Arrow next/></button>
+        <button className="cp-button cp-icon" type="button" aria-label="Previous performance" disabled={!prev} onClick={()=>prev&&open(prev.id)}><ChevronLeft aria-hidden="true"/></button>
+        <button className="cp-button cp-icon" type="button" aria-label="Next performance" disabled={!next} onClick={()=>next&&open(next.id)}><ChevronRight aria-hidden="true"/></button>
       </div>
     </div>
     <House key={show.id} show={show}/>

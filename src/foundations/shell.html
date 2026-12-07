@@ -7,18 +7,10 @@
 /* LOCAL */
 </style></head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="launch" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
-<symbol id="copy" viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="10" rx="2.4"/><path d="M4 13H3.8A1.8 1.8 0 0 1 2 11V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2"/></symbol>
-<symbol id="bookmark" viewBox="0 0 20 20"><path d="M4 17.4V4.6A2.6 2.6 0 0 1 6.6 2h6.8A2.6 2.6 0 0 1 16 4.6v12.8L10 14Z"/></symbol>
-<symbol id="check" viewBox="0 0 20 20"><path d="m3 10 5 5 9-10"/></symbol>
-<symbol id="back" viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></symbol>
-<symbol id="next" viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></symbol>
-<symbol id="resize" viewBox="0 0 20 20"><path d="M3 6v8M17 6v8M3 10h14"/></symbol>
-</defs></svg>
+
 <main>
 <header><div class="brand"><svg viewBox="0 0 35 35" id="logo" aria-hidden="true"></svg>Chunky Pixel</div>
-<nav><a href="../gallery/index.html">Story cards<svg><use href="#launch"/></svg></a><a href="../venue/index.html">Ticket Desk<svg><use href="#launch"/></svg></a></nav></header>
+<nav><a href="../gallery/index.html">Story cards<span data-cp-glyph="launch" data-size="16"></span></a><a href="../venue/index.html">Ticket Desk<span data-cp-glyph="launch" data-size="16"></span></a></nav></header>
 <div class="mast"><h1 class="cp-display">Foundations</h1>
 <div class="cp-segments" id="sections" role="group" aria-label="Foundation">
 <button aria-pressed="true" data-panel="controls">Controls</button><button aria-pressed="false" data-panel="dashboard">Dashboard</button><button aria-pressed="false" data-panel="typography">Typography</button><button aria-pressed="false" data-panel="motion">Motion</button><button aria-pressed="false" data-panel="color">Color &amp; space</button>
@@ -26,14 +18,15 @@
 <section id="controls" aria-label="Controls">
 <!-- buttons -->
 <!-- pickers -->
+<div id="saved-views" role="group" aria-label="Saved views" hidden><span class="cp-caption">Saved views</span></div>
 <article class="lab">
 <div class="stage" id="stage">
-<div class="stage-label"><span id="state" aria-live="polite">Default</span><span><svg><use href="#resize"/></svg><output id="size"></output></span></div>
-<div class="target"><button type="button" class="cp-button cp-primary" id="save"><svg aria-hidden="true"><use href="#bookmark"/></svg><span>Save view</span></button>
+<div class="stage-label"><span id="state" aria-live="polite">Default</span><span><span data-cp-glyph="resize" data-size="16"></span><output id="size"></output></span></div>
+<div class="target"><button type="button" class="cp-button cp-primary" id="save"><span data-cp-glyph="bookmark" data-size="18"></span><span>Save view</span></button>
 <svg aria-hidden="true" id="pointer" viewBox="0 0 240 228"></svg></div>
 </div>
 <div class="config">
-<div class="flex"><h2 class="cp-section">Standard button</h2><button id="copyButton" class="cp-button cp-ghost cp-compact"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy HTML</span></button></div>
+<div class="flex"><h2 class="cp-section">Standard button</h2><button id="copyButton" class="cp-button cp-ghost cp-compact"><span data-cp-glyph="copy" data-size="16"></span><span>Copy HTML</span></button></div>
 <div class="row"><span id="appearance">Style</span><div class="cp-segments cp-compact" role="group" aria-labelledby="appearance" id="variant"><button aria-pressed="true">Primary</button><button aria-pressed="false">Outline</button><button aria-pressed="false">Quiet</button></div></div>
 <div class="row"><span id="sizing">Size</span><div id="density" class="cp-segments cp-compact" role="group" aria-labelledby="sizing"><button aria-pressed="true">Regular</button><button aria-pressed="false">Compact</button></div></div>
 <label class="row">Leading icon<input type="checkbox" role="switch" class="cp-switch" checked id="icon"></label>
@@ -50,11 +43,15 @@
 <div class="base"><span id="hint" aria-live="polite">View name</span><span id="chars"></span></div>
 </article>
 <article><h2 class="cp-section">Icon buttons</h2>
-<div class="sample stepper"><button class="cp-button cp-icon" id="prev" aria-label="Previous show"><svg aria-hidden="true"><use href="#back"/></svg></button>
+<div class="sample stepper"><button class="cp-button cp-icon" id="prev" aria-label="Previous show"><span data-cp-glyph="back" data-size="18"></span></button>
 <strong id="show" aria-live="polite">7:30 PM</strong>
-<button class="cp-button cp-icon" id="nextShow" aria-label="Next show"><svg aria-hidden="true"><use href="#next"/></svg></button></div>
+<button class="cp-button cp-icon" id="nextShow" aria-label="Next show"><span data-cp-glyph="next" data-size="18"></span></button></div>
 <div class="base"><span>Performance</span><span id="position">2 of 3</span></div></article>
-</div></section>
+</div>
+<article id="utility-library">
+<div><h2 class="cp-section">Lucide icons</h2><p class="cp-caption">Select an icon to copy its SVG.</p></div>
+<div id="glyphs"></div></article>
+</section>
 <!-- dashboard -->
 <section id="typography" hidden aria-label="Typography">
 <article class="typebook"><div class="flex"><h2 class="cp-section">Helvetica Neue</h2><label>Sample text <input class="cp-field" id="specimen" maxlength="48" placeholder="Try your own words"></label></div><div id="typeRows"></div></article>

@@ -24,7 +24,14 @@ try {
   const js=readFileSync(new URL('../dist/index.js',import.meta.url),'utf8');
   const output=await p.evaluate(async source=>{
     const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
-    const {mountStory,stories}=await import(url);
+    const {mountStory,stories,mountPixelAction}=await import(url);
+    const button=document.createElement('button');
+    button.textContent='Save view';
+    const action=mountPixelAction(button,'bookmark');
+    action.setState('success');
+    if(button.querySelectorAll('circle').length!==49||button.dataset.cpAction!=='success')throw Error('Missing action field');
+    action.destroy();
+    if(button.childNodes.length!==1||button.dataset.cpAction||button.textContent!=='Save view')throw Error('Action teardown');
     URL.revokeObjectURL(url);
     const slot=document.createElement('div');document.body.append(slot);
     let readings=0;

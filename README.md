@@ -10,7 +10,7 @@ Clone this repo, then open any example’s `index.html` in a browser. The commit
 
 | Try | What to explore |
 | --- | --- |
-| [Foundations](examples/foundations/index.html) · [preview](examples/foundations/preview.png) · [implementation](docs/foundations.md) | Compare [three pixel button studies](examples/foundations/buttons.gif), linked dropdowns, a sortable show table, refresh states and the [Ticket Desk review](docs/dashboard-audit.md). Copy HTML and CSS variables. |
+| [Foundations](examples/foundations/index.html) · [preview](examples/foundations/preview.png) · [implementation](docs/foundations.md) | Try [Bookmark-style actions](examples/foundations/buttons.gif), copy Lucide SVGs, filter a show table and inspect [gate arrivals](examples/foundations/inspection.png). See the [Ticket Desk review](docs/dashboard-audit.md). |
 | [Three-card starter](examples/starter/index.html) · [source](src/starter.js) | Switch performances. See the same scans become three metrics with different denominators. |
 | [Story gallery](examples/gallery/index.html) · [catalog](stories.json) | 21 cards, 63 readings and seven projected studies. Filter by style, story, motion or topic. Open any card for its data requirements and limits. |
 | [Solar dashboard](examples/solar/index.html) · [preview](examples/solar/preview.png) | One location selection coordinates a sunrise, target, hourly curve and globe. |

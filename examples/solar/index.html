@@ -137,14 +137,14 @@ footer{flex-wrap:wrap;row-gap:4px}
 <header>
 <h1 class="title flex"><span class="picker"><select id="choose" aria-label="Solar site"></select></span><span class="slash">/</span><span>Solar output</span></h1>
 <div class="flex tools"><time datetime="2026-09-18">18 Sep 2026</time><div class="modes cp-segments cp-compact" role="group" aria-label="View">
-<button id="tiles" aria-controls="board" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>Cards</button>
-<button id="list" aria-controls="data" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="1.8"/><path d="M2 6h12M2 10h12M6 6v8"/></svg>Table</button>
-</div><a class="library cp-button cp-primary" href="../gallery/index.html">Story cards <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>
+<button id="tiles" aria-controls="board" aria-pressed="true"><span data-cp-glyph="overview" data-size="16"></span>Cards</button>
+<button id="list" aria-controls="data" aria-pressed="false"><span data-cp-glyph="table" data-size="16"></span>Table</button>
+</div><a class="library cp-button cp-primary" href="../gallery/index.html">Story cards <span data-cp-glyph="launch" data-size="18"></span></a></div>
 </header>
 <section class="board" id="board" aria-label="Solar readings">
-<article class="card"><div class="field" aria-hidden="true"><svg viewBox="0 0 320 196" id="sky"></svg><div class="flag"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h20M5 21h14M6.5 17a5.5 5.5 0 0 1 11 0M12 8V2m-3 3 3-3 3 3M3.5 9l2 2m13 0 2-2M2 14h1m18 0h1"/></svg></div></div>
+<article class="card"><div class="field" aria-hidden="true"><svg viewBox="0 0 320 196" id="sky"></svg><div class="flag"><span data-cp-glyph="sunrise" data-size="20"></span></div></div>
 <div class="caption"><h2>Sunrise</h2><div class="big clock" id="clock"></div></div></article>
-<article class="card target"><div class="field" aria-hidden="true"><svg viewBox="0 0 320 196" id="ring"></svg><div class="balance"><b id="remaining"></b><span id="balanceUnit"></span></div><div class="flag"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div></div>
+<article class="card target"><div class="field" aria-hidden="true"><svg viewBox="0 0 320 196" id="ring"></svg><div class="balance"><b id="remaining"></b><span id="balanceUnit"></span></div><div class="flag"><span data-cp-glyph="target" data-size="20"></span></div></div>
 <div class="caption"><h2>Daily target</h2><div class="big" id="meter"></div></div></article>
 <article class="card chart"><div class="sub"><div><h2>Daily generation</h2><div class="big" id="output"></div></div><div id="readout" class="readout"></div></div>
 <div class="plot" id="plot"><div class="scale" aria-hidden="true"><span style="top:8.86%">10</span><span style="top:50%">5</span><span style="top:91.14%">0</span></div><svg viewBox="0 0 576 158" id="curve" aria-hidden="true"></svg><input type="range" aria-label="Inspect hourly generation, local time" min="0" max="23" value="12" id="hour"></div>
@@ -154,17 +154,20 @@ footer{flex-wrap:wrap;row-gap:4px}
 <div class="rows" id="rows" role="group" aria-label="Select a site to inspect"></div></article>
 </section>
 <div id="data" class="card table-wrap" role="region" aria-label="Solar readings by day and hour" tabindex="0" hidden></div>
-<footer><span><time datetime="2026-09-18">18 Sep 2026 · </time>Sample data · Local time at each site</span><nav aria-label="Related examples"><a class="cp-button cp-ghost cp-compact" href="../venue/index.html">Venue dashboard <span aria-hidden="true">↗</span></a><button class="notes cp-button cp-ghost cp-compact" id="openNotes" aria-haspopup="dialog" aria-controls="notes">Design notes <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg></button></nav></footer>
+<footer><span><time datetime="2026-09-18">18 Sep 2026 · </time>Sample data · Local time at each site</span><nav aria-label="Related examples"><a class="cp-button cp-ghost cp-compact" href="../venue/index.html">Venue dashboard <span data-cp-glyph="launch" data-size="16"></span></a><button class="notes cp-button cp-ghost cp-compact" id="openNotes" aria-haspopup="dialog" aria-controls="notes">Design notes <span data-cp-glyph="launch" data-size="16"></span></button></nav></footer>
 <div id="status" class="sr" role="status"></div>
 </main>
 <dialog id="notes" aria-labelledby="dialogtitle">
-<div class="sub"><h2 id="dialogtitle">One dot, three jobs</h2><button class="close cp-button cp-icon" aria-label="Close notes" id="closeNotes"><svg width="17" height="17" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6"><path d="m3 3 10 10m0-10L3 13"/></svg></button></div>
+<div class="sub"><h2 id="dialogtitle">One dot, three jobs</h2><button class="close cp-button cp-icon" aria-label="Close notes" id="closeNotes"><span data-cp-glyph="close" data-size="18"></span></button></div>
 <h3>Illustrate a moment or place</h3><p>The clock gives the local sunrise time. The sun and ripples illustrate dawn. Choosing a city turns the globe to its location. Below the globe, full dots compare each site with the largest daily output.</p>
 <h3>Count toward a goal</h3><p>Each of the 100 dots represents one percentage point of the daily target, rounded to the nearest whole point. A dark tip marks the end of the fill. The center shows how much energy the site still needs to reach its goal. Choose another city and only the dots that changed briefly stand out.</p>
 <h3>Plot a measurement</h3><p>Each large dot gives the energy generated in one hour. Smaller dots connect those readings. All three cities share a 0–10 kWh scale. Move over the curve, tap an hour or use the arrow keys to inspect it. Table view lists every hour for all three cities.</p>
 <h3>Read the motion</h3><p>The sun rises over the hills and light traces the hourly readings. The globe turns toward the selected city. The target stays still between selections. Your device’s reduced motion setting keeps the illustrations still.</p>
 <small>Fictional readings for one local calendar day per site. Coastlines derived from Natural Earth at 1:110 million scale.</small>
 </dialog>
+<script src="../../src/lucide.js"></script>
+<script src="../../src/icons.js"></script>
+<script>placeIcons(document)</script>
 <script src="../../src/picker.js"></script>
 <script src="../../src/segments.js"></script>
 <script>

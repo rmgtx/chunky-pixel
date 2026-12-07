@@ -1,6 +1,7 @@
+import {Script} from 'node:vm';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {dirname, resolve} from 'node:path';
-import {root,read,assemble,catalog as cards,tokens as t,styles as css,page} from './art.mjs';
+import {root,read,assemble,catalog as cards,tokens as t,styles as css,page,controls} from './art.mjs';
 import assert from 'node:assert/strict';
 const check=process.argv.includes('--check');
 function emit(file,body){
@@ -9,18 +10,19 @@ function emit(file,body){
   else {mkdirSync(dirname(destination),{recursive:true});writeFileSync(destination,body)}
 }
 const js=assemble(cards);
+const iconNames=new Script(read('src/lucide.js')+'\nObject.keys(iconPaths)').runInNewContext();
 emit('dist/chunky.css',css);
-emit('dist/index.js',js+'\nexport { catalog as stories, mountStory, readStory, trackSelection, enhancePicker };\n');
+emit('dist/index.js',js+'\nexport { catalog as stories, mountStory, readStory, trackSelection, enhancePicker, icon, mountPixelAction };\n');
 emit('examples/gallery/index.html',page(js,read('src/gallery/shell.html'),read('src/gallery/gallery.js')));
 emit('examples/starter/index.html',page(js,read('src/starter.html'),read('src/starter.js')));
 const lab=file=>read('src/foundations/'+file);
-const parts=['buttons','pickers','dashboard','status'];
+const parts=['pickers','buttons','dashboard','inspection','status'];
 let foundationShell=lab('shell.html');
 for(const part of parts)foundationShell=foundationShell.replace('<!-- '+part+' -->',()=>lab(part+'.html'));
-const labCss=['style','buttons','dashboard','status'].map(name=>lab(name+'.css')).join('\n');
+const labCss=['style','buttons','dashboard','inspection','status'].map(name=>lab(name+'.css')).join('\n');
 const demos=['demo',...parts].map(name=>lab(name+'.js')).join('\n');
 emit('examples/foundations/index.html',page(
-  ['const tokens='+JSON.stringify(t)+';',read('src/segments.js'),read('src/picker.js')].join('\n'),
+  ['const tokens='+JSON.stringify(t)+';',controls].join('\n'),
   foundationShell.replace('/* LOCAL */',()=>labCss),demos));
 const data=cards.filter(c=>c.binding==='data');
 const fields=c=>Object.entries(c.samples[0].data).map(([name,x])=>JSON.stringify(name)+': '+typeof x).join('; ');
@@ -39,6 +41,12 @@ export interface Story {
   action: string; source: string; binding: 'data'|'study';
   samples: ReadonlyArray<{label: string; value: string; detail: string; data?: Inputs[keyof Inputs]}>;
 }
+export type IconName = ${iconNames.map(k=>JSON.stringify(k)).join(' | ')};
+export function icon(name: IconName, size?: 16|18|20): string;
+export function mountPixelAction(button: HTMLButtonElement, kind: 'bookmark'|'copy'|'download'): {
+  setState(state: 'idle'|'pending'|'success'|'error'): void;
+  destroy(): void;
+};
 export function enhancePicker(select: HTMLSelectElement): () => void;
 export function trackSelection(group: HTMLElement): () => void;
 export const stories: readonly Story[];

@@ -1,0 +1,27 @@
+<article id="gate-study" aria-labelledby="gate-title">
+  <div class="gate-heading">
+    <div>
+      <h2 class="cp-section" id="gate-title">Gate arrivals</h2>
+      <p class="cp-caption">Fictional 7 PM show · Two gates</p>
+    </div>
+    <button type="button" id="gate-clear" class="cp-button cp-compact" disabled>Clear selection</button>
+  </div>
+  <div class="gate-layout">
+    <div class="gate-chart">
+      <div id="gate-windows" role="group" aria-label="First scans by ten-minute window" aria-describedby="gate-help"></div>
+      <p class="cp-caption" id="gate-key">One dot per first scan · +&nbsp;Partial count · —&nbsp;No report</p>
+    </div>
+    <div class="gate-detail">
+      <div aria-live="polite" aria-atomic="true" id="gate-live">
+        <p class="cp-caption" id="gate-time"></p>
+        <div class="gate-reading"><strong class="cp-reading" id="gate-value"></strong><span id="gate-unit"></span></div>
+        <p class="cp-caption" id="gate-coverage"></p>
+      </div>
+      <div class="gate-legend" role="group" aria-label="Highlight one gate">
+        <button type="button" aria-pressed="false"><span>East gate</span><strong></strong></button>
+        <button type="button" aria-pressed="false"><span>West gate</span><strong></strong></button>
+      </div>
+    </div>
+  </div>
+  <p class="cp-caption" id="gate-help">Select a time to pin it or a gate to isolate its scans. Use the arrow keys to inspect and Escape to clear.</p>
+</article>

@@ -4,7 +4,7 @@ Use this repo to build dashboard cards in whole dots or true projected 3D. Read 
 
 ## Build an interface
 
-Read [Interface foundations](docs/foundations.md) for control markup, typography, interaction timing and keyboard behavior. Use [the working reference](examples/foundations/index.html) to try each state. Shared styles live in `src/ui.css`, and optional segmented navigation lives in `src/segments.js`. Use `src/picker.js` and `src/picker.css` for a single-choice dropdown. See [dashboard coverage](docs/dashboard-audit.md) for patterns in use and gaps. The three pixel buttons are playground studies. Rebuild the venue after changing either.
+Read [Interface foundations](docs/foundations.md) for control markup, typography, interaction timing and keyboard behavior. Use [the working reference](examples/foundations/index.html) to try each state. Shared styles live in `src/ui.css`, and optional segmented navigation lives in `src/segments.js`. Use `src/picker.js` and `src/picker.css` for a single-choice dropdown. See [dashboard coverage](docs/dashboard-audit.md) for patterns in use and gaps. Use the [Lucide and Bookmark rules](docs/foundations.md#lucide-and-bookmark-actions) for actions. Use `icon(name, size)` for utility symbols and `mountPixelAction` for a large action with a real outcome. Never infer success from the click. Preserve existing picker artwork. Rebuild the venue after changing shared styles or behavior.
 
 ## Invent original artwork
 

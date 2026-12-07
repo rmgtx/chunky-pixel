@@ -1,14 +1,14 @@
-# Icon review before the next dashboard audit
+# Lucide and Bookmark decisions
 
-**Proposal for review.** Bookmark is the reference for expressive actions. Keep the existing dropdowns intact. The other two button studies remain available for comparison. No library migration or new product dependency is proposed.
+**Adopted.** Lucide supplies the compact utility icons. Bookmark supplies the motion for larger actions. Try the [working controls](../examples/foundations/index.html#controls) or read the [implementation guide](foundations.md#lucide-and-bookmark-actions). The picker keeps its existing artwork and behavior.
 
 ## Where the detail belongs
 
-The [Bookmark study](../src/foundations/buttons.js) holds the button, label and hit area steady. One familiar silhouette fills on intent and changes into a check on confirmation. Use that sequence for an action with a meaningful result. A real save should show success only after the write succeeds. Keep the last confirmed state on failure, with a readable explanation. Under reduced motion, go straight to the resolved state.
+The [Bookmark renderer](../src/pixel-action.js) holds the button, label and hit area steady. One familiar silhouette fills on intent and changes into a check on confirmation. Use that sequence for an action with a meaningful result. A real save should show success only after the write succeeds. Keep the last confirmed state on failure, with a readable explanation. Under reduced motion, go straight to the resolved state.
 
 The outline uses a 4.55 px pitch and 3.9 px dots in a roughly 32 px field. At 18 px, scaling that same drawing leaves only 0.37 CSS px between marks. The notch becomes harder to distinguish. Choose the artwork based on the space available for the **glyph** independently of the button's target size.
 
-| Available size | Proposed treatment | Example |
+| Available size | Treatment | Example |
 | --- | --- | --- |
 | 16 px | One simple line symbol with a nearby label | Sort, expand, open |
 | 18 px | Standard line icon beside an action | Export, save, close |
@@ -26,8 +26,8 @@ We compared nine actions at 16, 18 and 20 CSS px. The [standalone comparison](st
 - **[Phosphor Regular](https://github.com/phosphor-icons/core)** has open shapes and several alternate weights. The audience and ticket shapes looked finer than the rest of the toolbar at 16 px. A switch would involve rebalancing the existing rail and controls.
 - **[Heroicons Micro and Mini](https://github.com/tailwindlabs/heroicons)** offer strong silhouettes at 16 and 20 px. The study scales Mini for the 18 px comparison. The solid audience and ticket icons attracted more attention than neighboring metrics warrant.
 
-## First implementation to evaluate
+## Keeping the examples aligned
 
-Use the same existing Lucide icons for export, open and close. Compare the current [shared button CSS](../src/ui.css) with Lucide's [standard stroke](https://lucide.dev/guide/react/basics/stroke-width) inside real controls. At 18 px on a 24-unit viewBox, a 1.7-unit stroke renders at 1.275 px and a 2-unit stroke renders at 1.5 px. Scope any adjustment to the intended line icons. A blanket stroke or fill rule would alter custom artwork and filled SVGs.
+[The generator](../scripts/sync-icons.mjs) renders a small named subset from the version pinned by the venue. The offline [SVG data](../src/lucide.js) includes the upstream notices. Run `npm ci --prefix examples/venue --ignore-scripts` if needed, then `npm run icons` and `npm run build` after changing the list or dependency. Verify with `node scripts/sync-icons.mjs --check`. Consumers of the standalone module need no React dependency or network connection.
 
-Before adopting changes, inspect a dense table row, a toolbar and a navigation rail on light and dark surfaces. Preserve the meaning of selected and disabled states. Use the icon's shape and adjacent text to confirm the result at rest. Keep the [next dashboard audit](dashboard-audit.md) separate from this design decision.
+The [shared CSS](../src/ui.css) scopes the stroke to utility icons. At 18 px the 2-unit stroke resolves to 1.5 CSS px. Avoid a blanket SVG stroke or fill rule that could distort chart art. Inspect table rows, a toolbar and the navigation rail at their actual sizes. Check focus, disabled state, reduced motion and contrast on light and dark controls. See [dashboard findings](dashboard-audit.md) for the behavior behind these choices.

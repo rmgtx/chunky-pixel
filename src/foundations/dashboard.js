@@ -1,3 +1,14 @@
+function exportShows(rows){
+    const csv=['Date,Time (Central),Reserved,Checked in,Turnout',
+      ...rows.map(s=>['2025-12-'+(s.night+12),s.time,s.reserved,s.scans,(100*s.rate).toFixed(1)+'%'].join(','))
+    ].join('\r\n');
+    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='fictional-performances-'+(rows.length===6?'all':'dec-'+(rows[0].night+12)+(rows.length===1?'-'+rows[0].time.replace(' ','') : ''))+'.csv';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 (() => {
   const root=document.querySelector('#dashboard');
   const get=id=>root.querySelector('#desk-'+id);
@@ -26,12 +37,14 @@
     get('rows').innerHTML=rows.map(show=>
       '<tr data-slot="'+show.slot+'"><td><button class="desk-show" aria-haspopup="dialog" aria-label="Show details for '+rowLabel(show)+'"><strong>'+show.time+'</strong><span class="cp-caption">'+nights[show.night]+'</span></button></td>'+
       '<td class="desk-reserved">'+show.reserved+'</td><td class="desk-scans" data-of="'+show.reserved+'">'+show.scans+'</td>'+
-      '<td><div class="desk-rate">'+band(show.rate)+'<strong>'+percent(show.rate)+'</strong><svg aria-hidden="true"><use href="#next"/></svg></div></td></tr>'
+      '<td><div class="desk-rate">'+band(show.rate)+'<strong>'+percent(show.rate)+'</strong>'+icon('next',16)+'</div></td></tr>'
     ).join('');
     for(const button of root.querySelectorAll('[data-order]')){
       const th=button.parentElement;
       if(button.dataset.order===key)th.setAttribute('aria-sort',direction===1?'ascending':'descending');
       else th.removeAttribute('aria-sort');
+      button.querySelector('svg')?.remove();
+      button.insertAdjacentHTML('beforeend',icon(th.getAttribute('aria-sort')||'sort',16));
     }
   }
   get('date').onchange=render;
@@ -76,15 +89,7 @@
   };
   get('export').onclick=()=>{
     const rows=sorted();
-    const csv=['Date,Time (Central),Reserved,Checked in,Turnout',
-      ...rows.map(s=>['2025-12-'+(s.night+12),s.time,s.reserved,s.scans,percent(s.rate)].join(','))
-    ].join('\r\n');
-    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-    const link=document.createElement('a');
-    link.href=url;
-    link.download='fictional-performances-'+(rows.length===6?'all':'dec-'+(rows[0].night+12))+'.csv';
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    exportShows(rows);
     get('export-status').textContent='CSV prepared for '+rows.length+' shows.';
   };
   render();

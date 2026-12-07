@@ -36,9 +36,11 @@
 .au-matrix button{display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:10px;width:100%;height:56px;gap:2px;line-height:1.15;background-color:#f0f0ed;transition:background-color var(--cp-motion-select) var(--ease),box-shadow var(--cp-motion-feedback) var(--ease)}
 .au-matrix b{font-weight:var(--cp-type-medium);font-size:var(--cp-type-notes);letter-spacing:-.03em}
 .au-matrix small{font-size:11px;letter-spacing:-.015em}
-.au-matrix button:hover{box-shadow:inset 0 0 0 1px #a34b2370}
+.au-matrix button:disabled{cursor:default;color:var(--muted)}
+.au-matrix button:enabled:hover{box-shadow:inset 0 0 0 1px #a34b2370}
 .au-matrix button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
-.au-go{margin-top:6px}
+.au-go{margin-top:6px;display:inline-flex;align-items:center;gap:5px}
+.au-go .lucide{width:16px;height:16px}
 .au-requests{gap:35px;margin:21px 0 16px}
 .au-requests div{display:grid;gap:5px}
 .au-requests strong{font-size:clamp(50px,6cqw,80px)}

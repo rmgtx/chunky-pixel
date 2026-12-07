@@ -20,7 +20,7 @@ header{padding:16px 0;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wra
 .brand svg{width:31px;height:31px}
 nav{gap:clamp(12px,2vw,24px);font-size:var(--cp-type-control);font-weight:var(--cp-type-medium);flex-wrap:wrap}
 nav a,.foot a{display:inline-flex;align-items:center;gap:5px;min-height:var(--cp-control-height);border-radius:var(--cp-space-4);transition:color var(--cp-motion-feedback) var(--ease)}
-nav svg,.foot svg{width:14px;height:14px}
+nav svg,.foot svg{width:16px;height:16px}
 .heading{margin:32px 0 24px;gap:16px;flex-wrap:wrap}
 h1.cp-display{font-size:clamp(var(--cp-type-title),4.3vw,var(--cp-type-heading))}
 h1 sup{font-size:var(--cp-type-label);color:var(--sub);letter-spacing:-.02em;vertical-align:top;display:inline-block;padding:6px 0 0 9px}
@@ -110,6 +110,6 @@ dialog::backdrop{background:rgb(23 30 33 / 38%);backdrop-filter:blur(5px)}
 <section id="gallery" aria-label="Story card examples"></section>
 <div class="foot"><span>Select a card for its data and design notes. All examples use fictional data.</span><a href="../solar/index.html">See the solar dashboard</a></div>
 </main>
-<dialog id="viewer" aria-labelledby="pattern"><div class="tools"><h2 class="cp-section" id="pattern"></h2><button id="close" class="cp-button cp-icon" aria-label="Close example" autofocus><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 4 12 12M4 16 16 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+<dialog id="viewer" aria-labelledby="pattern"><div class="tools"><h2 class="cp-section" id="pattern"></h2><button id="close" class="cp-button cp-icon" aria-label="Close example" autofocus><span data-cp-glyph="close" data-size="18"></span></button></div>
 <div class="details"><div><div id="sample" class="example" aria-live="polite" aria-atomic="true"></div><div class="choices cp-segments" role="group" aria-label="Compare readings"></div></div><div class="explain"></div></div></dialog>
 <script>/* CONTENT */</script></body></html>

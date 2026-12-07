@@ -29,10 +29,10 @@ function notice(text){
   timeout=setTimeout(()=>$('#notice').textContent='',2300);
 }
 async function copyValue(value,message){
-  try{await navigator.clipboard.writeText(value);notice(message)}
+  try{await navigator.clipboard.writeText(value);notice(message);return true}
   catch{
     $('#source textarea').value=value;
-    $('#source').showModal();$('#source textarea').select();
+    $('#source').showModal();$('#source textarea').select();return false;
   }
 }
 function choose(group,index){
@@ -58,15 +58,15 @@ wire($('#sections'),(i,b)=>{history.replaceState(null,'','#'+b.dataset.panel);sh
 window.addEventListener('hashchange',showPanel);showPanel();
 const save=$('#save');
 let style=0,compact=false,saved=false,pressed=false;
-const star=save.firstElementChild;
+
 function describe(){
   $('#state').textContent=save.disabled?'Disabled':pressed?'Pressed':saved?'Saved':save.matches(':focus-visible')?'Focused':save.matches(':hover')?'Hover':'Default';
 }
 function configure(){
   save.className=['cp-button',['cp-primary','','cp-ghost'][style],compact?'cp-compact':''].filter(Boolean).join(' ');
   save.disabled=$('#disable').checked;
-  if($('#icon').checked)save.prepend(star);else star.remove();
-  star.querySelector('use').setAttribute('href',saved?'#check':'#bookmark');
+  save.querySelector('svg')?.remove();
+  if($('#icon').checked)save.insertAdjacentHTML('afterbegin',icon(saved?'check':'bookmark',compact?16:18));
   save.querySelector('span').textContent=saved?'Saved':'Save view';
   save.parentNode.toggleAttribute('data-done',saved&&!save.disabled);
   save.setAttribute('aria-label',saved?'Remove saved view':'Save view');
@@ -99,13 +99,8 @@ $('#copyButton').onclick=()=>{
   const sample=save.cloneNode(true);
   sample.removeAttribute('id');sample.removeAttribute('aria-label');
   sample.querySelector('span').textContent='Save view';
-  const icon=sample.querySelector('svg');
-  if(icon){
-    icon.setAttribute('viewBox','0 0 20 20');
-    icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');
-    icon.setAttribute('stroke-width','1.7');icon.setAttribute('stroke-linejoin','round');
-    icon.replaceChildren($('#bookmark path').cloneNode());
-  }
+  const mark=sample.querySelector('svg');
+  if(mark)mark.outerHTML=icon('bookmark',compact?16:18);
   copyValue(sample.outerHTML,'Button HTML copied');
 };
 wire($('#period'),i=>{

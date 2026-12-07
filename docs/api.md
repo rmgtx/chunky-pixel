@@ -1,6 +1,8 @@
 # Story card API
 
-Use the [interface guide](foundations.md) for control classes and the optional `trackSelection(group)` and `enhancePicker(select)` helpers.
+Use the [interface guide](foundations.md) for control classes, `trackSelection(group)`, `enhancePicker(select)`, [Lucide SVGs and Bookmark feedback](foundations.md#lucide-and-bookmark-actions).
+
+`icon(name, size = 18)` returns a decorative SVG string. See [IconName](../dist/index.d.ts) for the allowed names. Unsupported names and sizes throw. `mountPixelAction(button, kind)` inserts a 7 × 7 SVG and returns `setState(state)` and `destroy()`. The host handles activation, accessible labels, operation state, announcements and retries. Use the shipped CSS with both helpers.
 
 Creating a new illustration or renderer? See [the sketch workflow and renderer contract](create.md).
 

@@ -1,8 +1,9 @@
 'use client';
 import Picker from './Picker';
+import { ChevronRight } from 'lucide-react';
 import { segmentRef } from './segments';
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
 import { drawTickets } from '../../../../src/art/ticketArt.js';
 import { usePixelLoop } from './usePixelLoop';
 import type { Dashboard } from '../fixture';
@@ -14,8 +15,7 @@ type Props = { data: Dashboard; list: Performance[]; history?: HistoryPoint[]; o
 type Point = { date: string; count: number; total: number; from: string };
 const rangeName = (p: Point) => p.date === p.from ? showDay(p.date) : calendarDay(p.from) + ' – ' + calendarDay(p.date);
 
-function useChartWidth() {
-  const ref = useRef<HTMLDivElement>(null);
+function useChartWidth(ref:RefObject<HTMLDivElement|null>) {
   const [width,setWidth] = useState(950);
   useEffect(() => {
     const element = ref.current;
@@ -28,8 +28,8 @@ function useChartWidth() {
     const observer = new ResizeObserver(resize);
     observer.observe(element);
     return () => observer.disconnect();
-  },[]);
-  return {ref,width};
+  },[ref]);
+  return width;
 }
 
 // Every dated bead is anchored to its exact ordinate. Smaller beads only join
@@ -120,10 +120,12 @@ function lightTrace(beads:Bead[]){
     }
   };
 }
-function DayField({points, selected, cumulative, onSelect}: {
-  points: Point[]; selected: number; cumulative: boolean; onSelect: (i: number | null) => void;
+function DayField({ref, points, selected, pinned, cumulative, onSelect, onPreview}: {
+  ref:RefObject<HTMLDivElement|null>;
+  points: Point[]; selected: number; pinned: number|null; cumulative: boolean;
+  onSelect: (i: number | null) => void; onPreview: (i: number | null) => void;
 }) {
-  const {ref,width}=useChartWidth();
+  const width=useChartWidth(ref);
   const path=useMemo(()=>trace(points,cumulative,width),[points,cumulative,width]);
   const {marks,margin,height,grid,y,beads,step}=path;
   const paint=useMemo(()=>lightTrace(beads),[beads]);
@@ -134,28 +136,40 @@ function DayField({points, selected, cumulative, onSelect}: {
   const labels=Math.max(2,Math.min(7,Math.floor((width-margin)/73),n));
   const ticks=[...new Set(Array.from({length:labels},(_,i)=>Math.round(i*(n-1)/(labels-1))))];
   const current=points[selected];
-  function pick(event:PointerEvent<HTMLDivElement>) {
+  const anchor=pinned===null?null:marks[pinned];
+  function pointAt(event:PointerEvent<HTMLDivElement>) {
     const box=event.currentTarget.getBoundingClientRect();
     const i=Math.round(((event.clientX-box.left)*width/box.width-margin)/step);
-    onSelect(Math.max(0,Math.min(i,n-1)));
+    return Math.max(0,Math.min(i,n-1));
   }
   function move(event: KeyboardEvent<HTMLDivElement>) {
     const i=({ArrowLeft:selected-1,ArrowRight:selected+1,ArrowDown:selected-1,ArrowUp:selected+1,Home:0,End:n-1,PageUp:selected+7,PageDown:selected-7} as Record<string,number>)[event.key];
     if(i!==undefined){event.preventDefault();onSelect(Math.max(0,Math.min(i,n-1)));}
-    if(event.key==='Escape')onSelect(null);
   }
   return <div className="bk-grid" ref={ref} role="slider" aria-label="Tickets by date of booking" tabIndex={0}
     aria-valuemin={1} aria-valuemax={n} aria-valuenow={selected+1}
-    aria-valuetext={rangeName(current)+', '+num(current.count)+' booked, '+num(current.total)+' to date'}
-    onPointerMove={e=>{if(e.pointerType==='mouse'||e.buttons)pick(e);}} onPointerDown={pick}
-    onPointerLeave={e=>{if(e.pointerType==='mouse'&&document.activeElement!==e.currentTarget)onSelect(null);}}
-    onKeyDown={move} onBlur={()=>onSelect(null)}>
+    aria-valuetext={rangeName(current)+', '+num(current.count)+' tickets booked, '+num(current.total)+' to date'+(pinned===selected?', pinned':'')}
+    aria-describedby="booking-inspection"
+    onPointerMove={e=>{if(e.isPrimary&&(e.pointerType==='mouse'||e.buttons))onPreview(pointAt(e));}}
+    onPointerDown={e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      onPreview(pointAt(e));
+    }}
+    onPointerUp={e=>{
+      if(!e.isPrimary||e.button!==0||!e.currentTarget.hasPointerCapture(e.pointerId))return;
+      const point=pointAt(e);
+      onSelect(point===pinned?null:point);
+    }}
+    onPointerLeave={()=>onPreview(null)} onPointerCancel={()=>onPreview(null)}
+    onKeyDown={move} onBlur={()=>onPreview(null)}>
     <svg ref={field} aria-hidden="true" viewBox={'0 0 '+width+' '+height} width="100%" height={height}>
       {grid.map(v=><g key={v}>
         <path d={'M'+margin+' '+y(v)+'H'+(width-12)} stroke="#deded7" strokeWidth="1.6" strokeLinecap="round" strokeDasharray=".1 5.5"/>
         <text x="0" y={y(v)} dy=".35em" className="bk-scale">{v>=1000 ? (v/1000)+'k':num(v)}</text>
       </g>)}
       {trail}
+      {anchor&&pinned!==selected&&<circle cx={anchor.x} cy={anchor.y} r="5" fill="white" stroke="var(--ink)" strokeWidth="2"/>}
       <path stroke="#413e3a" strokeWidth="1.25" strokeDasharray="1 4" strokeLinecap="round" d={'M'+at.x+' '+at.y+'V'+y(0)}/>
       <circle className="bk-point" cx={at.x} cy={at.y} r={Math.min(6.7,step*.64)} fill="var(--ink)" stroke="white" strokeWidth="2"/>
     </svg>
@@ -169,7 +183,14 @@ function DayField({points, selected, cumulative, onSelect}: {
 function Timeline({data}:{data:Dashboard}) {
   const series = useMemo(()=>bookingSeries(data),[data]);
   const [cumulative,setCumulative]=useState(true);
-  const [reading,setReading] = useState<number|null>(null);
+  const fieldRef=useRef<HTMLDivElement>(null);
+  const [pinned,setPinned]=useState<number|null>(null);
+  const [preview,setPreview]=useState<number|null>(null);
+  function select(index:number|null){setPreview(null);setPinned(index)}
+  function clearDate(){
+    select(null);
+    fieldRef.current?.focus({preventScroll:true});
+  }
   // Preserve the daily ledger for long seasons while coarsening the plot to legible periods.
   const period = Math.ceil(series.length/48) || 1;
   const points = useMemo(()=>series.reduce<Point[]>((out,p,i)=>{
@@ -179,25 +200,31 @@ function Timeline({data}:{data:Dashboard}) {
   },[]),[period,series]);
   if (!points.length) return <section className="surface bk-empty"><h2>Booking pace</h2><p>Daily counts will appear after the first sync with booking dates.</p></section>;
   const peak=points.reduce((j,p,i)=>p.count>points[j].count?i:j,0);
-  const index=Math.min(points.length-1,reading??(cumulative?points.length-1:peak));
+  const index=Math.min(points.length-1,preview??pinned??(cumulative?points.length-1:peak));
   const at=points[index];
   const busiest = points[peak];
   return <section className="surface bk-timeline" aria-label="Booking pace">
     <header className="bk-title">
       <h2>Booking pace</h2>
       <div className="bk-switch cp-segments" ref={segmentRef} role="group" aria-label="Booking measure">
-        <button type="button" aria-pressed={cumulative} onClick={()=>{setCumulative(true);setReading(null);}}>Running total</button>
-        <button type="button" aria-pressed={!cumulative} onClick={()=>{setCumulative(false);setReading(null);}}>{period===1?'Daily':period+' days'}</button>
+        <button type="button" aria-pressed={cumulative} onClick={()=>setCumulative(true)}>Running total</button>
+        <button type="button" aria-pressed={!cumulative} onClick={()=>setCumulative(false)}>{period===1?'Daily':period+' days'}</button>
       </div>
     </header>
     <div className="bk-read">
       <div className="bk-number">{num(cumulative?at.total:at.count)}</div>
       <div className="bk-when"><b>{rangeName(at)}</b><span>{cumulative?num(at.count)+' booked '+(period===1?'that day':'in period'):num(at.total)+' booked to date'}</span></div>
-      <button type="button" className="bk-share" onClick={()=>{setCumulative(false);setReading(peak);}}>
+      <button type="button" className="bk-share" onClick={()=>{setCumulative(false);select(peak);}}>
         <span>Peak {period===1?'day':'period'}</span> <b>{period===1?calendarDay(busiest.date):rangeName(busiest)} · {num(busiest.count)}</b>
       </button>
     </div>
-    <DayField points={points} selected={index} cumulative={cumulative} onSelect={setReading}/>
+    <div onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();clearDate();}}}>
+    <DayField ref={fieldRef} points={points} selected={index} pinned={pinned} cumulative={cumulative} onSelect={select} onPreview={setPreview}/>
+    <div className="bk-inspection">
+      <span id="booking-inspection">{preview!==null&&preview!==pinned?'Preview · '+rangeName(at):pinned!==null?'Pinned · '+rangeName(at):'Select a date or use arrow keys to pin.'}</span>
+      {pinned!==null&&<button className="cp-button cp-ghost cp-compact" onClick={clearDate}>Clear date</button>}
+    </div>
+    </div>
     <div className="bk-tail">
       <p>Valid tickets by original booking date. Cancellations reduce the count for that date. Through {stamp(data.updatedAt)}.</p>
       <details>
@@ -275,7 +302,7 @@ function Changes({list,history,open}:Omit<Props,'data'>) {
       <button key={p.id} type="button" onClick={()=>open(p.id)}>
         <span>{showDay(p.date)} <b>{p.time}</b></span>
         <b>{num(issued)}</b>{change!==null&&<span className="bk-delta">{signed(change)}</span>}
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        <ChevronRight aria-hidden="true"/>
       </button>)}</div>
     {rows.length>5&&<button className="bk-expand" type="button" aria-expanded={all} onClick={()=>expand(!all)}>{all?'Show top five':'All '+rows.length+' performances'}</button>}
     {start&&<p className="bk-muted">Net change through {stamp(latest.time)}, across all booking dates.</p>}

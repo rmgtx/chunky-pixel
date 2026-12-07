@@ -264,7 +264,7 @@ export default function Audience({data,list,open}:AudienceProps) {
                 const {row,metric:m}=hit, value=m?.counts[current.label]??0;
                 const info=performanceName(row)+' · '+(m?.total?num(value)+' of '+num(m.total)+' '+unit+' · '+pct(value,m.total,1):'No verified data');
                 const share=m?.total?value/m.total:0;
-                return <td key={d}><button title={info} aria-label={info} aria-pressed={show?.id===row.id} onClick={()=>{choose(current.label);select(show?.id===row.id?'':row.id);}}
+                return <td key={d}><button title={info} aria-label={info} disabled={!m?.total} aria-pressed={show?.id===row.id} onClick={()=>{choose(current.label);select(show?.id===row.id?'':row.id);}}
                   style={{backgroundColor:m?.total?'rgba(255, 110, 42, '+(.065+Math.min(.68,share*.87))+')':undefined}}>
                   {m?.total?<><b>{pct(value,m.total,1)}</b><small>{num(value)} / {num(m.total)}</small></>:'—'}
                 </button></td>;
@@ -272,7 +272,7 @@ export default function Audience({data,list,open}:AudienceProps) {
             </table>
           </div>
           <p className="au-note">Select a show to explore its audience. A dash means the measure is unavailable.</p>
-          {show&&<button className="au-text au-go" onClick={()=>open(show.id)}>Open {performanceName(show)} ↗</button>}
+          {show&&<button className="au-text au-go" onClick={()=>open(show.id)}>Open {performanceName(show)} <ArrowUpRight aria-hidden="true"/></button>}
           {!order&&samples.some(s=>s.direct)&&samples.some(s=>!s.direct)&&<p className="au-note">Some shows use ticket answers and others use buyer answers.</p>}
         </section>
       </div>}

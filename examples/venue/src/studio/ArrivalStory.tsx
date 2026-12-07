@@ -1,29 +1,16 @@
 'use client';
 import Picker from './Picker';
 
-import {useMemo, useState, type KeyboardEvent, type PointerEvent} from 'react';
+import {useMemo, useState, type KeyboardEvent, type MouseEvent} from 'react';
 import {ArrowUpRight} from 'lucide-react';
 import {arrivalProfile, type Performance} from '../model';
 import {clock, num, pct, plural} from '../format';
 import {usePixelLoop} from './usePixelLoop';
+import {arrivalWindows,arrivalNote} from './arrivalWindows';
 
 type Slice = {label:string; count:number; before:boolean};
 const periods = ['Over 45 min early', '30–45 min early', '15–30 min early', 'Last 15 min before start',
   'First 15 min after start', '15–30 min after start', '30+ min after start'];
-
-function periodsFor(list:Performance[]) {
-  const bins=periods.map((label,i)=>({label,count:0,before:i<4}));
-  let total=0;
-  for(const show of list){
-    if(show.start===null||show.arrived===null)continue;
-    total+=show.arrived;
-    for(const entry of show.intervals){
-      const index=4+Math.floor((entry.start*1000-show.start)/900000);
-      bins[Math.max(0,Math.min(6,index))].count+=entry.arrivals;
-    }
-  }
-  return total>0&&bins.reduce((sum,bin)=>sum+bin.count,0)===total?bins:null;
-}
 
 // Lay out a masonry arch, then walk it chronologically from the left spring
 // to the right. Each tile has equal weight, including along the straight legs.
@@ -110,7 +97,7 @@ function Gateway({bins,wide=false}:{bins:Slice[];wide?:boolean}){
     return cells;
   },[bins,total]);
   function pick(i:number|null){setHover(null);setPinned(i)}
-  function inspect(event:PointerEvent<SVGSVGElement>,commit:boolean){
+  function inspect(event:MouseEvent<SVGSVGElement>,commit:boolean){
     const box=event.currentTarget.getBoundingClientRect();
     const x=(event.clientX-box.left)*340/box.width,y=(event.clientY-box.top)*196/box.height;
     let nearest=-1,dist=18*18;
@@ -122,17 +109,23 @@ function Gateway({bins,wide=false}:{bins:Slice[];wide?:boolean}){
     if(commit)pick(assignment[nearest]);else setHover(assignment[nearest]);
   }
   function move(e:KeyboardEvent<SVGSVGElement>){
-    const to=({Home:0,End:bins.length-1,ArrowRight:index+1,ArrowLeft:index-1,ArrowDown:index-1,ArrowUp:index+1,Escape:peak} as Record<string,number>)[e.key];
+    const to=({Home:0,End:bins.length-1,ArrowRight:index+1,ArrowLeft:index-1,ArrowDown:index-1,ArrowUp:index+1} as Record<string,number>)[e.key];
     if(to===undefined)return;
     e.preventDefault();pick(Math.max(0,Math.min(bins.length-1,to)));
   }
-  return <div className={'as-body'+(wide?' as-full':'')}>
+  return <div className={'as-body'+(wide?' as-full':'')} onKeyDown={e=>{
+    if(e.key==='Escape'&&!e.defaultPrevented){
+      e.preventDefault();
+      if((e.target as Element).closest('.as-clear'))ref.current?.focus();
+      pick(null);
+    }
+  }}>
     <div className="as-instrument">
       <svg ref={ref} className="as-arch" viewBox="0 0 340 196" role="slider" tabIndex={0}
          aria-label="First scans in time order" aria-valuemin={1} aria-valuenow={index+1} aria-valuemax={bins.length}
          aria-valuetext={chosen.label+', '+plural(chosen.count,'first scan')+', '+pct(chosen.count,total,1)+' of arrivals'}
-         onPointerMove={e=>{if(e.pointerType==='mouse'||e.buttons)inspect(e,false)}} onPointerLeave={()=>setHover(null)}
-         onPointerDown={e=>inspect(e,true)} onKeyDown={move}>
+         onPointerMove={e=>{if(e.pointerType==='mouse')inspect(e,false)}} onPointerLeave={()=>setHover(null)}
+         onClick={e=>inspect(e,true)} onKeyDown={move}>
         {bricks.map(({x,y},i)=>{
           const k=assignment[i],bin=bins[k];
           return <circle key={i} className="as-stone" cx={x} cy={y} r="4.32"
@@ -143,7 +136,12 @@ function Gateway({bins,wide=false}:{bins:Slice[];wide?:boolean}){
         <text x="170" y="153" textAnchor="middle" className="as-number">{num(chosen.count)}</text>
         <text x="170" y="177" textAnchor="middle" className="as-percent">{pct(chosen.count,total,1)} of arrivals</text>
       </svg>
-      <div className="as-labels" aria-hidden="true"><span>Earlier</span><span>Later</span></div>
+      <div className="as-labels">
+        <span>Earlier</span>
+        {pinned!==null?<button type="button" className="as-clear" onClick={()=>{pick(null);ref.current?.focus({preventScroll:true})}}>Clear selection</button>
+          :<span>{index===peak?'Peak interval':'Preview'}</span>}
+        <span>Later</span>
+      </div>
       <div className="as-pick">
         <Picker className="cp-select" data-icon="clock" aria-label="Arrival interval" value={index} onChange={e=>pick(Number(e.target.value))}>
           {bins.map((b,i)=><option key={i} value={i} data-meta={num(b.count)+(i===peak?' · Peak':'')}>{b.label}</option>)}
@@ -151,7 +149,8 @@ function Gateway({bins,wide=false}:{bins:Slice[];wide?:boolean}){
       </div>
     </div>
     {wide&&<div className="as-list" onPointerLeave={()=>setHover(null)}>
-      {bins.map((b,i)=><button key={i} type="button" aria-pressed={index===i} onClick={()=>pick(i)}
+      {bins.map((b,i)=><button key={i} type="button" aria-pressed={pinned===i} data-current={index===i}
+         aria-label={b.label+', '+plural(b.count,'first scan')} onClick={()=>pick(pinned===i?null:i)}
          onPointerEnter={e=>{if(e.pointerType==='mouse')setHover(i)}} onFocus={()=>setHover(i)} onBlur={()=>setHover(null)}>
         <span>{b.label}</span><strong>{num(b.count)}</strong>
       </button>)}
@@ -160,16 +159,22 @@ function Gateway({bins,wide=false}:{bins:Slice[];wide?:boolean}){
 }
 
 export function WindowChart({list,full=false}:{list:Performance[];full?:boolean}){
-  const bins=useMemo(()=>periodsFor(list),[list]);
+  const coverage=useMemo(()=>arrivalWindows(list),[list]);
+  const note=arrivalNote(coverage);
+  const bins=coverage.bins?.map((count,i)=>({label:periods[i],count,before:i<4}));
   return <section className="surface as-card">
     <div className="td-card-head"><h2>Arrival times</h2>{!full&&<a className="cp-button cp-icon cp-compact" href="#check-ins" aria-label="See all arrivals"><ArrowUpRight/></a>}</div>
-    {bins?<Gateway bins={bins} wide={full}/>:<p className="td-muted">Waiting for verified scan times.</p>}
+    {bins&&coverage.total!==0&&<Gateway bins={bins} wide={full}/>}
+    {note&&<p className="td-muted">{note}</p>}
   </section>;
 }
 
 export function Timing({show}:{show:Performance}){
-  const timing=useMemo(()=>arrivalProfile([show]),[show]);
-  if(!timing||timing.total!==show.arrived||!timing.total)return null;
+  const coverage=arrivalWindows([show]);
+  if(!coverage.total)return <section className="surface as-card as-detail">
+    <h2>Arrivals</h2><p className="td-muted">{arrivalNote(coverage)}</p>
+  </section>;
+  const timing=arrivalProfile([show]);
   const bins=timing.bins.map(b=>{
     const minute=Number(b.key),from=show.start!==null&&Number.isFinite(minute)?show.start+minute*60000:null;
     const label=from!==null?clock(from)+' – '+clock(from+900000):b.title;

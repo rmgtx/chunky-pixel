@@ -12,9 +12,6 @@
 #dashboard :is(th button,.desk-show){border:none;font:inherit;letter-spacing:inherit;cursor:pointer;color:inherit;background:transparent;border-radius:6px;min-height:44px;padding:0}
 #dashboard th button{display:inline-flex;gap:5px;align-items:center}
 #dashboard th:last-child{text-align:left}
-#dashboard th button:after{content:'↕';font-size:15px}
-#dashboard [aria-sort=ascending] button:after{content:'↑'}
-#dashboard [aria-sort=descending] button:after{content:'↓'}
 #dashboard :is(th[aria-sort],th button:hover){color:var(--cp-color-ink)}
 #dashboard :is(th button,.desk-show):focus-visible{outline:var(--cp-control-outline) solid var(--cp-color-focus);outline-offset:2px}
 #dashboard tbody tr{cursor:pointer}

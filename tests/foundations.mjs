@@ -14,20 +14,39 @@ try {
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w,p.url()+' overflow');
   };
   await open('foundations');
-  // Each comparison saves its own example, including keyboard-only and rapid toggles.
+  const action=name=>p.locator('[data-pixel='+name+']');
+  const bookmark=action('bookmark'),copy=action('copy');
   for(const button of await p.locator('[data-pixel]').all()){
-    const rest=await button.locator('svg').innerHTML();
+    assert.equal(await button.locator('circle').count(),49);
     await button.hover();
-    await p.waitForFunction(([name,old])=>document.querySelector('[data-pixel="'+name+'"] svg').innerHTML!==old,
-      [await button.getAttribute('data-pixel'),rest]);
-    const box=await button.boundingBox();
-    await button.click();
-    assert.equal(await button.getAttribute('aria-pressed'),'true');
-    assert.equal(await button.innerText(),'Saved');
-    await button.press('Space');
-    assert.equal(await button.getAttribute('aria-pressed'),'false');
-    assert.equal((await button.boundingBox()).width,box.width);
+    await p.waitForFunction(name=>getComputedStyle(document.querySelector('[data-pixel="'+name+'"] .cp-fill')).opacity==='1',
+      await button.getAttribute('data-pixel'));
+    assert.equal(await button.getAttribute('data-cp-action'),'idle');
   }
+  for(const size of [16,18,20]){
+    const glyph=p.locator('#glyphs svg[width="'+size+'"]').first();
+    assert.equal((await glyph.boundingBox()).width,size);
+    assert.equal(await glyph.evaluate(el=>getComputedStyle(el).strokeWidth),'2px');
+  }
+  const box=await bookmark.boundingBox();
+  await bookmark.click();
+  assert.equal(await bookmark.getAttribute('aria-pressed'),'true');
+  assert.equal(await bookmark.innerText(),'Saved');
+  await bookmark.press('Space');
+  assert.equal(await bookmark.getAttribute('aria-pressed'),'false');
+  assert.equal((await bookmark.boundingBox()).width,box.width);
+  // Exercise rejection, a pending write and its resolution without touching the host clipboard.
+  await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('denied'))}}));
+  await copy.click();
+  await p.locator('#source[open]').waitFor();
+  assert.equal(await copy.getAttribute('data-cp-action'),'error');
+  await p.keyboard.press('Escape');
+  await p.evaluate(()=>navigator.clipboard.writeText=value=>new Promise(resolve=>{window.summary=value;window.complete=resolve}));
+  await copy.press('Enter');
+  assert.equal(await copy.getAttribute('data-cp-action'),'pending');
+  await p.evaluate(()=>window.complete());
+  assert.equal(await copy.innerText(),'Copied');
+  assert.match(await p.evaluate(()=>window.summary),/515 of 656/);
   const night=p.locator('#study-night+.cp-picker'),slot=p.locator('#study-slot+.cp-picker');
   await night.press('Enter');
   await night.press('End');
@@ -40,9 +59,26 @@ try {
   assert.equal(await p.getByRole('option').count(),4);
   await p.getByRole('option',{name:/Sat · 6 PM/}).click();
   assert.equal(await p.innerText('.filter-report strong'),'96.7%');
+  assert.equal(await copy.innerText(),'Copy summary');
+  const [selectedCSV]=await Promise.all([p.waitForEvent('download'),action('download').click()]);
+  const {readFile}=await import('node:fs/promises');
+  const lines=(await readFile(await selectedCSV.path(),'utf8')).split('\r\n');
+  assert.equal(lines.length,2);
+  assert.equal(lines[1],'2025-12-13,6 PM,120,116,96.7%');
+  assert.equal(await action('download').innerText(),'CSV ready');
   await night.click();
   await p.locator('.filter-intro h2').click();
   assert.equal(await night.getAttribute('aria-expanded'),'false');
+  await bookmark.click();
+  await night.press('Enter');
+  await night.press('Home');
+  await night.press('Enter');
+  assert.equal(await bookmark.innerText(),'Save view');
+  await p.locator('#saved-views button').click();
+  assert.equal(await bookmark.innerText(),'Saved');
+  assert.equal(await p.innerText('.filter-report strong'),'96.7%');
+  await bookmark.click();
+  assert.ok(await p.locator('#saved-views').isHidden());
   await p.click('[data-panel=dashboard]');
   await p.click('#desk-date+.cp-picker');
   await p.getByRole('option',{name:/Sat, Dec 13/}).click();
@@ -111,6 +147,7 @@ try {
   }
   await p.locator('[data-pixel=bookmark]').press('Enter');
   assert.equal(await p.locator('[data-pixel=bookmark]').innerText(),'Saved');
+  assert.equal(await bookmark.locator('.cp-tick').first().evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
   await open('solar');
   await p.locator('.picker .cp-picker').click();
   await p.getByRole('option',{name:'Kyoto'}).click();

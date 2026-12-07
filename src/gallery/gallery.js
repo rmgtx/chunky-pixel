@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s);
-const arrow='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 14.5 14 4M4 4h10v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const arrow=icon('launch',16);
 for(let i=0;i<25;i++)$('#logo').innerHTML+='<circle cx="'+(3.5+i%5*7)+'" cy="'+(3.5+Math.floor(i/5)*7)+'" r="'+(Math.abs(i%5-2)+Math.abs(Math.floor(i/5)-2)<3?3.08:1.38)+'" fill="'+(i===12?I:O)+'"/>';
 document.querySelectorAll('nav a,.foot a').forEach(a=>a.insertAdjacentHTML('beforeend',arrow));
 const viewer=$('#viewer'),pref=matchMedia('(prefers-reduced-motion: reduce)');

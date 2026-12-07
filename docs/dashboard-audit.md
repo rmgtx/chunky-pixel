@@ -2,7 +2,7 @@
 
 This review compares the connected Ticket Desk and its [fictional venue example](../examples/venue/README.md) with the [shared Foundations API](foundations.md). The scope is reusable behavior. A working example in one dashboard or a playground study can still need a shared implementation.
 
-**The most important ambiguity is export scope.** In the reviewed toolbar, choosing a night narrows the overview, shows and arrivals. The adjacent “Export CSV” action still covers every night. Its accessible name specifies the scope, but the visible label leaves it unclear. Use “Export all nights” for that action, or offer separate exports for the current selection and the complete season. Pixel feedback should acknowledge a download request. Only the browser knows whether the user saved the file.
+**Scope.** The connected product was reviewed in source only. Implementation and browser tests use fictional data in the offline example. In the connected toolbar, changing nights can still leave the export covering all nights. The offline action says “Export all nights.” The playground export follows its own filters and confirms only that the CSV was prepared.
 
 ## What the playground now covers
 
@@ -24,14 +24,20 @@ The [Controls study](../examples/foundations/index.html#controls) links night an
 | Study · refresh status | The connected toolbar can refresh, report unchanged data, warn or fail. The [offline source label](../examples/venue/src/studio/Studio.tsx) only displays a dated snapshot. | Block duplicate requests while pending. Announce the result once. On failure retain the previous count and timestamp, explain the problem and offer retry. A local demo must identify simulated outcomes. |
 | Partial · sortable rows and disclosures | [Shows](../examples/venue/src/studio/Report.tsx) switches between program and comparison. [Daily counts](../examples/venue/src/studio/Bookings.tsx) and [show history](../examples/venue/src/studio/Performance.tsx) expand into ledgers. | Preserve headers and active sort. Keep row identity when sorting. Keyboard users can open the detail, return to the originating row and read exact values at phone width. |
 
-## Next candidates
+## Second pass · inspection and return navigation
 
-| Gap | Dashboard evidence | Acceptance test |
+[Try Gate arrivals](../examples/foundations/index.html#dashboard) below the sortable table. The example uses independent fictional reports from two gates. At 6:20 both gates reported zero. At 6:50 one reported 14 and the other is missing. At 7:00 neither reported. The total is at least 72 from seven of ten reports. Filtering a gate leaves every position in place.
+
+![Two gates, five intervals and a coverage readout](../examples/foundations/inspection.png)
+
+| Area | Implemented in the offline example | How to check |
 | --- | --- | --- |
-| Partial · navigation | [Desk shell](../examples/venue/src/studio/Studio.tsx) has a rail, collapsible nights, mobile navigation and a route back from a show. | Keep the current destination and expanded night distinct. Verify browser Back, focus return and the original filter. |
-| Missing · chart inspection | [Booking curve](../examples/venue/src/studio/Bookings.tsx) and [arrival intervals](../examples/venue/src/studio/ArrivalStory.tsx) expose values by pointer, touch and keyboard. | Use an exact text readout with a unit. Distinguish temporary inspection from a committed selection. Check arrows, endpoints and touch without requiring hover. |
-| Missing · matrix and legend selection | [Arrival matrix](../examples/venue/src/studio/Report.tsx), [audience rows](../examples/venue/src/studio/Audience.tsx) and [seat groups](../examples/venue/src/studio/Performance.tsx) link selections to a second view. | Keep the denominator stable. Name the row, column and measurement for each cell. Make clearing a selection discoverable. |
-| Partial · data availability | [Data guidance](design.md#handle-real-data) and the venue distinguish unreported scans, no matching answers, incomplete history and measured zero. | Show zero with its unit. Explain missing coverage and the last reliable time. Avoid an animated count when a value is unknown. |
+| [Return navigation](../examples/venue/src/studio/Studio.tsx) | A show opens over a retained source view. Both Back paths restore the filter, sort, layout, scroll and focus within the session. | In Shows, choose Compare, sort by check-ins, open a row, step forward and go back. Repeat with browser Back. |
+| [Booking dates](../examples/venue/src/studio/Bookings.tsx) and [arrival intervals](../examples/venue/src/studio/ArrivalStory.tsx) | Temporary inspection leaves a pinned value available. Clear or Escape restores the default. | Pin a date, hover elsewhere, leave the chart and switch between Daily and Running total. Inspect the arch using Home and End. |
+| [Matrix and legend](../examples/venue/src/studio/Report.tsx) | The arrival matrix tracks a show ID and interval. Its readout gives the count and that show's total. Unavailable audience cells are disabled. | Tap a dot, preview its neighbor, then clear. Select a gate in Foundations to isolate its marks without rearranging the chart. |
+| [Coverage](../examples/venue/src/studio/arrivalWindows.ts) | Validate each performance before summing. Include verified zero, disclose omitted shows and distinguish absent timing from conflicting counts. | Run the venue fixture tests, including two conflicting shows whose errors would cancel in the aggregate. |
+
+The [navigation tests](../tests/navigation.mjs) and [gate tests](../tests/inspection.mjs) cover desktop, phone, keyboard and touch. These remain working examples. A future shared component should preserve the host's units, denominator and source coverage. The next connected check is to verify export scope, refresh failures and stale timestamps against the actual feed.
 
 ## Where pixels earn their place
 

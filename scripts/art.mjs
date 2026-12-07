@@ -36,6 +36,7 @@ export function validateCard(card){
   }
 }
 
+export const controls=['lucide','icons','pixel-action','segments','picker'].map(name=>read('src/'+name+'.js')).join('\n');
 export function assemble(cards, draft){
   cards.forEach(validateCard);
   assert.equal(new Set(cards.map(c=>c.id)).size,cards.length,'Duplicate story ID');
@@ -50,7 +51,7 @@ export function assemble(cards, draft){
     ...shared.map(file=>read(file).replace('export function ','function ')),
     ...base.map(read),
     ...more.map(file=>'// '+file+'\n(() => {\n'+(draft??read(file))+'\n})();'),
-    read('src/segments.js'),read('src/picker.js'),read('src/runtime.js')
+    controls,read('src/runtime.js')
   ].join('\n');
   // Registration must be independent of DOM APIs. Draw functions run in the browser.
   const ids=new Script(js+'\nObject.keys(art).filter(k=>typeof art[k]==="function")')
@@ -59,7 +60,7 @@ export function assemble(cards, draft){
   return js;
 }
 export function page(js,layout,entry){
-  const code="(() => {\n'use strict';\n"+js+'\n(() => {\n'+entry+'\ndocument.querySelectorAll(".cp-segments").forEach(trackSelection);document.querySelectorAll("select.cp-select").forEach(enhancePicker);\n})();\n})();';
+  const code="(() => {\n'use strict';\n"+js+'\nplaceIcons(document);\n(() => {\n'+entry+'\ndocument.querySelectorAll(".cp-segments").forEach(trackSelection);document.querySelectorAll("select.cp-select").forEach(enhancePicker);\n})();\n})();';
   new Script(code);
   return layout.replace('/* TOKENS */',()=>styles).replace('/* CONTENT */',()=>code.replace(/<\/script/gi,'<\\/script'));
 }
