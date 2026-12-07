@@ -14,7 +14,7 @@ export function ShowtimeMap({list,open}:{list:Performance[];open:(id:string)=>vo
  const largest=Math.max(1,...list.map(p=>p.arrived??0));
  const featured=list.find(p=>p.id===inspect)??list.find(p=>p.arrived===largest);
  return <section className="surface td-shows-graph">
-  <div className="td-card-head"><h2>Turnout by show</h2><a href="#shows" aria-label="Compare all shows"><ArrowUpRight/></a></div>
+  <div className="td-card-head"><h2>Turnout by show</h2><a className="cp-button cp-icon cp-compact" href="#shows" aria-label="Compare all shows"><ArrowUpRight/></a></div>
   <p className="sm-read">{featured?<><strong>{num(featured.arrived!)}</strong><span>{inspect?'Checked in':'Most check-ins'} · {featured.day}, {featured.time}<br/>{pct(featured.arrived!,featured.eligible,1)} of {num(featured.eligible)} tickets</span></>:'Waiting for verified attendance'}</p>
   <div className={'sm-grid'+(dates.length===1?' sm-single':'')} style={{'--times':hours.length} as CSSProperties} onPointerLeave={()=>focus(undefined)} onBlur={()=>focus(undefined)}>
     <span/>{hours.map(h=><span key={h}>{h}</span>)}

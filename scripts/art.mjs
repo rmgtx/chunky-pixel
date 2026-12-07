@@ -9,7 +9,7 @@ export const root=fileURLToPath(new URL('../',import.meta.url));
 export const read=file=>readFileSync(resolve(root,file),'utf8');
 export const tokens=JSON.parse(read('tokens/resolved.json'));
 export const catalog=JSON.parse(read('stories.json'));
-export const styles=read('tokens/chunky.css')+read('src/card.css');
+export const styles=read('tokens/chunky.css')+read('src/card.css')+read('src/ui.css');
 
 export function validateCard(card){
   const {id,source,group,style,story,cadence,binding,start,samples}=card;
@@ -50,7 +50,7 @@ export function assemble(cards, draft){
     ...shared.map(file=>read(file).replace('export function ','function ')),
     ...base.map(read),
     ...more.map(file=>'// '+file+'\n(() => {\n'+(draft??read(file))+'\n})();'),
-    read('src/runtime.js')
+    read('src/segments.js'),read('src/runtime.js')
   ].join('\n');
   // Registration must be independent of DOM APIs. Draw functions run in the browser.
   const ids=new Script(js+'\nObject.keys(art).filter(k=>typeof art[k]==="function")')
@@ -59,7 +59,7 @@ export function assemble(cards, draft){
   return js;
 }
 export function page(js,layout,entry){
-  const code="(() => {\n'use strict';\n"+js+'\n(() => {\n'+entry+'\n})();\n})();';
+  const code="(() => {\n'use strict';\n"+js+'\n(() => {\n'+entry+'\ndocument.querySelectorAll(".cp-segments").forEach(trackSelection);\n})();\n})();';
   new Script(code);
   return layout.replace('/* TOKENS */',()=>styles).replace('/* CONTENT */',()=>code.replace(/<\/script/gi,'<\\/script'));
 }

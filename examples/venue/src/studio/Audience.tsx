@@ -1,5 +1,7 @@
 'use client';
+import { segmentRef } from './segments';
 
+import { ArrowUpRight } from 'lucide-react';
 import { useMemo, useState, type CSSProperties } from 'react';
 import { audienceShowtimeColumn, selectAudience, type Dimension, type Measure } from '../model';
 import type { Dashboard } from '../fixture';
@@ -211,21 +213,21 @@ export default function Audience({data,list,open}:AudienceProps) {
   const showCount=rows.filter(p=>p.arrived!==null).length;
   return <div className="au-root">
     <div className="au-tools">
-      <div className="au-switch" role="group" aria-label="Audience topic">
+      <div className="au-switch cp-segments" ref={segmentRef} role="group" aria-label="Audience topic">
         {topics.map(([key,label])=><button key={key} aria-pressed={topic===key} onClick={()=>{setTopic(key);choose('');}}>{label}</button>)}
       </div>
       <div className="au-pick">
-        <select aria-label="Audience performance" value={show?.id??''} onChange={e=>select(e.target.value)}>
+        <select className="cp-select" aria-label="Audience performance" value={show?.id??''} onChange={e=>select(e.target.value)}>
           <option value="">All performances</option>
           {list.map(p=><option key={p.id} value={p.id}>{performanceName(p)}</option>)}
         </select>
-        {show&&<button className="au-open" onClick={()=>open(show.id)} aria-label={'Open '+performanceName(show)}>↗</button>}
+        {show&&<button className="cp-button cp-icon" onClick={()=>open(show.id)} aria-label={'Open '+performanceName(show)}><ArrowUpRight aria-hidden="true"/></button>}
       </div>
     </div>
     {topic==='language' ? <Services data={data} rows={rows}/> : <>
       <section className="surface au-feature">
         <div>
-          <div className="au-measure" role="group" aria-label="Count audience by">
+          <div className="au-measure cp-segments" ref={segmentRef} role="group" aria-label="Count audience by">
             {(Object.keys(units) as Measure[]).map(k=><button key={k} aria-pressed={measure===k} onClick={()=>setMeasure(k)}>{units[k]}</button>)}
           </div>
           {current&&metric?.total&&matches ? <div aria-live="polite">

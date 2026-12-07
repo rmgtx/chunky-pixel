@@ -26,6 +26,10 @@ White cards have a short contact shadow and a broad, faint shadow. Give a physic
 
 Keep every dot whole, including the last mark in a count. Flat artwork uses a 360 × 194 canvas, about 8.6 px foreground dots at a 10 px pitch, and 2.7 px background dots. Fine points belong to projected surfaces, background texture and secondary details. Preserve breathing room at the largest animated radius.
 
+## Interface controls
+
+Use ink for a primary action, a paper outline for a peer action and a quiet button for a secondary escape. Default to 42 px controls, 36 px in a compact desktop toolbar and 44 px targets on touch screens. Keep labels stable, focus visible and the selected surface aligned with its choice. Follow [the implementation guide](docs/foundations.md) and [working examples](examples/foundations/index.html).
+
 ## Components
 
 The story card is a figure with a canvas and a visible caption. Use the [catalog](stories.json) to choose by question and inspect the binding. Use [the starter](examples/starter/index.html) to wire shared input. The gallery wraps each preview in a button that opens a keyboard-accessible comparison. Only interactive cards lift on hover.

@@ -1,4 +1,5 @@
 'use client';
+import { segmentRef } from './segments';
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { drawTickets } from '../../../../src/art/ticketArt.js';
@@ -183,7 +184,7 @@ function Timeline({data}:{data:Dashboard}) {
   return <section className="surface bk-timeline" aria-label="Booking pace">
     <header className="bk-title">
       <h2>Booking pace</h2>
-      <div className="bk-switch" role="group" aria-label="Booking measure">
+      <div className="bk-switch cp-segments" ref={segmentRef} role="group" aria-label="Booking measure">
         <button type="button" aria-pressed={cumulative} onClick={()=>{setCumulative(true);setReading(null);}}>Running total</button>
         <button type="button" aria-pressed={!cumulative} onClick={()=>{setCumulative(false);setReading(null);}}>{period===1?'Daily':period+' days'}</button>
       </div>
@@ -231,7 +232,7 @@ function GroupSize({data}:{data:Dashboard}) {
         <TicketOrder key={at.label} size={Number(at.label)}/>
         <div className="bk-summary"><strong>{plural(Number(at.label),'ticket')}</strong><span>{plural(at.count,'order')} · {pct(at.count,total,1)}</span></div>
       </div>
-      <div className="bk-groups" role="group" aria-label="Tickets per order">
+      <div className="bk-groups cp-segments" ref={segmentRef} role="group" aria-label="Tickets per order">
         {groups.map(g=><button key={g.label} type="button" aria-pressed={at===g} aria-label={plural(Number(g.label),'ticket')+', '+plural(g.count,'order')}
           onClick={()=>choose(g.label)} onFocus={()=>choose(g.label)} onPointerEnter={e=>{if(e.pointerType==='mouse')choose(g.label);}}>{g.label}</button>)}
       </div>
@@ -263,11 +264,11 @@ function Changes({list,history,open}:Omit<Props,'data'>) {
   const [all,expand]=useState(false);
   return <section className="surface bk-changes">
     <header className="bk-title"><h2>{start?'Reservation changes':'Most reserved'}</h2>
-      <select value={date} aria-label="Performance night" onChange={e=>{setDate(e.target.value);expand(false);}}>
+      <select className="cp-select cp-compact" value={date} aria-label="Performance night" onChange={e=>{setDate(e.target.value);expand(false);}}>
         <option value="all">All nights</option>{dates.map(d=><option value={d} key={d}>{showDay(d)}</option>)}
       </select>
     </header>
-    {start?<label className="bk-since">Since <select value={start.time} onChange={e=>compare(e.target.value)}>{prior.map(p=><option key={p.time} value={p.time}>{stamp(p.time)}</option>)}</select></label>
+    {start?<label className="bk-since">Since <select className="cp-select cp-compact" value={start.time} onChange={e=>compare(e.target.value)}>{prior.map(p=><option key={p.time} value={p.time}>{stamp(p.time)}</option>)}</select></label>
       :<p className="bk-muted">Valid reservations by performance, including every booking date.</p>}
     <div className="bk-lines">{rows.slice(0,all?rows.length:5).map(({p,issued,change})=>
       <button key={p.id} type="button" onClick={()=>open(p.id)}>

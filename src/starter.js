@@ -13,10 +13,16 @@ function showMetrics({earlier, final15, later}) {
 }
 const ids = {seats: 'theatre', doors: 'arch', early: 'curtain'};
 const cards = {};
-for (const [slot, data] of Object.entries(showMetrics(performances[0]))) {
+const picker = document.querySelector('#show');
+const title = () => {
+  document.title = picker.selectedOptions[0].textContent + ' · Chunky Pixel starter';
+};
+title();
+for (const [slot, data] of Object.entries(showMetrics(performances[picker.selectedIndex]))) {
   cards[slot] = mountStory(document.getElementById(slot), ids[slot], {data});
 }
-document.querySelector('#show').onchange = event => {
+picker.onchange = event => {
+  title();
   for (const [slot, data] of Object.entries(showMetrics(performances[event.target.selectedIndex]))) {
     cards[slot].update({data});
   }

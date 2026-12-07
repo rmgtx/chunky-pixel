@@ -50,7 +50,7 @@ export default function Studio({data}:{data:Dashboard}){
  function go(next:string,show='',day=route.night,replace=false){
    window.history[replace?'replaceState':'pushState']({show,night:day},'','#'+next);
    setRoute({section:next,show,night:day});
-   if(next!==section||show!==route.show)content.current?.focus({preventScroll:true});
+   if(next!==section||Boolean(show)!==Boolean(route.show))content.current?.focus({preventScroll:true});
  }
  const open=(id:string)=>go(section,id,route.night,!!chosen);
  const stats={data,list:subset,open},common={data,list,history:data.history,open};
@@ -70,22 +70,22 @@ export default function Studio({data}:{data:Dashboard}){
     <div className="td-dates"><h2>Show nights</h2>
      {days.map(d=>{const shows=list.filter(p=>p.date===d);return <div key={d}>
        <button aria-expanded={expanded===d} onClick={()=>expand(expanded===d?'':d)}><span>{shows[0].day}, {calendarDay(d)}</span><ChevronRight/></button>
-       {expanded===d&&<div className="td-slots">{shows.map(p=><button key={p.id} onClick={()=>open(p.id)}>{p.time}<small>{p.arrived==null?p.phase:num(p.arrived)+' in'}</small></button>)}</div>}
+       {expanded===d&&<div className="td-slots">{shows.map(p=><button key={p.id} aria-current={chosen?.id===p.id?'page':undefined} onClick={()=>open(p.id)}>{p.time}<small>{p.arrived==null?p.phase:num(p.arrived)+' in'}</small></button>)}</div>}
      </div>})}
     </div>
     <div className="td-tools">
-     <a href="#guide" aria-label="Data guide"><CircleHelp/><span>Data guide</span></a>
+     <a href="#guide" aria-label="Data guide" aria-current={!chosen&&section==='guide'?'page':undefined}><CircleHelp/><span>Data guide</span></a>
      <div className="td-source"><div><b>Fictional data</b><small>{stamp(data.updatedAt)}</small></div></div>
     </div>
    </aside>
    <main className="td-main" ref={content} tabIndex={-1}>
     <div className="td-view" key={chosen?'single':section}>
-     {chosen?<><button className="td-back" onClick={()=>go(section,'',route.night,true)}><ArrowLeft/>Back to {label(section).toLowerCase()}</button><PerformanceView {...common} show={chosen}/></>:<>
+     {chosen?<><button className="td-back cp-button cp-ghost cp-compact" onClick={()=>go(section,'',route.night,true)}><ArrowLeft/>Back to {label(section).toLowerCase()}</button><PerformanceView {...common} show={chosen}/></>:<>
       <header className="td-title">
        <div><h1>{section==='overview'?(night?'Night overview':'Season overview'):section==='guide'?'Data guide':label(section)}</h1></div>
        <div className="td-actions">
-        {scoped&&<label><CalendarDays/><span>{night?showDayLong(night):dates}</span><ChevronDown/><select aria-label="Show night" value={night} onChange={e=>go(section,'',e.target.value,true)}><option value="">All nights</option>{days.map(d=><option key={d} value={d}>{showDayLong(d)}</option>)}</select></label>}
-        {section!=='guide'&&<a download="fictional-reservations.csv" href={csv} aria-label="Export all reservations as CSV" title="Export all reservations as CSV"><Download/><span>Export CSV</span></a>}
+        {scoped&&<label className="cp-button"><CalendarDays/><span>{night?showDayLong(night):dates}</span><ChevronDown/><select aria-label="Show night" value={night} onChange={e=>go(section,'',e.target.value,true)}><option value="">All nights</option>{days.map(d=><option key={d} value={d}>{showDayLong(d)}</option>)}</select></label>}
+        {section!=='guide'&&<a className="cp-button cp-primary" download="fictional-reservations.csv" href={csv} aria-label="Export all reservations as CSV" title="Export all reservations as CSV"><Download/><span>Export CSV</span></a>}
        </div>
       </header>
       {section==='overview'?<Report key={night} {...stats}/>:section==='shows'?<Lineup {...stats}/>:section==='bookings'?<Bookings {...common}/>:section==='audience'?<Audience {...common}/>:section==='check-ins'?<Arrivals key={night} {...stats}/>:<div className="surface td-guide">{glossary.map(([title,para])=><section key={title}><h2>{title}</h2><p>{para}</p></section>)}<section><h2>Source</h2><p>Fictional data · {stamp(data.updatedAt)}</p></section></div>}

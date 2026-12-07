@@ -14,13 +14,29 @@ colors:
   night-ink: "#fffdfa"
   night-sub: "#bec4c2"
 typography:
+  heading:
+    fontFamily: "Helvetica Neue"
+    fontSize: 60px
+    fontWeight: 500
+  title:
+    fontFamily: "Helvetica Neue"
+    fontSize: 36px
+    fontWeight: 500
+  section:
+    fontFamily: "Helvetica Neue"
+    fontSize: 24px
+    fontWeight: 500
+  label:
+    fontFamily: "Helvetica Neue"
+    fontSize: 17px
+    fontWeight: 500
   body:
     fontFamily: "Helvetica Neue"
     fontSize: 16px
     fontWeight: 400
-  label:
+  control:
     fontFamily: "Helvetica Neue"
-    fontSize: 17px
+    fontSize: 14px
     fontWeight: 500
   reading:
     fontFamily: "Helvetica Neue"
@@ -39,13 +55,30 @@ spacing:
   inset: 14px
   pitch: 10px
 motion:
+  press:
+    duration: 90ms
+    timingFunction: "cubic-bezier(0.18, 0.75, 0.2, 1)"
+  feedback:
+    duration: 160ms
+    timingFunction: "cubic-bezier(0.18, 0.75, 0.2, 1)"
   hover:
     duration: 200ms
+    timingFunction: "cubic-bezier(0.18, 0.75, 0.2, 1)"
+  select:
+    duration: 240ms
     timingFunction: "cubic-bezier(0.18, 0.75, 0.2, 1)"
   dialog:
     duration: 250ms
     timingFunction: "cubic-bezier(0.18, 0.75, 0.2, 1)"
+  exit:
+    duration: 140ms
+    timingFunction: "cubic-bezier(0.18, 0.75, 0.2, 1)"
 components:
+  primary-button:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.control}"
+    padding: "8px 16px"
   story-card:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
@@ -80,6 +113,10 @@ White cards have a short contact shadow and a broad, faint shadow. Give a physic
 ## Shapes
 
 Keep every dot whole, including the last mark in a count. Flat artwork uses a 360 × 194 canvas, about 8.6 px foreground dots at a 10 px pitch, and 2.7 px background dots. Fine points belong to projected surfaces, background texture and secondary details. Preserve breathing room at the largest animated radius.
+
+## Interface controls
+
+Use ink for a primary action, a paper outline for a peer action and a quiet button for a secondary escape. Default to 42 px controls, 36 px in a compact desktop toolbar and 44 px targets on touch screens. Keep labels stable, focus visible and the selected surface aligned with its choice. Follow [the implementation guide](docs/foundations.md) and [working examples](examples/foundations/index.html).
 
 ## Components
 

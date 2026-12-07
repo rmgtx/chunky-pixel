@@ -10,6 +10,8 @@ const bundle = await build({
 });
 const js=bundle.outputFiles[0].text.replaceAll('</script','<\\/script');
 const tokens=await readFile('../../tokens/chunky.css','utf8');
+const segments=await readFile('../../src/segments.js','utf8');
+const ui=await readFile('../../src/ui.css','utf8');
 const sheets=['studio','bookings','audience','performance','arrival-story'];
 const css=(await Promise.all(sheets.map(name=>readFile('src/studio/'+name+'.css','utf8')))).join('\n');
 const notices=(await Promise.all(['react','react-dom','scheduler','lucide-react'].map(async name=>
@@ -19,8 +21,12 @@ const html=`<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
 <title>Ticket Desk · Fictional data</title><style>${tokens}
-${css}</style>
-</head><body><div id="root"></div><script>${js}</script>
+${css}
+${ui}</style>
+</head><body><div id="root"></div><script>(()=>{
+${segments}
+${js}
+})();</script>
 <!-- Third-party notices
 ${notices}
 -->

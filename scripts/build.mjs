@@ -10,9 +10,11 @@ function emit(file,body){
 }
 const js=assemble(cards);
 emit('dist/chunky.css',css);
-emit('dist/index.js',js+'\nexport { catalog as stories, mountStory, readStory };\n');
+emit('dist/index.js',js+'\nexport { catalog as stories, mountStory, readStory, trackSelection };\n');
 emit('examples/gallery/index.html',page(js,read('src/gallery/shell.html'),read('src/gallery/gallery.js')));
 emit('examples/starter/index.html',page(js,read('src/starter.html'),read('src/starter.js')));
+const foundationShell=read('src/foundations/shell.html').replace('/* LOCAL */',()=>read('src/foundations/style.css'));
+emit('examples/foundations/index.html',page('const tokens='+JSON.stringify(t)+';\n'+read('src/segments.js'),foundationShell,read('src/foundations/demo.js')));
 const data=cards.filter(c=>c.binding==='data');
 const fields=c=>Object.entries(c.samples[0].data).map(([name,x])=>JSON.stringify(name)+': '+typeof x).join('; ');
 emit('dist/index.d.ts',`// Generated from stories.json
@@ -30,6 +32,7 @@ export interface Story {
   action: string; source: string; binding: 'data'|'study';
   samples: ReadonlyArray<{label: string; value: string; detail: string; data?: Inputs[keyof Inputs]}>;
 }
+export function trackSelection(group: HTMLElement): () => void;
 export const stories: readonly Story[];
 export function readStory<K extends keyof Inputs>(id: K, data: Inputs[K]): Reading;
 export function mountStory<K extends StoryId>(host: HTMLElement, id: K, options?: Options<K>): {
@@ -43,13 +46,13 @@ const lines=['---','version: alpha','name: Chunky Pixel','description: Dashboard
 for(const key of ['page','paper','ink','sub','line','accent','focus'])lines.push('  '+key+': "'+t['color.'+key]+'"');
 for(const key of ['paper','ink','sub'])lines.push('  night-'+key+': "'+t['night.'+key]+'"');
 lines.push('typography:');
-for(const name of ['body','label','reading','caption']){
+for(const name of ['heading','title','section','label','body','control','reading','caption']){
   lines.push('  '+name+':','    fontFamily: '+JSON.stringify(t['type.family'].split(',')[0].replaceAll('"','')),
     '    fontSize: '+t['type.'+name],'    fontWeight: '+t['type.'+(['body','caption'].includes(name)?'regular':'medium')]);
 }
 lines.push('rounded:','  card: '+t['card.radius'],'  control: '+t['control.radius'],'  dialog: '+t['dialog.radius'],
   'spacing:','  gutter: '+t['layout.gap'],'  inset: '+t['card.inset'],'  pitch: '+t['chart.pitch'],'motion:');
-for(const name of ['hover','dialog'])lines.push('  '+name+':','    duration: '+t['motion.'+name],'    timingFunction: "'+t['motion.ease']+'"');
-lines.push('components:', '  story-card:', '    backgroundColor: "{colors.paper}"', '    textColor: "{colors.ink}"',
+for(const name of ['press','feedback','hover','select','dialog','exit'])lines.push('  '+name+':','    duration: '+t['motion.'+name],'    timingFunction: "'+t['motion.ease']+'"');
+lines.push('components:', '  primary-button:', '    backgroundColor: "{colors.ink}"', '    textColor: "{colors.paper}"', '    rounded: "{rounded.control}"', '    padding: "'+t['space.8']+' '+t['control.inset']+'"', '  story-card:', '    backgroundColor: "{colors.paper}"', '    textColor: "{colors.ink}"',
   '    rounded: "{rounded.card}"','    padding: "{spacing.inset}"','---','');
 emit('DESIGN.md',lines.join('\n')+'\n'+read('src/design.md'));

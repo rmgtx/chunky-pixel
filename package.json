@@ -28,7 +28,7 @@
     "build": "node scripts/tokens.mjs && node scripts/build.mjs",
     "check": "node scripts/tokens.mjs --check && node scripts/build.mjs --check",
     "test": "npm run check && node --test tests/*.test.mjs",
-    "test:browser": "node tests/browser.mjs && node tests/starter.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/starter.mjs && node tests/foundations.mjs",
     "sketch": "node scripts/sketch.mjs"
   }
 }

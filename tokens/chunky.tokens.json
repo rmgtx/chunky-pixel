@@ -475,6 +475,120 @@
       "$type": "color",
       "$value": "{palette.clay}",
       "$description": "Link hover on paper."
+    },
+    "action": {
+      "$type": "color",
+      "$value": "{color.ink}",
+      "$description": "Single highest priority action on a light surface."
+    },
+    "action-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.21960784,
+          0.22745098,
+          0.20784314
+        ],
+        "hex": "#383a35"
+      },
+      "$description": "Hover feedback on a primary action."
+    },
+    "on-action": {
+      "$type": "color",
+      "$value": "{color.paper}",
+      "$description": "Text and icons on a primary action."
+    },
+    "track": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.91764706,
+          0.91764706,
+          0.90196078
+        ],
+        "hex": "#eaeae6"
+      },
+      "$description": "Recessed surface under a group of choices."
+    },
+    "border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.82352941,
+          0.82745098,
+          0.80392157
+        ],
+        "hex": "#d2d3cd"
+      },
+      "$description": "Quiet edge on paper controls."
+    },
+    "input-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5372549,
+          0.54509804,
+          0.51372549
+        ],
+        "hex": "#898b83"
+      },
+      "$description": "Boundary for a form field on paper."
+    },
+    "muted-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.34117647,
+          0.34901961,
+          0.32156863
+        ],
+        "hex": "#575952"
+      },
+      "$description": "Secondary controls and segment labels."
+    },
+    "tint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.92941176,
+          0.89019608
+        ],
+        "hex": "#ffede3"
+      },
+      "$description": "Surface for the current navigation item."
+    },
+    "invalid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.65098039,
+          0.16862745,
+          0.08235294
+        ],
+        "hex": "#a62b15"
+      },
+      "$description": "Invalid input and its corrective text."
+    },
+    "positive": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1372549,
+          0.39215686,
+          0.23921569
+        ],
+        "hex": "#23643d"
+      },
+      "$description": "Confirmed completion, accompanied by text."
     }
   },
   "night": {
@@ -794,15 +908,18 @@
     "height": {
       "$type": "dimension",
       "$value": {
-        "value": 37,
+        "value": 42,
         "unit": "px"
       },
-      "$description": "Minimum desktop segment height."
+      "$description": "Default minimum control height."
     },
     "touch-height": {
       "$type": "dimension",
-      "$value": "{space.40}",
-      "$description": "Phone segment height."
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Minimum target on coarse pointers."
     },
     "outline": {
       "$type": "dimension",
@@ -840,6 +957,39 @@
         }
       },
       "$description": "Selected segment."
+    },
+    "compact-height": {
+      "$type": "dimension",
+      "$value": "{space.36}",
+      "$description": "Compact desktop action."
+    },
+    "inset": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "Horizontal button padding."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Space between an icon and its label."
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{space.18}",
+      "$description": "Optical size of an inline stroke icon."
+    },
+    "track-inset": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Space around the active choice."
+    },
+    "press-offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "Downward travel at pointer or key press."
     }
   },
   "dialog": {
@@ -1349,6 +1499,59 @@
       "$type": "number",
       "$value": -0.029,
       "$description": "Relative label spacing in em. Multiply by 1em."
+    },
+    "control": {
+      "$type": "dimension",
+      "$value": "{type.caption}",
+      "$description": "Buttons, fields and choices."
+    },
+    "section": {
+      "$type": "dimension",
+      "$value": "{type.prompt}",
+      "$description": "Section or inspector title."
+    },
+    "title": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Page title in a working dashboard."
+    },
+    "control-tracking": {
+      "$type": "number",
+      "$value": -0.014,
+      "$description": "Control spacing in em."
+    },
+    "title-tracking": {
+      "$type": "number",
+      "$value": -0.049,
+      "$description": "Page title spacing in em."
+    },
+    "section-tracking": {
+      "$type": "number",
+      "$value": -0.036,
+      "$description": "Section title spacing in em."
+    },
+    "heading-tracking": {
+      "$type": "number",
+      "$value": -0.06,
+      "$description": "Display heading spacing in em."
+    },
+    "heading-leading": {
+      "$type": "number",
+      "$value": 1.08,
+      "$description": "Display title line height."
+    },
+    "section-leading": {
+      "$type": "number",
+      "$value": 1.18,
+      "$description": "Section title line height."
+    },
+    "control-leading": {
+      "$type": "number",
+      "$value": 1.25,
+      "$description": "Control text line height."
     }
   },
   "motion": {
@@ -1457,6 +1660,38 @@
         "unit": "ms"
       },
       "$description": "Audience pictogram cycle."
+    },
+    "press": {
+      "$type": "duration",
+      "$value": {
+        "value": 90,
+        "unit": "ms"
+      },
+      "$description": "Immediate physical press."
+    },
+    "feedback": {
+      "$type": "duration",
+      "$value": {
+        "value": 160,
+        "unit": "ms"
+      },
+      "$description": "Hover, focus-adjacent color and release."
+    },
+    "select": {
+      "$type": "duration",
+      "$value": {
+        "value": 240,
+        "unit": "ms"
+      },
+      "$description": "Move the active surface between choices."
+    },
+    "exit": {
+      "$type": "duration",
+      "$value": {
+        "value": 140,
+        "unit": "ms"
+      },
+      "$description": "Dismiss a temporary surface."
     }
   }
 }

@@ -10,6 +10,7 @@ Clone this repo, then open any example’s `index.html` in a browser. The commit
 
 | Try | What to explore |
 | --- | --- |
+| [Foundations](examples/foundations/index.html) · [preview](examples/foundations/preview.png) · [implementation](docs/foundations.md) | Try button variants, text fields, segmented choices, typography, interaction timing and color roles. Copy HTML and CSS variables. |
 | [Three-card starter](examples/starter/index.html) · [source](src/starter.js) | Switch performances. See the same scans become three metrics with different denominators. |
 | [Story gallery](examples/gallery/index.html) · [catalog](stories.json) | 21 cards, 63 readings and seven projected studies. Filter by style, story, motion or topic. Open any card for its data requirements and limits. |
 | [Solar dashboard](examples/solar/index.html) · [preview](examples/solar/preview.png) | One location selection coordinates a sunrise, target, hourly curve and globe. |
@@ -76,7 +77,7 @@ tests/node_modules/.bin/playwright install chromium
 npm run test:browser
 ```
 
-The first two commands build and test the core. The next two verify the separately bundled React example. After changing shared artwork or tokens, run `npm --prefix examples/venue run build` before its check. The final three install isolated browser tooling and exercise the gallery, starter and distribution. [CI](.github/workflows/checks.yml) checks committed outputs before rebuilding, so stale artifacts fail.
+The first two commands build and test the core. The next two verify the separately bundled React example. After changing shared artwork, controls, selection behavior or tokens, run `npm --prefix examples/venue run build` before its check. The final three install isolated browser tooling and exercise Foundations, gallery, starter, solar, Ticket Desk and the distribution. [CI](.github/workflows/checks.yml) checks committed outputs before rebuilding, so stale artifacts fail.
 
 ## Standards and provenance
 

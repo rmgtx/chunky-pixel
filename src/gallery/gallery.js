@@ -4,6 +4,11 @@ for(let i=0;i<25;i++)$('#logo').innerHTML+='<circle cx="'+(3.5+i%5*7)+'" cy="'+(
 document.querySelectorAll('nav a,.foot a').forEach(a=>a.insertAdjacentHTML('beforeend',arrow));
 const viewer=$('#viewer'),pref=matchMedia('(prefers-reduced-motion: reduce)');
 let inspected=null,then=0,raf=0;
+// One Tab stop per group. Arrow keys preview the next choice immediately.
+function markSelection(button,selected){
+ button.setAttribute('aria-pressed',String(selected));
+ button.tabIndex=selected?0:-1;
+}
 const pictures=new Map(),visible=new Set();
 const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target)}schedule()});
 function makeCard(el,item,detail){
@@ -49,9 +54,14 @@ function schedule(){
 }
 function select(i){
  const canvas=$('#sample canvas'),v=pictures.get(canvas);
- if(v.index!==i){v.previous=v.index;v.index=i;v.age=0;draw(canvas,pref.matches?-1:0)}
- update($('#sample'),inspected,i);
- document.querySelectorAll('.choices button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ if(v.index!==i){
+  v.previous=v.index;v.index=i;v.age=0;draw(canvas,pref.matches?-1:0);
+  update($('#sample'),inspected,i);
+  if(!pref.matches)$('#sample .read').animate([{opacity:.72,translate:'0 2px'},{opacity:1,translate:'0 0'}],{
+   duration:seconds('feedback')*1000,easing:tokens['motion.ease']
+  });
+ }
+ document.querySelectorAll('.choices button').forEach((b,j)=>markSelection(b,i===j));
  schedule();
 }
 function releaseSample(){
@@ -66,7 +76,7 @@ function inspect(item){
  makeCard($('#sample'),item,true);
  $('.choices').replaceChildren();
  item.samples.forEach(({label},i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>select(i);$('.choices').append(b)});
- $('.explain').innerHTML='<h3>'+item.question+'</h3><p>'+item.meaning+'</p><h4>'+item.story.slice(0,-1)+' · '+item.cadence+'</h4><p>'+item.action+'</p><h4>Data needed</h4><p>'+item.needs+'</p><h4>When to switch</h4><p>'+item.limit+'</p>';
+ $('.explain').innerHTML='<h3 class="cp-section">'+item.question+'</h3><p>'+item.meaning+'</p><h4>'+item.story.slice(0,-1)+' · '+item.cadence+'</h4><p>'+item.action+'</p><h4>Data needed</h4><p>'+item.needs+'</p><h4>When to switch</h4><p>'+item.limit+'</p>';
  viewer.showModal();select(item.start);viewer.scrollTop=0;
 }
 $('#close').onclick=()=>viewer.close();
@@ -96,7 +106,7 @@ for(const [key,choices] of Object.entries(filters)){
 }
 function filter(group){
  const key=$('#dimension').value;
- document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)));
+ document.querySelectorAll('.filters button').forEach(b=>markSelection(b,b.textContent===group));
  let count=0;
  for(const tile of document.querySelectorAll('.tile')){
   const v=pictures.get(tile.querySelector('canvas'));
@@ -104,13 +114,14 @@ function filter(group){
   if(!tile.hidden)count++;
  }
  $('#count').textContent=count;
+ $('#count').setAttribute('aria-label',count+(count===1?' card':' cards'));
  $('#guidance').textContent=guidance[group]||'';
  $('#guidance').hidden=!guidance[group]||($('#dimension').value==='group'&&group!=='Venue');
 }
 function browse(){
  $('.filters').replaceChildren();
  for(const group of filters[$('#dimension').value]){
-  const b=document.createElement('button');b.textContent=group;b.onclick=()=>filter(group);$('.filters').append(b);
+  const b=document.createElement('button');b.setAttribute('aria-controls','gallery');b.textContent=group;b.onclick=()=>filter(group);$('.filters').append(b);
  }
  filter('All');
 }

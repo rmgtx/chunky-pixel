@@ -4,6 +4,8 @@ description: Invent original artwork, select, implement or review Chunky Pixel d
 ---
 Resolve paths from the checkout root, three levels above this folder. Start with AGENTS.md and DESIGN.md.
 
+For buttons, fields, type or interaction work, start with docs/foundations.md and examples/foundations/index.html. Use the shared control classes in dist/chunky.css.
+
 1. Write the decision, unit, time range and denominator. Identify whether dots illustrate, count or measure.
 2. For new artwork follow docs/create.md. Invent a new motif or spatial model. Run `npm run sketch -- new-subject` and work in .sketches/new-subject. A fictional study can stand on its own. Promote only after visual review.
 3. For reuse, run `node scripts/find.mjs --binding data` and `node scripts/find.mjs --id ID`. Check `needs`, `limit`, `action` and the first sample. If no data binding matches, implement and test one before showing a new value.

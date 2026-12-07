@@ -143,7 +143,7 @@ function Gateway({bins,wide=false}:{bins:Slice[];wide?:boolean}){
         <text x="170" y="177" textAnchor="middle" className="as-percent">{pct(chosen.count,total,1)} of arrivals</text>
       </svg>
       <div className="as-labels" aria-hidden="true"><span>Earlier</span><span>Later</span></div>
-      <label className="as-pick">
+      <label className="as-pick cp-button">
         <i aria-hidden="true"/><span>{chosen.label}</span><ChevronDown aria-hidden="true"/>
         <select aria-label="Arrival interval" value={index} onChange={e=>pick(Number(e.target.value))}>
           {bins.map((b,i)=><option key={i} value={i}>{b.label} · {num(b.count)}{i===peak?' · Peak':''}</option>)}
@@ -162,7 +162,7 @@ function Gateway({bins,wide=false}:{bins:Slice[];wide?:boolean}){
 export function WindowChart({list,full=false}:{list:Performance[];full?:boolean}){
   const bins=useMemo(()=>periodsFor(list),[list]);
   return <section className="surface as-card">
-    <div className="td-card-head"><h2>Arrival times</h2>{!full&&<a href="#check-ins" aria-label="See all arrivals"><ArrowUpRight/></a>}</div>
+    <div className="td-card-head"><h2>Arrival times</h2>{!full&&<a className="cp-button cp-icon cp-compact" href="#check-ins" aria-label="See all arrivals"><ArrowUpRight/></a>}</div>
     {bins?<Gateway bins={bins} wide={full}/>:<p className="td-muted">Waiting for verified scan times.</p>}
   </section>;
 }

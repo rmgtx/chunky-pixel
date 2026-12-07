@@ -1,4 +1,5 @@
 'use client';
+import { segmentRef } from './segments';
 import {useState,type CSSProperties} from 'react';
 import {ArrowUpRight,ArrowRight,ChevronRight,ArrowDownWideNarrow} from 'lucide-react';
 import {calendarDay,num,pct,plural,showDayLong} from '../format';
@@ -49,7 +50,7 @@ export function Report({data,list,open}:Scope){
 function NightTable({list,open}:{list:Performance[];open:Scope['open']}){
  const [sort,change]=useState(false);
  return <section className="surface td-lineup">
-   <div className="td-card-head"><h2>Performances</h2><button className="td-sort" onClick={()=>change(!sort)}><ArrowDownWideNarrow/>{sort?'Most check-ins':'Showtime'}</button></div>
+   <div className="td-card-head"><h2>Performances</h2><button className="td-sort cp-button cp-compact" aria-label={sort?'Sort by showtime':'Sort by most check-ins'} onClick={()=>change(!sort)}><ArrowDownWideNarrow/>{sort?'Most check-ins':'Showtime'}</button></div>
    <div className="td-list-row td-list-head"><span>Show</span><span>Reserved</span><span>Checked in</span><span>Turnout</span><span/></div>
    {(sort?list.slice().sort((a,b)=>(b.arrived??-1)-(a.arrived??-1)):list).map(p=><button className="td-list-row" key={p.id} onClick={()=>open(p.id)}>
       <span><b>{p.time}</b> {p.day}, {calendarDay(p.date)}</span><span>{num(p.issued)}</span><span>{read(p.arrived)}</span><span>{p.arrived==null?'—':pct(p.arrived,p.eligible,1)}</span><ChevronRight/>
@@ -59,7 +60,7 @@ function NightTable({list,open}:{list:Performance[];open:Scope['open']}){
 export function Lineup({list,open}:Scope){
  const [mode,setMode]=useState<'program'|'table'>('program');
  return <div className="td-flow">
- <div className="td-mode"><span>{plural(list.length,'performance')} · Central time</span><div>{(['program','table'] as const).map(m=><button key={m} aria-pressed={mode===m} onClick={()=>setMode(m)}>{m==='program'?'Program':'Compare'}</button>)}</div></div>
+ <div className="td-mode"><span>{plural(list.length,'performance')} · Central time</span><div className="cp-segments" ref={segmentRef} role="group" aria-label="Show layout">{(['program','table'] as const).map(m=><button key={m} aria-pressed={mode===m} onClick={()=>setMode(m)}>{m==='program'?'Program':'Compare'}</button>)}</div></div>
  {mode==='table'?<NightTable list={list} open={open}/>:daysOf(list).map(d=>{
  const shows=list.filter(p=>p.date===d);
  return <section className="surface td-program" key={d}><div className="td-card-head"><h2>{showDayLong(d)}</h2><span>{num(total(shows,'issued'))} reserved</span></div>

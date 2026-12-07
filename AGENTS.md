@@ -2,6 +2,10 @@
 
 Use this repo to build dashboard cards in whole dots or true projected 3D. Read [DESIGN.md](DESIGN.md) for visual intent. Start with the question the reader must answer. Use the smallest relevant slice of the system.
 
+## Build an interface
+
+Read [Interface foundations](docs/foundations.md) for control markup, typography, interaction timing and keyboard behavior. Use [the working reference](examples/foundations/index.html) to try each state. Shared styles live in `src/ui.css`, and optional segmented navigation lives in `src/segments.js`. Rebuild the venue after changing either.
+
 ## Invent original artwork
 
 For a new asset, read [the creation guide](docs/create.md) first. The catalog is open-ended. Invent a new subject, encoding, composition and action when they serve the question. Try distinct concepts, build the strongest still and animate only what earns its place. Run `npm run sketch -- new-subject` to explore locally without changing the gallery. No existing ID or binding is required for a design study.

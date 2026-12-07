@@ -59,3 +59,17 @@ test('primary and secondary copy retain 4.5:1 against the matching surface', () 
     }
   }
 });
+
+test('control labels, status text and field edges keep their contrast',()=>{
+  const colors=JSON.parse(compileTokens(source)['resolved.json']);
+  function level(name){
+    const [r,g,b]=colors['color.'+name].slice(1).match(/../g).map(pair=>parseInt(pair,16)/255)
+      .map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+    return .2126*r+.7152*g+.0722*b+.05;
+  }
+  for(const [bg,fg,min] of [['on-action','action',4.5],['on-action','action-hover',4.5],
+    ['track','muted-ink',4.5],['paper','invalid',4.5],['paper','positive',4.5],
+    ['paper','input-edge',3],['page','focus',3]]){
+    assert.ok(level(bg)/level(fg)>=min,fg+' on '+bg);
+  }
+});

@@ -238,13 +238,13 @@ function Buyers({show,data}:Pick<Props,'show'|'data'>) {
   const metric=data.audience && selectAudience(data.audience,show.ids,show.arrived===null?[]:show.ids,question).orders;
   const choices=Object.entries(metric?.counts??{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
   return <section className="surface pv-buyers">
-    <header><h2>Audience</h2><select aria-label="Buyer response" value={question} onChange={e=>{pick(e.target.value as Dimension); toggle(false);}}>
+    <header><h2>Audience</h2><select className="cp-select cp-compact" aria-label="Buyer response" value={question} onChange={e=>{pick(e.target.value as Dimension); toggle(false);}}>
       {Object.entries(questions).map(([id,title])=><option key={id} value={id}>{title}</option>)}
     </select></header>
     {!metric?.total ? <p>Buyer answers are unavailable for this show.</p>:<>
       <p>{plural(metric.total,'order')} · {question==='referrals'?'How they heard about us':'Buyer responses'}</p>
       <dl>{choices.slice(0,expanded?undefined:5).map(([label,n])=><div key={label}><dt>{label}</dt><dd>{num(n)} <span>{pct(n,metric.total)}</span></dd></div>)}</dl>
-      {choices.length>5 && <button type="button" onClick={()=>toggle(!expanded)}>{expanded?'Show fewer':'View all '+choices.length}</button>}
+      {choices.length>5 && <button type="button" aria-expanded={expanded} onClick={()=>toggle(!expanded)}>{expanded?'Show fewer':'View all '+choices.length}</button>}
       {metric.multiple>0 && <small>Some buyers selected more than one answer.</small>}
     </>}
   </section>;
@@ -255,13 +255,13 @@ export default function PerformanceView({data,list,show,open,history}:Props) {
   const prev=list[index-1],next=list[index+1];
   return <div className="pv-page">
     <div className="pv-heading">
-      <h1>{showDayLong(show.date)} <span>· {show.time}</span></h1>
+      <h1 aria-live="polite" aria-atomic="true">{showDayLong(show.date)} <span>· {show.time}</span></h1>
       <div className="pv-step">
-        <select aria-label="Performance" value={show.id} onChange={e=>open(e.target.value)}>
+        <select className="cp-select" aria-label="Performance" value={show.id} onChange={e=>open(e.target.value)}>
           {list.map(p=><option key={p.id} value={p.id}>{performanceName(p)}</option>)}
         </select>
-        <button type="button" aria-label="Previous performance" disabled={!prev} onClick={()=>prev&&open(prev.id)}><Arrow/></button>
-        <button type="button" aria-label="Next performance" disabled={!next} onClick={()=>next&&open(next.id)}><Arrow next/></button>
+        <button className="cp-button cp-icon" type="button" aria-label="Previous performance" disabled={!prev} onClick={()=>prev&&open(prev.id)}><Arrow/></button>
+        <button className="cp-button cp-icon" type="button" aria-label="Next performance" disabled={!next} onClick={()=>next&&open(next.id)}><Arrow next/></button>
       </div>
     </div>
     <House key={show.id} show={show}/>
