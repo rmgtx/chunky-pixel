@@ -41,7 +41,7 @@ function readStory(id, data) {
     }
     case 'arch': {
       const n=count('count');check(count('earlier')<=total-n,'windows exceed total');
-      value=percent(n/total); detail=num(n)+' first scan'+(n===1?'':'s');break;
+      value=percent(n/total); detail=num(n)+' of '+num(total)+' first scan'+(total===1?'':'s');break;
     }
     case 'curtain':
       check(count('before')<=total,'before exceeds total');

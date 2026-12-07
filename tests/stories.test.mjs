@@ -28,6 +28,8 @@ test('every gallery entry documents a question, a constraint and a working sourc
   }
 });
 test('a measured zero, full house and surplus stay distinct',()=>{
+  assert.deepEqual(readStory('arch',{earlier:310,count:427,total:1000}),
+    {title:'Final 15 minutes',value:'42.7%',detail:'427 of 1,000 first scans'});
   assert.equal(readStory('curtain',{before:0,total:121}).value,'0%');
   assert.equal(readStory('arch',{earlier:0,count:121,total:121}).value,'100%');
   assert.equal(readStory('target',{value:105,goal:80}).value,'131.3%');

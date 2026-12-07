@@ -360,7 +360,7 @@
       {
         "label": "Festival",
         "value": "43%",
-        "detail": "430 first scans",
+        "detail": "430 of 1,000 first scans",
         "data": {
           "earlier": 350,
           "count": 430,
@@ -370,7 +370,7 @@
       {
         "label": "Matinee",
         "value": "52.5%",
-        "detail": "210 first scans",
+        "detail": "210 of 400 first scans",
         "data": {
           "earlier": 120,
           "count": 210,
@@ -380,7 +380,7 @@
       {
         "label": "Evening",
         "value": "45%",
-        "detail": "135 first scans",
+        "detail": "135 of 300 first scans",
         "data": {
           "earlier": 110,
           "count": 135,
