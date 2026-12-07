@@ -38,9 +38,50 @@ Use the system sans stack. Keep the negative tracking of display type out of pro
 - **Pending and unavailable.** Use native `disabled` for unavailable buttons. For ongoing work, set `aria-busy="true"`, prevent repeat activation in code and show a specific label such as “Exporting…”. Preserve width and announce the result. Attribute-only disabled links still need activation blocked.
 - **Validation.** Keep an explicit label. Set `aria-invalid="true"` and refer to corrective text with `aria-describedby`. Keep what the user entered. A positive or invalid color always has a text equivalent.
 
+## Pixel buttons under review
+
+![Three local save gestures, shown simultaneously](../examples/foundations/buttons.gif)
+
+The [playground](../examples/foundations/index.html#controls) keeps the action identical so the differences are easy to judge. Each example stores its own temporary choice. Select it again to undo. The [button renderer](../src/foundations/buttons.js) responds to contact, focus and confirmation. There is no ambient loop.
+
+| Direction | On approach | After a successful action | Useful for |
+| --- | --- | --- | --- |
+| Bookmark | The outlined ribbon fills in rows. | A check replaces the ribbon in the same cells. | Saving a view or pinning a report |
+| Magnetic edges | Both banks follow the pointer. Keyboard focus draws them to center. | Brackets hold the selected value. | Committing a selection |
+| Ticket punch | The stub advances by one pitch. | A light check punches through the paper. | A single high-emphasis ticket action |
+
+These are experiments. Keep the standard control available and try one motif at a time in a product. Preserve the text and hit area. A real save must wait for a successful response before displaying a check. Under reduced motion, change directly to the result.
+
+## Dropdowns
+
+[Preview the open performance picker](../examples/foundations/picker.png) or try it in [Controls](../examples/foundations/index.html#controls).
+
+Use `enhancePicker` from [the module](../dist/index.js) with a flat single-select list. The native field remains the form value and change-event source. Leave multi-selects and grouped options native. A picker can show a calendar or clock, a choice label, and a short right-aligned fact. Keep counts out of the value itself.
+
+```html
+<label for="night">Show night</label>
+<select id="night" class="cp-select" data-icon="calendar">
+  <option value="" data-meta="6 shows">All nights</option>
+  <option value="fri" data-meta="3 shows">Fri, Dec 12</option>
+  <option value="sat" data-meta="3 shows">Sat, Dec 13</option>
+</select>
+<script type="module">
+  import {enhancePicker} from './dist/index.js'
+  const night = document.querySelector('#night')
+  const dispose = enhancePicker(night)
+  // After programmatic changes to night.value, dispatch an ordinary
+  // change event or signal a visual sync with new Event('cp-sync').
+  // Call dispose() before removing the control.
+</script>
+```
+
+- A raised menu shows the committed choice in rust with a dot check. A separate marker identifies the candidate. Arrow keys, Home, End and typing move the candidate. Enter or Space commits. Escape, Tab and outside clicks dismiss without changing the value.
+- The menu opens above the trigger when space below is short. The trigger retains keyboard focus. Keep dates and counts legible at narrow widths. The [React adapter](../examples/venue/src/studio/Picker.tsx) handles mount, state changes and cleanup.
+- When a parent filter changes, remove unavailable choices, reset to a valid scope and recalculate the visible numerator and denominator together. The [interactive dashboard](../examples/foundations/index.html#dashboard) exports only visible rows in their displayed order. Its refresh example uses a separate simulated feed.
+
 ## Selection
 
-Choose a segmented group when a handful of mutually exclusive choices update the same view. Use a native select for longer lists. Use a link when navigation changes the destination. The [gallery](../src/gallery/gallery.js) demonstrates one Tab stop per group. The optional tracker reads the active button, measures the track and supports arrows, Home and End. Your handler owns the selection and the content change.
+Choose a segmented group when a handful of mutually exclusive choices update the same view. Use a dropdown for longer lists. Use a link when navigation changes the destination. The [gallery](../src/gallery/gallery.js) demonstrates one Tab stop per group. The optional tracker reads the active button, measures the track and supports arrows, Home and End. Your handler owns the selection and the content change.
 
 ```html
 <div class="cp-segments" role="group" aria-label="Period">

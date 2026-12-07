@@ -23,6 +23,7 @@ export interface Story {
   action: string; source: string; binding: 'data'|'study';
   samples: ReadonlyArray<{label: string; value: string; detail: string; data?: Inputs[keyof Inputs]}>;
 }
+export function enhancePicker(select: HTMLSelectElement): () => void;
 export function trackSelection(group: HTMLElement): () => void;
 export const stories: readonly Story[];
 export function readStory<K extends keyof Inputs>(id: K, data: Inputs[K]): Reading;

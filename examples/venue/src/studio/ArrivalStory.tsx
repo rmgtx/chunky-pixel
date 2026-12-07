@@ -1,7 +1,8 @@
 'use client';
+import Picker from './Picker';
 
 import {useMemo, useState, type KeyboardEvent, type PointerEvent} from 'react';
-import {ArrowUpRight, ChevronDown} from 'lucide-react';
+import {ArrowUpRight} from 'lucide-react';
 import {arrivalProfile, type Performance} from '../model';
 import {clock, num, pct, plural} from '../format';
 import {usePixelLoop} from './usePixelLoop';
@@ -143,12 +144,11 @@ function Gateway({bins,wide=false}:{bins:Slice[];wide?:boolean}){
         <text x="170" y="177" textAnchor="middle" className="as-percent">{pct(chosen.count,total,1)} of arrivals</text>
       </svg>
       <div className="as-labels" aria-hidden="true"><span>Earlier</span><span>Later</span></div>
-      <label className="as-pick cp-button">
-        <i aria-hidden="true"/><span>{chosen.label}</span><ChevronDown aria-hidden="true"/>
-        <select aria-label="Arrival interval" value={index} onChange={e=>pick(Number(e.target.value))}>
-          {bins.map((b,i)=><option key={i} value={i}>{b.label} · {num(b.count)}{i===peak?' · Peak':''}</option>)}
-        </select>
-      </label>
+      <div className="as-pick">
+        <Picker className="cp-select" data-icon="clock" aria-label="Arrival interval" value={index} onChange={e=>pick(Number(e.target.value))}>
+          {bins.map((b,i)=><option key={i} value={i} data-meta={num(b.count)+(i===peak?' · Peak':'')}>{b.label}</option>)}
+        </Picker>
+      </div>
     </div>
     {wide&&<div className="as-list" onPointerLeave={()=>setHover(null)}>
       {bins.map((b,i)=><button key={i} type="button" aria-pressed={index===i} onClick={()=>pick(i)}

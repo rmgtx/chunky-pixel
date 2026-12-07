@@ -1,4 +1,5 @@
 'use client';
+import Picker from './Picker';
 import { segmentRef } from './segments';
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
@@ -264,11 +265,11 @@ function Changes({list,history,open}:Omit<Props,'data'>) {
   const [all,expand]=useState(false);
   return <section className="surface bk-changes">
     <header className="bk-title"><h2>{start?'Reservation changes':'Most reserved'}</h2>
-      <select className="cp-select cp-compact" value={date} aria-label="Performance night" onChange={e=>{setDate(e.target.value);expand(false);}}>
+      <Picker className="cp-select cp-compact" data-icon="calendar" value={date} aria-label="Performance night" onChange={e=>{setDate(e.target.value);expand(false);}}>
         <option value="all">All nights</option>{dates.map(d=><option value={d} key={d}>{showDay(d)}</option>)}
-      </select>
+      </Picker>
     </header>
-    {start?<label className="bk-since">Since <select className="cp-select cp-compact" value={start.time} onChange={e=>compare(e.target.value)}>{prior.map(p=><option key={p.time} value={p.time}>{stamp(p.time)}</option>)}</select></label>
+    {start?<div className="bk-since">Since <Picker className="cp-select cp-compact" data-icon="clock" aria-label="Compare reservations since" value={start.time} onChange={e=>compare(e.target.value)}>{prior.map(p=><option key={p.time} value={p.time}>{stamp(p.time)}</option>)}</Picker></div>
       :<p className="bk-muted">Valid reservations by performance, including every booking date.</p>}
     <div className="bk-lines">{rows.slice(0,all?rows.length:5).map(({p,issued,change})=>
       <button key={p.id} type="button" onClick={()=>open(p.id)}>

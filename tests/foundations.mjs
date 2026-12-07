@@ -14,6 +14,63 @@ try {
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w,p.url()+' overflow');
   };
   await open('foundations');
+  // Each comparison saves its own example, including keyboard-only and rapid toggles.
+  for(const button of await p.locator('[data-pixel]').all()){
+    const rest=await button.locator('svg').innerHTML();
+    await button.hover();
+    await p.waitForFunction(([name,old])=>document.querySelector('[data-pixel="'+name+'"] svg').innerHTML!==old,
+      [await button.getAttribute('data-pixel'),rest]);
+    const box=await button.boundingBox();
+    await button.click();
+    assert.equal(await button.getAttribute('aria-pressed'),'true');
+    assert.equal(await button.innerText(),'Saved');
+    await button.press('Space');
+    assert.equal(await button.getAttribute('aria-pressed'),'false');
+    assert.equal((await button.boundingBox()).width,box.width);
+  }
+  const night=p.locator('#study-night+.cp-picker'),slot=p.locator('#study-slot+.cp-picker');
+  await night.press('Enter');
+  await night.press('End');
+  await night.press('Escape');
+  assert.equal(await p.inputValue('#study-night'),'');
+  await night.press('s');
+  await night.press('Enter');
+  assert.equal(await p.inputValue('#study-night'),'1');
+  await slot.click();
+  assert.equal(await p.getByRole('option').count(),4);
+  await p.getByRole('option',{name:/Sat · 6 PM/}).click();
+  assert.equal(await p.innerText('.filter-report strong'),'96.7%');
+  await night.click();
+  await p.locator('.filter-intro h2').click();
+  assert.equal(await night.getAttribute('aria-expanded'),'false');
+  await p.click('[data-panel=dashboard]');
+  await p.click('#desk-date+.cp-picker');
+  await p.getByRole('option',{name:/Sat, Dec 13/}).click();
+  assert.equal(await p.locator('#desk-rows tr').count(),3);
+  await p.click('[data-order=rate]');
+  await p.locator('.desk-show').first().press('Enter');
+  assert.equal(await p.locator('#desk-seating circle').count(),120);
+  assert.equal(await p.innerText('#desk-pct'),'96.7%');
+  await p.keyboard.press('Escape');
+  assert.equal(await p.locator('.desk-show:focus').count(),1);
+  const [download]=await Promise.all([p.waitForEvent('download'),p.click('#desk-export')]);
+  const csv=(await import('node:fs')).readFileSync(await download.path(),'utf8').trim().split(/\r?\n/);
+  assert.equal(csv.length,4);
+  assert.ok(csv.slice(1).every(line=>line.startsWith('2025-12-13,')));
+  assert.ok(csv[1].includes('116,96.7%'));
+  await p.click('#sync-response+.cp-picker');
+  await p.getByRole('option',{name:'Connection failure'}).click();
+  const timestamp=await p.innerText('#sync-time');
+  await p.click('#sync-run');
+  await p.waitForSelector('#sync-demo[data-state=failure]');
+  assert.equal(await p.innerText('#sync-time'),timestamp);
+  assert.equal(await p.innerText('#sync-count'),'248');
+  await p.click('#sync-run');
+  await p.waitForSelector('#sync-demo[data-state=updated]');
+  assert.equal(await p.innerText('#sync-count'),'251');
+  await p.click('[data-panel=controls]');
+  await p.waitForSelector("#variant[data-cp-track]");
+  await p.evaluate(()=>new Promise(requestAnimationFrame));
   const save=p.locator('#save');
   await p.locator('#variant button').first().press('ArrowRight');
   assert.equal(await save.evaluate(b=>b.classList.contains('cp-primary')),false);
@@ -38,7 +95,7 @@ try {
   await p.emulateMedia({reducedMotion:'reduce'});
   assert.equal(await save.evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
   assert.equal(await p.locator('#period').evaluate(el=>getComputedStyle(el,'::before').transitionDuration),'0s');
-  for(const id of ['typography','motion','color','controls']){
+  for(const id of ['typography','motion','color','dashboard','controls']){
     await p.click('[data-panel='+id+']');
     for(const w of [1300,820,390,320])await width(w);
     if(id==='typography'){
@@ -52,10 +109,24 @@ try {
       await p.keyboard.press('Escape');
     }
   }
+  await p.locator('[data-pixel=bookmark]').press('Enter');
+  assert.equal(await p.locator('[data-pixel=bookmark]').innerText(),'Saved');
   await open('solar');
+  await p.locator('.picker .cp-picker').click();
+  await p.getByRole('option',{name:'Kyoto'}).click();
+  assert.equal(await p.innerText('.picker .cp-picker-text'),'Kyoto');
   await p.locator('.modes button').first().press('ArrowRight');
   assert.ok(await p.locator('table').first().isVisible());
   await open('venue');
+  await width(320);
+  const dates=p.locator('.td-actions .cp-picker');
+  await dates.waitFor();
+  assert.ok(await dates.locator('.cp-picker-text').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await dates.click();
+  await p.getByRole('option').last().click();
+  assert.ok((await dates.innerText()).includes('14'));
+  await dates.press('Enter');await dates.press('Home');await dates.press('Enter');
+  assert.ok((await dates.innerText()).includes('11'));
   for(const w of [1300,390,320]){
     for(const section of ['overview','bookings','audience','shows','check-ins']){
       await p.locator('nav a[href="#'+section+'"]:visible').first().click();

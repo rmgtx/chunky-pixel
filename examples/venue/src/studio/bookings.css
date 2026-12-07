@@ -37,7 +37,7 @@
 .bk-summary strong{font-size:clamp(35px,3.2vw,50px)}
 .bk-groups.cp-segments{width:100%;flex-wrap:wrap}
 .bk-groups.cp-segments button{min-width:25px;flex:1;padding-inline:1px}
-.bk-changes select{max-width:100%}
+.bk-changes :is(select,.cp-picker){max-width:100%}
 .bk-since{gap:8px;flex-wrap:wrap}
 .bk-lines button{width:100%;padding:0;gap:12px;text-align:left;font-size:var(--cp-type-notes);min-height:45px;border-top:1px solid var(--line);transition:color var(--cp-motion-feedback) var(--ease)}
 .bk-lines button:hover,.bk-lines button:hover b{color:var(--cp-color-link-hover)}
@@ -75,7 +75,7 @@
  .bk-lines svg{width:13px}
  .bk-summary strong{font-size:clamp(32px,9vw,42px)}
  .bk-title>span{font-size:var(--cp-type-legend)}
- .bk-since select{font-size:var(--cp-type-legend)}
+ .bk-since :is(select,.cp-picker){font-size:var(--cp-type-legend)}
 }
 .bk-share{display:flex;gap:6px;align-items:center;min-height:40px}
 .bk-share b{font-weight:var(--cp-type-medium);color:var(--ink)}

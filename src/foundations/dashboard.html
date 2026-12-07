@@ -1,0 +1,48 @@
+<section id="dashboard" hidden aria-label="Dashboard components">
+  <article class="desk-study" aria-labelledby="desk-title">
+    <div class="desk-head">
+      <div>
+        <h2 class="cp-section" id="desk-title">Performances</h2>
+        <p class="cp-caption" id="desk-total" aria-live="polite"></p>
+      </div>
+      <div class="desk-actions">
+        <select class="cp-select" id="desk-date" data-icon="calendar" aria-label="Performance date" aria-controls="desk-rows">
+          <option value="all">All dates</option>
+          <option value="0">Fri, Dec 12</option>
+          <option value="1">Sat, Dec 13</option>
+        </select>
+        <button class="cp-button cp-primary" id="desk-export" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10M6 8l4 4 4-4M3 13v2.5A1.5 1.5 0 0 0 4.5 17h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>
+          <span>Export CSV</span>
+        </button>
+      </div>
+    </div>
+    <table aria-label="Performance turnout" aria-describedby="desk-key">
+      <thead><tr>
+        <th scope="col" aria-sort="ascending"><button type="button" data-order="slot">Show</button></th>
+        <th scope="col" class="desk-reserved"><button type="button" data-order="reserved">Reserved</button></th>
+        <th scope="col"><button type="button" data-order="scans">Checked in</button></th>
+        <th scope="col"><button type="button" data-order="rate">Turnout</button></th>
+      </tr></thead>
+      <tbody id="desk-rows"></tbody>
+    </table>
+    <div class="desk-foot cp-caption">
+      <span id="desk-key">Each dot represents one percentage point of turnout, rounded to the nearest whole percent.</span>
+      <span>Fictional shows · Central time</span>
+    </div>
+    <output id="desk-export-status" class="desk-sr"></output>
+  </article>
+  <dialog id="desk-detail" aria-labelledby="desk-performance">
+    <div class="desk-head">
+      <h2 id="desk-performance" class="cp-section"></h2>
+      <form method="dialog"><button class="cp-button cp-icon cp-compact" aria-label="Close show details" autofocus>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/></svg>
+      </button></form>
+    </div>
+    <svg id="desk-seating" viewBox="0 0 300 150" aria-hidden="true"></svg>
+    <div class="desk-reading"><strong class="cp-reading" id="desk-pct"></strong><span class="cp-caption" id="desk-caption"></span></div>
+    <dl id="desk-counts"></dl>
+    <p class="cp-caption">Each dot represents one of 120 seats. Positions are illustrative.</p>
+  </dialog>
+  <!-- status -->
+</section>

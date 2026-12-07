@@ -1,4 +1,5 @@
 'use client';
+import Picker from './Picker';
 
 import { useId, useMemo, useState, type CSSProperties } from 'react';
 import { usePixelLoop } from './usePixelLoop';
@@ -238,9 +239,9 @@ function Buyers({show,data}:Pick<Props,'show'|'data'>) {
   const metric=data.audience && selectAudience(data.audience,show.ids,show.arrived===null?[]:show.ids,question).orders;
   const choices=Object.entries(metric?.counts??{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
   return <section className="surface pv-buyers">
-    <header><h2>Audience</h2><select className="cp-select cp-compact" aria-label="Buyer response" value={question} onChange={e=>{pick(e.target.value as Dimension); toggle(false);}}>
+    <header><h2>Audience</h2><Picker className="cp-select cp-compact" aria-label="Buyer response" value={question} onChange={e=>{pick(e.target.value as Dimension); toggle(false);}}>
       {Object.entries(questions).map(([id,title])=><option key={id} value={id}>{title}</option>)}
-    </select></header>
+    </Picker></header>
     {!metric?.total ? <p>Buyer answers are unavailable for this show.</p>:<>
       <p>{plural(metric.total,'order')} · {question==='referrals'?'How they heard about us':'Buyer responses'}</p>
       <dl>{choices.slice(0,expanded?undefined:5).map(([label,n])=><div key={label}><dt>{label}</dt><dd>{num(n)} <span>{pct(n,metric.total)}</span></dd></div>)}</dl>
@@ -257,9 +258,9 @@ export default function PerformanceView({data,list,show,open,history}:Props) {
     <div className="pv-heading">
       <h1 aria-live="polite" aria-atomic="true">{showDayLong(show.date)} <span>· {show.time}</span></h1>
       <div className="pv-step">
-        <select className="cp-select" aria-label="Performance" value={show.id} onChange={e=>open(e.target.value)}>
-          {list.map(p=><option key={p.id} value={p.id}>{performanceName(p)}</option>)}
-        </select>
+        <Picker className="cp-select" data-icon="calendar" aria-label="Performance" value={show.id} onChange={e=>open(e.target.value)}>
+          {list.map(p=><option key={p.id} value={p.id} data-meta={p.arrived===null?p.phase:num(p.arrived)+" in"}>{performanceName(p)}</option>)}
+        </Picker>
         <button className="cp-button cp-icon" type="button" aria-label="Previous performance" disabled={!prev} onClick={()=>prev&&open(prev.id)}><Arrow/></button>
         <button className="cp-button cp-icon" type="button" aria-label="Next performance" disabled={!next} onClick={()=>next&&open(next.id)}><Arrow next/></button>
       </div>

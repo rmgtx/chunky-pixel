@@ -13,7 +13,8 @@ try {
   assert.deepEqual(errors,[]);
   const values=()=>p.locator('figcaption strong').allTextContents();
   assert.deepEqual(await values(),['83.3%','42%','78%']);
-  await p.selectOption('#show',{index:1});
+  await p.getByRole('combobox').click();
+  await p.getByRole('option',{name:'Evening'}).click();
   assert.deepEqual(await values(),['66.7%','50%','86.3%']);
   for(const width of [320,390,800,1300]){
     await p.setViewportSize({width,height:875});

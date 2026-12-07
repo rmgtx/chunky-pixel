@@ -17,7 +17,8 @@ const sampleCount = stories.reduce((n, story) => n + story.samples.length, 0);
 async function checkFilters(page) {
   const filters = page.locator('.filters');
   for (const key of ['style', 'story', 'cadence', 'group']) {
-    await page.selectOption('#dimension', key);
+    await page.getByRole('combobox',{name:/Group cards by/}).click();
+    await page.getByRole('option').nth(['style','story','cadence','group'].indexOf(key)).click();
     const groups = [...new Set(stories.map(story => story[key])), 'All'];
     assert.deepEqual((await filters.locator('button').allTextContents()).sort(), [...groups].sort(), key);
     for (const group of groups) {

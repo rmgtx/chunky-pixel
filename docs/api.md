@@ -1,6 +1,6 @@
 # Story card API
 
-Use the [interface guide](foundations.md) for control classes and the optional `trackSelection(group)` helper.
+Use the [interface guide](foundations.md) for control classes and the optional `trackSelection(group)` and `enhancePicker(select)` helpers.
 
 Creating a new illustration or renderer? See [the sketch workflow and renderer contract](create.md).
 

@@ -1,4 +1,5 @@
 'use client';
+import Picker from './Picker';
 import { segmentRef } from './segments';
 
 import { ArrowUpRight } from 'lucide-react';
@@ -217,10 +218,10 @@ export default function Audience({data,list,open}:AudienceProps) {
         {topics.map(([key,label])=><button key={key} aria-pressed={topic===key} onClick={()=>{setTopic(key);choose('');}}>{label}</button>)}
       </div>
       <div className="au-pick">
-        <select className="cp-select" aria-label="Audience performance" value={show?.id??''} onChange={e=>select(e.target.value)}>
+        <Picker className="cp-select" data-icon="calendar" aria-label="Audience performance" value={show?.id??''} onChange={e=>select(e.target.value)}>
           <option value="">All performances</option>
-          {list.map(p=><option key={p.id} value={p.id}>{performanceName(p)}</option>)}
-        </select>
+          {list.map(p=><option key={p.id} value={p.id} data-meta={p.arrived===null?p.phase:num(p.arrived)+" in"}>{performanceName(p)}</option>)}
+        </Picker>
         {show&&<button className="cp-button cp-icon" onClick={()=>open(show.id)} aria-label={'Open '+performanceName(show)}><ArrowUpRight aria-hidden="true"/></button>}
       </div>
     </div>

@@ -1,6 +1,7 @@
 'use client';
+import Picker from './Picker';
 import {useEffect,useState,useRef} from 'react';
-import {ArrowLeft,ChartNoAxesCombined,CalendarDays,ChevronDown,ChevronRight,CircleHelp,Download,LayoutGrid,ScanLine,Tickets,UsersRound} from 'lucide-react';
+import {ArrowLeft,ChartNoAxesCombined,ChevronRight,CircleHelp,Download,LayoutGrid,ScanLine,Tickets,UsersRound} from 'lucide-react';
 import {showDayLong,num,stamp,calendarDay} from '../format';
 import type {Dashboard} from '../fixture';
 import {Mark} from './Mural';
@@ -84,8 +85,8 @@ export default function Studio({data}:{data:Dashboard}){
       <header className="td-title">
        <div><h1>{section==='overview'?(night?'Night overview':'Season overview'):section==='guide'?'Data guide':label(section)}</h1></div>
        <div className="td-actions">
-        {scoped&&<label className="cp-button"><CalendarDays/><span>{night?showDayLong(night):dates}</span><ChevronDown/><select aria-label="Show night" value={night} onChange={e=>go(section,'',e.target.value,true)}><option value="">All nights</option>{days.map(d=><option key={d} value={d}>{showDayLong(d)}</option>)}</select></label>}
-        {section!=='guide'&&<a className="cp-button cp-primary" download="fictional-reservations.csv" href={csv} aria-label="Export all reservations as CSV" title="Export all reservations as CSV"><Download/><span>Export CSV</span></a>}
+        {scoped&&<Picker className="cp-select" data-icon="calendar" data-placeholder={dates} aria-label="Show night" value={night} onChange={e=>go(section,'',e.target.value,true)}><option value="" data-meta={list.length+" shows"}>All nights</option>{days.map(d=><option key={d} value={d} data-meta={list.filter(p=>p.date===d).length+" shows"}>{showDayLong(d)}</option>)}</Picker>}
+        {section!=='guide'&&<a className="cp-button cp-primary" download="fictional-reservations.csv" href={csv} aria-label="Export all reservations as CSV" title="Export all reservations as CSV"><Download aria-hidden="true"/><span className="td-export-long">Export all nights</span><span className="td-export-short">All nights</span></a>}
        </div>
       </header>
       {section==='overview'?<Report key={night} {...stats}/>:section==='shows'?<Lineup {...stats}/>:section==='bookings'?<Bookings {...common}/>:section==='audience'?<Audience {...common}/>:section==='check-ins'?<Arrivals key={night} {...stats}/>:<div className="surface td-guide">{glossary.map(([title,para])=><section key={title}><h2>{title}</h2><p>{para}</p></section>)}<section><h2>Source</h2><p>Fictional data · {stamp(data.updatedAt)}</p></section></div>}

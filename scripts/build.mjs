@@ -10,11 +10,18 @@ function emit(file,body){
 }
 const js=assemble(cards);
 emit('dist/chunky.css',css);
-emit('dist/index.js',js+'\nexport { catalog as stories, mountStory, readStory, trackSelection };\n');
+emit('dist/index.js',js+'\nexport { catalog as stories, mountStory, readStory, trackSelection, enhancePicker };\n');
 emit('examples/gallery/index.html',page(js,read('src/gallery/shell.html'),read('src/gallery/gallery.js')));
 emit('examples/starter/index.html',page(js,read('src/starter.html'),read('src/starter.js')));
-const foundationShell=read('src/foundations/shell.html').replace('/* LOCAL */',()=>read('src/foundations/style.css'));
-emit('examples/foundations/index.html',page('const tokens='+JSON.stringify(t)+';\n'+read('src/segments.js'),foundationShell,read('src/foundations/demo.js')));
+const lab=file=>read('src/foundations/'+file);
+const parts=['buttons','pickers','dashboard','status'];
+let foundationShell=lab('shell.html');
+for(const part of parts)foundationShell=foundationShell.replace('<!-- '+part+' -->',()=>lab(part+'.html'));
+const labCss=['style','buttons','dashboard','status'].map(name=>lab(name+'.css')).join('\n');
+const demos=['demo',...parts].map(name=>lab(name+'.js')).join('\n');
+emit('examples/foundations/index.html',page(
+  ['const tokens='+JSON.stringify(t)+';',read('src/segments.js'),read('src/picker.js')].join('\n'),
+  foundationShell.replace('/* LOCAL */',()=>labCss),demos));
 const data=cards.filter(c=>c.binding==='data');
 const fields=c=>Object.entries(c.samples[0].data).map(([name,x])=>JSON.stringify(name)+': '+typeof x).join('; ');
 emit('dist/index.d.ts',`// Generated from stories.json
@@ -32,6 +39,7 @@ export interface Story {
   action: string; source: string; binding: 'data'|'study';
   samples: ReadonlyArray<{label: string; value: string; detail: string; data?: Inputs[keyof Inputs]}>;
 }
+export function enhancePicker(select: HTMLSelectElement): () => void;
 export function trackSelection(group: HTMLElement): () => void;
 export const stories: readonly Story[];
 export function readStory<K extends keyof Inputs>(id: K, data: Inputs[K]): Reading;

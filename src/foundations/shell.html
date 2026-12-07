@@ -21,9 +21,11 @@
 <nav><a href="../gallery/index.html">Story cards<svg><use href="#launch"/></svg></a><a href="../venue/index.html">Ticket Desk<svg><use href="#launch"/></svg></a></nav></header>
 <div class="mast"><h1 class="cp-display">Foundations</h1>
 <div class="cp-segments" id="sections" role="group" aria-label="Foundation">
-<button aria-pressed="true" data-panel="controls">Controls</button><button aria-pressed="false" data-panel="typography">Typography</button><button aria-pressed="false" data-panel="motion">Motion</button><button aria-pressed="false" data-panel="color">Color &amp; space</button>
+<button aria-pressed="true" data-panel="controls">Controls</button><button aria-pressed="false" data-panel="dashboard">Dashboard</button><button aria-pressed="false" data-panel="typography">Typography</button><button aria-pressed="false" data-panel="motion">Motion</button><button aria-pressed="false" data-panel="color">Color &amp; space</button>
 </div></div>
 <section id="controls" aria-label="Controls">
+<!-- buttons -->
+<!-- pickers -->
 <article class="lab">
 <div class="stage" id="stage">
 <div class="stage-label"><span id="state" aria-live="polite">Default</span><span><svg><use href="#resize"/></svg><output id="size"></output></span></div>
@@ -31,7 +33,7 @@
 <svg aria-hidden="true" id="pointer" viewBox="0 0 240 228"></svg></div>
 </div>
 <div class="config">
-<div class="flex"><h2 class="cp-section">Button</h2><button id="copyButton" class="cp-button cp-ghost cp-compact"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy HTML</span></button></div>
+<div class="flex"><h2 class="cp-section">Standard button</h2><button id="copyButton" class="cp-button cp-ghost cp-compact"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy HTML</span></button></div>
 <div class="row"><span id="appearance">Style</span><div class="cp-segments cp-compact" role="group" aria-labelledby="appearance" id="variant"><button aria-pressed="true">Primary</button><button aria-pressed="false">Outline</button><button aria-pressed="false">Quiet</button></div></div>
 <div class="row"><span id="sizing">Size</span><div id="density" class="cp-segments cp-compact" role="group" aria-labelledby="sizing"><button aria-pressed="true">Regular</button><button aria-pressed="false">Compact</button></div></div>
 <label class="row">Leading icon<input type="checkbox" role="switch" class="cp-switch" checked id="icon"></label>
@@ -53,6 +55,7 @@
 <button class="cp-button cp-icon" id="nextShow" aria-label="Next show"><svg aria-hidden="true"><use href="#next"/></svg></button></div>
 <div class="base"><span>Performance</span><span id="position">2 of 3</span></div></article>
 </div></section>
+<!-- dashboard -->
 <section id="typography" hidden aria-label="Typography">
 <article class="typebook"><div class="flex"><h2 class="cp-section">Helvetica Neue</h2><label>Sample text <input class="cp-field" id="specimen" maxlength="48" placeholder="Try your own words"></label></div><div id="typeRows"></div></article>
 </section>

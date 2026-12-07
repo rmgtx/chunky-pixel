@@ -1,0 +1,24 @@
+<article id="sync-demo" data-state="idle" aria-labelledby="sync-title">
+  <div class="sync-source">
+    <h2 id="sync-title" class="cp-section">Box office sync</h2>
+    <p class="cp-caption">Fictional order feed · Separate from show totals</p>
+  </div>
+  <div class="sync-reading">
+    <strong id="sync-count">248</strong> orders
+    <p class="cp-caption">Last update <time id="sync-time" datetime="2025-12-13T17:30:00-06:00">5:30 PM CT</time></p>
+  </div>
+  <div class="sync-actions">
+    <div class="sync-picker">
+      <label class="cp-caption" for="sync-response">Simulated response</label>
+      <select class="cp-select" id="sync-response" aria-label="Simulated response">
+        <option value="updated">Updated</option>
+        <option value="unchanged">Unchanged</option>
+        <option value="failure">Connection failure</option>
+      </select>
+    </div>
+    <button class="cp-button cp-primary" id="sync-run" type="button">
+      <span class="sync-dots" aria-hidden="true"></span><span>Refresh</span>
+    </button>
+  </div>
+  <p id="sync-result" role="status" aria-atomic="true" class="cp-caption">Choose a response, then refresh the order count.</p>
+</article>

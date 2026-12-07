@@ -4,7 +4,7 @@
 .au-tools,.au-card header,.au-services dl div{justify-content:space-between;gap:12px}
 .au-tools{flex-wrap:wrap}
 .au-measure.cp-segments{width:max-content;max-width:100%;margin-bottom:clamp(22px,3.2cqw,40px)}
-.au-pick{gap:6px;font-size:var(--cp-type-caption)}
+.au-pick{gap:6px;min-width:0;max-width:100%;font-size:var(--cp-type-caption)}
 .au-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.91fr);align-items:center;gap:22px;padding:var(--au-pad);min-width:0}
 .au-feature h2{font-size:clamp(25px,3.2cqw,39px);font-weight:var(--cp-type-medium);line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
 .au-bignum{flex-wrap:wrap;align-items:baseline;column-gap:20px;row-gap:5px;margin:9px 0 10px}
@@ -75,7 +75,7 @@
  .au-measure.cp-segments{display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin-bottom:19px}
  .au-tools{gap:8px}
  .au-pick{width:100%}
- .au-pick select{flex:1;min-width:0}
+ .au-pick :is(select,.cp-picker){flex:1;min-width:0}
  .au-bignum{flex-direction:row;column-gap:12px;margin:7px 0}
  .au-bignum strong{font-size:56px}
  .au-card{padding:19px}
