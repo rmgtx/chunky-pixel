@@ -48,13 +48,13 @@ function readStory(id, data) {
     }
     case 'curtain':
       check(count('before')<=total,'before exceeds total');
-      value=percent(data.before/total);detail=num(data.before)+' of '+num(total);break;
+      value=percent(data.before/total);detail=num(data.before)+' of '+num(total)+' first scan'+(total===1?'':'s');break;
     case 'party':
       check(count('orders')<=total,'orders exceeds total');
       value=range('size',1,8)+(data.size===1?' ticket':' tickets');
       detail=num(data.orders)+(data.orders===1?' order':' orders')+' · '+percent(data.orders/total);break;
     case 'theatre':
-      value=percent(range('scanned',0,120)/120);detail=data.scanned+' of 120';break;
+      value=percent(range('scanned',0,120)/120);detail=data.scanned+' of 120 reservations';break;
     case 'storage':
       value=range('used',0,60)+' of 60';detail=(60-data.used)+' open';break;
     case 'moon': {

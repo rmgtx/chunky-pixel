@@ -141,10 +141,10 @@ function Illustration({topic,name}:{topic:Topic;name:string}) {
 
 // Dot ranks share one scale per list. Round to an integer number of marks,
 // preserving the exact measure beside the glyph even when the count is tiny.
-function Rank({value,max}:{value:number;max:number}) {
+function Rank({value,total}:{value:number;total:number}) {
   return <span className="au-track" aria-hidden="true">{[24,12].map(cols=>{
     const height=cols===24?2:3;
-    const amount=value?Math.max(1,Math.round(cols*height*value/Math.max(1,max))):0;
+    const amount=Math.round(cols*height*value/total);
     return <svg key={cols} viewBox={`0 0 ${8*cols} ${8*height}`}>
       {Array.from({length:cols*height},(_,i)=><circle key={i} cx={4+8*Math.floor(i/height)} cy={4+8*(i%height)} r={i<amount?3.28:1.95} fill={i<amount?'currentColor':'#e2e3de'}/>)}
     </svg>;
@@ -207,7 +207,6 @@ export default function Audience({data,list,open}:AudienceProps) {
   const sorted=(answers?.categories??[]).map(label=>({label,value:metric?.counts[label]??0}))
     .sort((u,v)=>Number(u.label==='Unknown')-Number(v.label==='Unknown')||Number(u.label==='Other')-Number(v.label==='Other')||v.value-u.value);
   const current=sorted.find(s=>s.label===name)??sorted.find(s=>s.value>0)??sorted[0];
-  const max=Math.max(1,...sorted.map(d=>d.value));
   const days=[...new Set(list.map(p=>p.date))];
   const hours=[...new Set(list.map(p=>p.time))].sort((u,v)=>Number(u.split(' ')[0])%12-Number(v.split(' ')[0])%12);
   const samples=a?list.map(row=>({row,...audienceShowtimeColumn(a,row,question,measure)})):[];
@@ -246,11 +245,11 @@ export default function Audience({data,list,open}:AudienceProps) {
           </header>
           {metric?.total&&matches?<><div className="au-rank">
             {sorted.map(row=><button key={row.label} aria-pressed={row.label===current.label} onClick={()=>choose(row.label)}>
-              <span>{row.label}</span><Rank value={row.value} max={max}/>
+              <span>{row.label}</span><Rank value={row.value} total={metric.total}/>
               <span>{num(row.value)}</span><strong>{pct(row.value,metric.total,1)}</strong>
             </button>)}
           </div>
-          <p className="au-note">{topic==='cities'?'Other includes smaller communities. ':''}{metric.multiple?plural(metric.multiple,'response')+' with multiple selections. ':''}Shares include unknown answers. Dots compare counts with the largest category.</p></>:<p className="au-note">No responses available. Choose another performance or measure.</p>}
+          <p className="au-note">{topic==='cities'?'Other includes smaller communities. ':''}{metric.multiple?plural(metric.multiple,'response')+' with multiple selections. ':''}Each full grid represents 100% of {unit}, including unknown answers.</p></>:<p className="au-note">No responses available. Choose another performance or measure.</p>}
         </section>
         <section className="surface au-card au-compare">
           <header><h2>By performance</h2>{show&&<button className="au-text" onClick={()=>select('')}>Show all</button>}</header>

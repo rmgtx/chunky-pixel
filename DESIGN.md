@@ -122,6 +122,8 @@ In [Data states](examples/foundations/index.html#states), a scanner reads report
 
 Use ink for a primary action, a paper outline for a peer action and a quiet button for a secondary escape. Default to 42 px controls, 36 px in a compact desktop toolbar and 44 px targets on touch screens. Keep labels stable, focus visible and the selected surface aligned with its choice. Follow [the implementation guide](docs/foundations.md) and [working examples](examples/foundations/index.html).
 
+The full field must have an obvious meaning at rest. Keep unused positions visible. A 100% field represents the entire stated denominator, including when the view is filtered. Name the unit and show the precise value beside a rounded picture.
+
 ## Components
 
 The story card is a figure with a canvas and a visible caption. Use the [catalog](stories.json) to choose by question and inspect the binding. Use [the starter](examples/starter/index.html) to wire shared input. The gallery wraps each preview in a button that opens a keyboard-accessible comparison. Only interactive cards lift on hover.

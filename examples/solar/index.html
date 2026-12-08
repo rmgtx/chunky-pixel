@@ -64,6 +64,7 @@ input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;mar
 .globe{position:relative;display:flex;align-items:center;justify-content:center;flex:1;margin:3px 0 10px}
 canvas{width:100%;height:auto;aspect-ratio:1;display:block}
 .rows{display:grid;gap:1px}
+.site-scale{display:block;color:var(--muted);font-size:var(--cp-type-legend);margin-top:8px}
 .row{min-height:var(--cp-control-touch-height);width:100%;font-size:var(--cp-type-body);display:grid;grid-template-columns:96px 1fr 66px;gap:10px;text-align:left;position:relative;isolation:isolate;border-radius:6px}
 .row:before{content:"";position:absolute;inset:1px -10px;background:#f5f5f3;z-index:-1;border-radius:10px;opacity:0}
 .row:focus-visible:before,.row:active:before{opacity:1}
@@ -150,7 +151,7 @@ footer{flex-wrap:wrap;row-gap:4px}
 <div class="axis" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></article>
 <article class="card network"><div class="headline"><h2>All sites</h2><div class="big" id="total"></div></div>
 <div class="globe"><canvas id="earth" width="800" height="800" aria-hidden="true"></canvas></div>
-<div class="rows" id="rows" role="group" aria-label="Select a site to inspect"></div></article>
+<div class="rows"><div id="rows" role="group" aria-label="Select a site to inspect"></div><span class="site-scale">1 dot = 1 kWh · 80 kWh goal per site</span></div></article>
 </section>
 <div id="data" class="card table-wrap" role="region" aria-label="Solar readings by day and hour" tabindex="0" hidden></div>
 <footer><span><time datetime="2026-09-18">18 Sep 2026 · </time>Sample data · Local time at each site</span><nav aria-label="Related examples"><a class="cp-button cp-ghost cp-compact" href="../venue/index.html">Venue dashboard <span data-cp-glyph="launch" data-size="16"></span></a><button class="notes cp-button cp-ghost cp-compact" id="openNotes" aria-haspopup="dialog" aria-controls="notes">Design notes <span data-cp-glyph="launch" data-size="16"></span></button></nav></footer>
@@ -158,7 +159,7 @@ footer{flex-wrap:wrap;row-gap:4px}
 </main>
 <dialog id="notes" aria-labelledby="dialogtitle">
 <div class="sub"><h2 id="dialogtitle">One dot, three jobs</h2><button class="close cp-button cp-icon" aria-label="Close notes" id="closeNotes"><span data-cp-glyph="close" data-size="18"></span></button></div>
-<h3>Illustrate a moment or place</h3><p>The clock gives the local sunrise time. The sun and ripples illustrate dawn. Choosing a city turns the globe to its location. Below the globe, full dots compare each site with the largest daily output.</p>
+<h3>Illustrate a moment or place</h3><p>The clock gives the local sunrise time. The sun and ripples illustrate dawn. Choosing a city turns the globe to its location. Below the globe, each filled dot is one kWh generated. The remaining dots show how far each site is from its 80 kWh goal.</p>
 <h3>Count toward a goal</h3><p>Each of the 100 dots represents one percentage point of the daily target, rounded to the nearest whole point. A dark tip marks the end of the fill. The center shows how much energy the site still needs to reach its goal. Choose another city and only the dots that changed briefly stand out.</p>
 <h3>Plot a measurement</h3><p>Each large dot gives the energy generated in one hour. Smaller dots connect those readings. All three cities share a 0–10 kWh scale. Move over the curve, tap an hour or use the arrow keys to inspect it. Table view lists every hour for all three cities.</p>
 <h3>Read the motion</h3><p>The sun rises over the hills and light traces the hourly readings. The globe turns toward the selected city. The target stays still between selections. Your device’s reduced motion setting keeps the illustrations still.</p>
@@ -324,9 +325,9 @@ function rows(){
  sites.forEach((s,i)=>{
  const el=$('rows').children[i];el.setAttribute('aria-pressed',i===active);
  let marks='';
- const count=Math.round(96*s.sum/Math.max(...sites.map(x=>x.sum)));
- for(let j=0;j<count;j++)marks+=dot(3.5+7*Math.floor(j/3),3+7*(j%3),2.77,i===active?orange:'#696b68');
- el.innerHTML='<span class="name">'+s.name+'</span><svg aria-hidden="true" viewBox="0 0 224 20">'+marks+'</svg><span class="amt">'+s.sum+' <small>kWh</small></span>'
+ const count=s.sum;
+ for(let j=0;j<s.target;j++)marks+=dot(4+8*Math.floor(j/4),28-8*(j%4),j<count?3.32:1.95,j<count?(i===active?orange:'#696b68'):'#d6d7d2');
+ el.innerHTML='<span class="name">'+s.name+'</span><svg aria-hidden="true" viewBox="0 0 160 32">'+marks+'</svg><span class="amt">'+s.sum+' <small>kWh</small></span>'
  })
 }
 function tables(){

@@ -162,6 +162,10 @@ try {
   assert.equal(await bookmark.innerText(),'Saved');
   assert.equal(await bookmark.evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
   await open('solar');
+  for(const row of await p.locator('#rows button').all()){
+    assert.equal(await row.locator('circle').count(),80);
+    assert.equal(await row.locator('circle[r="3.32"]').count(),parseInt(await row.locator('.amt').innerText()));
+  }
   await p.locator('.picker .cp-picker').click();
   await checkChoices();
   await p.getByRole('option',{name:'Kyoto'}).click();

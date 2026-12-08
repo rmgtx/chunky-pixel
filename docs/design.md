@@ -16,6 +16,10 @@ All example readings are fictional. Open the HTML files in a browser to try the 
 4. Choose what each mark means and what action explains it. A reader should reach the same conclusion from a still frame.
 5. Supply exact values in text or a table. Keep filters, units and selection consistent when switching views.
 
+### Check the still frame
+
+Cover the animation and turn off hover. Can someone say what fills the last position, what is being counted and which value is higher? For a share, keep the full field visible at 100% across comparisons and filters. Use the same denominator for the artwork, ranking, caption and accessible name. For a target, show its value and unit. If the scale is relative to a maximum, name that maximum in the card. Leave room to distinguish a measured zero from an unavailable reading.
+
 ### One dot, three jobs
 
 | Job | What the reader can infer | Design constraint |

@@ -97,6 +97,21 @@ try {
     await active(plot);
     assert.equal(await value(),last);
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
+    await p.locator('nav a[href="#overview"]').click();
+    const map=p.locator('.td-shows-graph');
+    await map.waitFor();
+    const shows=map.locator('.sm-grid button');
+    assert.equal(await shows.count(),12);
+    assert.equal(await map.locator('.sm-read strong').innerText(),'82.9%');
+    assert.match(await map.locator('.sm-current').getAttribute('aria-label'),/499 of 602 eligible/);
+    for(const button of await shows.all()){
+      const rate=parseFloat(await button.innerText());
+      assert.equal(await button.locator('circle').count(),50);
+      assert.equal(await button.locator('circle[fill=currentColor]').count(),Math.round(rate/2));
+    }
+    await shows.nth(1).focus();
+    assert.equal(await map.locator('.sm-read strong').innerText(),'75.6%');
+    assert.match(await map.locator('.sm-read').innerText(),/563 of 745/);
     await p.locator('nav a[href="#check-ins"]').click();
     const arch=p.locator('.as-arch:visible').first();
     await arch.press('Home');

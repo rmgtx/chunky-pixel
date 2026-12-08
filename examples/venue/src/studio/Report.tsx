@@ -61,7 +61,7 @@ export function Lineup({list,open}:Scope){
  return <section className="surface td-program" key={d}><div className="td-card-head"><h2>{showDayLong(d)}</h2><span>{num(total(shows,'issued'))} reserved</span></div>
  <div className="td-tickets" style={{'--shows':shows.length} as CSSProperties}>{shows.map(p=><button key={p.id} onClick={()=>open(p.id)}>
   <span>{p.time} <ArrowUpRight/></span>
-  <ShowFan show={p}/><b>{p.arrived!==null?pct(p.arrived,p.eligible,1):p.phase}</b>
+  <ShowFan show={p}/><b>{p.arrived!==null?pct(p.arrived,p.eligible,1)+' turnout':p.phase}</b>
   <small>{read(p.arrived)} of {num(p.eligible)} checked in</small>
  </button>)}</div></section>})}</div>
 }
@@ -89,7 +89,7 @@ export function Arrivals({list,open}:Scope){
        clear();
      }}>Clear selection</button>
    </div>
-   <p aria-live="polite">{active&&scans[index]?.bins?describe(index,active.column):'Larger dots mean more first scans. Select a dot to keep its count or a show to see its audience.'}</p>
+   <p aria-live="polite">{active&&scans[index]?.bins?describe(index,active.column):'Minutes from showtime · Larger dots mean more first scans. Select a dot to keep its count.'}</p>
    <div className="td-heat"><div><span>Show</span>{times.map(t=><span key={t}>{t}</span>)}<span>Total</span></div>
    {list.map((p,i)=><div key={p.id} className={list[i-1]?.date!==p.date?'td-divide':''}>
      <button onClick={()=>open(p.id)}>{p.day} {p.time}<ArrowRight/></button>

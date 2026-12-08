@@ -49,3 +49,17 @@ The [navigation tests](../tests/navigation.mjs) and [gate tests](../tests/inspec
 - **Freshness.** Advance the demo clock or refresh. The 15-minute boundary is inclusive. The next step marks the snapshot stale. Check that the old timestamp survives while a request is pending.
 
 CTAs and selections now use plain labels or conventional line icons. Pixel marks remain in the visualizations. The connected product still needs validation of its actual update cadence, error paths and export scope before adopting these examples.
+
+## Still-frame review
+
+The quorum reviewed the venue, Solar, Foundations, starter and 21 story entries for readings that depend on motion, a hidden key or the wrong comparison. This was a design and implementation review. Reader testing is still open.
+
+[Turnout by show](../examples/venue/turnout.png) now ranks the fraction of eligible tickets scanned. Saturday at 5 PM leads at 82.9% (499 of 602). Thursday at 6 PM had more people, 563 of 745, and lower turnout at 75.6%. The overview still names the busiest show separately. Every grid retains all 50 positions when filtering.
+
+Audience dots now use the same denominator as the accompanying percentage. Solar's site rows use one dot per kWh out of the 80 kWh goal. The starter names reservations and first scans separately. The arrival window identifies its interval, and gate labels describe the ten-minute windows.
+
+### Next opportunities, in order
+
+1. **Make time grids readable without opening a key.** Start with Weekly activity. Anchor the selected week, show Monday through Sunday down the side, and give dot size a reference. Carry explicit before/after ranges into the arrival matrix where space permits.
+2. **Help people compare two shows.** Test a simple comparison of attendance count, eligible tickets and turnout side by side. Use the Thursday and Saturday example to see whether readers can distinguish staffing demand from turnout.
+3. **Validate the stills with readers.** Give someone a phone-width image for five seconds. Ask what the largest number measures, what a full field means and which show leads. Repeat with a zero and an unavailable reading. Save the stills that pass as regression references.

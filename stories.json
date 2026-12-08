@@ -410,7 +410,7 @@
       {
         "label": "Festival",
         "value": "78%",
-        "detail": "780 of 1,000",
+        "detail": "780 of 1,000 first scans",
         "data": {
           "before": 780,
           "total": 1000
@@ -419,7 +419,7 @@
       {
         "label": "Matinee",
         "value": "82.5%",
-        "detail": "330 of 400",
+        "detail": "330 of 400 first scans",
         "data": {
           "before": 330,
           "total": 400
@@ -428,7 +428,7 @@
       {
         "label": "Evening",
         "value": "81.7%",
-        "detail": "245 of 300",
+        "detail": "245 of 300 first scans",
         "data": {
           "before": 245,
           "total": 300
@@ -507,17 +507,17 @@
       {
         "label": "Earlier",
         "value": "20%",
-        "detail": "20 arrived earlier"
+        "detail": "20 of 100 · over 15 min early"
       },
       {
         "label": "Final 15 min",
         "value": "60%",
-        "detail": "60 of 100 guests"
+        "detail": "60 of 100 · final 15 min"
       },
       {
         "label": "At or after",
         "value": "20%",
-        "detail": "20 at or after start"
+        "detail": "20 of 100 · at or after start"
       }
     ]
   },
@@ -577,7 +577,7 @@
       {
         "label": "Matinee",
         "value": "70%",
-        "detail": "84 of 120",
+        "detail": "84 of 120 reservations",
         "data": {
           "scanned": 84
         }
@@ -585,7 +585,7 @@
       {
         "label": "Evening",
         "value": "87.5%",
-        "detail": "105 of 120",
+        "detail": "105 of 120 reservations",
         "data": {
           "scanned": 105
         }
@@ -593,7 +593,7 @@
       {
         "label": "Late",
         "value": "55%",
-        "detail": "66 of 120",
+        "detail": "66 of 120 reservations",
         "data": {
           "scanned": 66
         }

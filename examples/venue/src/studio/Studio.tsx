@@ -16,7 +16,7 @@ const nav=[
 const glossary=[
  ['Tickets and seats','Every number here comes from a fictional festival with twelve performances. Reservations count all tickets in each order. Each order belongs to one performance.'],
  ['Check-ins','Every arriving ticket counts once. In this example each group arrives together or stays home. Repeat entries would be separate.'],
- ['Turnout','Turnout divides check-ins by eligible tickets. The largest cluster represents the show with the most check-ins in view. Choose a performance to see one dot per ticket. Seat positions are illustrative.'],
+ ['Turnout','Turnout divides check-ins by eligible tickets. Each full grid represents 100% turnout. One dot represents two percentage points, rounded to the nearest whole dot. The preview fan shows the same share. Choose a performance to see one dot per ticket. Seat positions are illustrative.'],
  ['Booking dates','Booking pace groups tickets by their booking day in Central time. Saved updates show how many tickets had been reserved at each point.'],
  ['Audience','Each buyer gives one answer per question. Ticket and arrival views apply that answer to the whole order. Unknown answers stay in the denominator. A language request covers one ticket in the group.'],
  ['Arrivals','Read the arch from earlier arrivals on the left to later arrivals on the right. Orange dots show the selected interval’s rounded share. Use the interval selector for exact counts. Each audience dot below the curtain represents one percentage point. Orange shows the share scanned before the scheduled start. Times are relative to the scheduled start. “Start” covers the first 15 minutes. “Early” includes first scans more than 45 minutes before the show, and “Late” starts 30 minutes after it.']

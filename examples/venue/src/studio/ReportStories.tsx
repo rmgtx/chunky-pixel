@@ -6,16 +6,27 @@ import {usePixelLoop} from './usePixelLoop';
 import {num,pct} from '../format';
 import {performanceName,minutesOf,type Performance} from '../model';
 
-const cluster=Array.from({length:49},(_,i)=>({x:i%7-3,y:Math.floor(i/7)-3})).filter(p=>Math.hypot(p.x,p.y)<3.5)
- .sort((a,b)=>Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y)||Math.atan2(a.y,a.x)-Math.atan2(b.y,b.x));
+// The whole field always represents the show's eligible tickets. Filtering
+// nights never changes the scale, and a measured zero keeps its empty field.
+const turnout=(p:Performance)=>p.arrived==null||p.eligible<=0?null:p.arrived/p.eligible;
+function TurnoutField({rate}:{rate:number}){
+ const count=Math.round(50*rate);
+ return <svg aria-hidden="true" viewBox="0 0 100 50">
+   {Array.from({length:50},(_,i)=><circle key={i} cx={5+10*Math.floor(i/5)} cy={45-10*(i%5)}
+     r={i<count?4.25:2.45} fill={i<count?'currentColor':'#d7d8d3'}/>)}
+ </svg>;
+}
 export function ShowtimeMap({list,open}:{list:Performance[];open:(id:string)=>void}){
  const [inspect,focus]=useState<string>();
  const dates=[...new Set(list.map(p=>p.date))],hours=[...new Set(list.map(p=>p.time))].sort((a,b)=>minutesOf(a)-minutesOf(b));
- const largest=Math.max(0,...list.map(p=>p.arrived??0));
- const featured=list.find(p=>p.id===inspect)??list.find(p=>p.arrived===largest);
+ const ranked=list.filter(p=>turnout(p)!=null).sort((a,b)=>turnout(b)!-turnout(a)!);
+ const featured=list.find(p=>p.id===inspect)??ranked[0];
+ const leader=featured===ranked[0]&&ranked.length>1&&turnout(ranked[0])!==turnout(ranked[1]);
  return <section className="surface td-shows-graph">
   <div className="td-card-head"><h2>Turnout by show</h2><a className="cp-button cp-icon cp-compact" href="#shows" aria-label="Compare all shows"><ArrowUpRight/></a></div>
-  <p className="sm-read">{featured?.arrived!=null?<><strong>{num(featured.arrived)}</strong><span>{inspect||largest===0?'Checked in':'Most check-ins'} · {featured.day}, {featured.time}<br/>{featured.eligible?pct(featured.arrived,featured.eligible,1)+' of '+num(featured.eligible)+' tickets':'No eligible tickets'}</span></>:'Waiting for verified attendance'}</p>
+  <p className="sm-read">{featured&&turnout(featured)!=null?<><strong>{pct(featured.arrived!,featured.eligible,1)}</strong>
+    <span>{leader&&<>Highest<span className="sm-label"> turnout</span> · </>}<span className="sm-time">{featured.day} {Number(featured.date.slice(-2))}, {featured.time}</span><br/>
+    {num(featured.arrived!)} of {num(featured.eligible)} <span className="sm-label">eligible </span>tickets scanned</span></>:featured?.eligible===0?'No eligible tickets':'Waiting for verified attendance'}</p>
   <div className={'sm-grid'+(dates.length===1?' sm-single':'')} style={{'--times':hours.length} as CSSProperties} onPointerLeave={()=>focus(undefined)} onBlur={()=>focus(undefined)}>
     <span/>{hours.map(h=><span key={h}>{h}</span>)}
     {dates.map(date=><div key={date} className="sm-night">
@@ -23,17 +34,18 @@ export function ShowtimeMap({list,open}:{list:Performance[];open:(id:string)=>vo
      {hours.map(h=>{
        const p=list.find(p=>p.date===date&&p.time===h);
        if(!p)return <span key={h} aria-label="No show" className="sm-none">·</span>;
-       const size=!p.arrived?0:Math.max(1,Math.round(cluster.length*p.arrived/largest));
+       const rate=turnout(p);
+       const percent=rate==null?'—':pct(p.arrived!,p.eligible,1);
+       const detail=rate==null?(p.eligible?'Check-ins unknown':'No eligible tickets'):
+         percent+' turnout, '+num(p.arrived!)+' of '+num(p.eligible)+' eligible tickets scanned';
        return <button key={h} type="button" onClick={()=>open(p.id)} onFocus={()=>focus(p.id)} onPointerEnter={()=>focus(p.id)}
-        aria-label={performanceName(p)+', '+(p.arrived==null?'check-ins unknown':num(p.arrived)+' checked in')+' of '+num(p.issued)+' reserved. Open details.'}
-        className={p===featured?'sm-current':''}>
-        <svg aria-hidden="true" viewBox="0 0 70 70">
-         {cluster.slice(0,size).map(({x,y},i)=><circle key={i} cx={35+x*10} cy={35+y*10} r="4.04"/>)}
-        </svg><b>{p.arrived==null?'—':num(p.arrived)}</b></button>
+         aria-label={performanceName(p)+', '+detail+'. Open details.'} className={p===featured?'sm-current':''}>
+         {rate!=null&&<TurnoutField rate={rate}/>}<b>{percent}</b>
+       </button>
      })}
     </div>)}
   </div>
-  <div className="td-graph-foot">Larger clusters mean more check-ins.<span>Choose a show</span></div>
+  <div className="td-graph-foot">Full grid = 100% turnout · 2 percentage points per dot<span>Open a show</span></div>
  </section>
 }
 export function CurtainUp({before,all,note}:{before:number;all:number;note:string}){
@@ -55,6 +67,7 @@ const fan=[9,13,17,20,21].flatMap((n,row)=>Array.from({length:n},(_,i)=>{
  return {x:80+Math.sin(angle)*r,y:Math.cos(angle)*r-14,row};
 }));
 export function ShowFan({show}:{show:Performance}){
- const value=show.arrived==null||!show.eligible?0:Math.round(80*show.arrived/show.eligible);
+ if(show.arrived==null||!show.eligible)return null;
+ const value=Math.round(fan.length*show.arrived/show.eligible);
  return <svg viewBox="0 0 160 68" aria-hidden="true">{fan.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r="3.35" fill={i<value?'var(--orange)':'#d8d8d2'} style={{'--wait':p.row*66+'ms'} as CSSProperties}/>)}</svg>
 }
