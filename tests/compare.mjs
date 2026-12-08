@@ -30,15 +30,18 @@ try {
     for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)if(i!==j){
       a.selectedIndex=i;b.selectedIndex=j;
       a.dispatchEvent(new Event('change'));
-      out.push({i,j,leads:values('#compare .pair-lead strong'),bins:values('.pair-bin strong')});
+      const winners=Array.from(document.querySelectorAll('.pair-bin'),row=>
+        Number(row.firstChild.hasAttribute('data-lead'))-Number(row.lastChild.hasAttribute('data-lead')));
+      out.push({i,j,winners,leads:values('#compare .pair-lead strong'),bins:values('.pair-bin strong')});
     }
     return out;
   });
   assert.equal(pairs.length,shows.length*(shows.length-1));
-  for(const {i,j,leads,bins} of pairs){
+  for(const {i,j,winners,leads,bins} of pairs){
     const a=shows[i],b=shows[j];
     const gap=Math.abs(a.arrived/a.eligible-b.arrived/b.eligible)*100;
     assert.deepEqual(leads,[Math.abs(a.arrived-b.arrived),Number(gap.toFixed(1)),Math.max(...a.intervals.map((v,k)=>Math.abs(v-b.intervals[k])))]);
+    assert.deepEqual(winners,a.intervals.map((v,k)=>Math.sign(v-b.intervals[k])));
     assert.deepEqual(bins,a.intervals.flatMap((v,k)=>[v,b.intervals[k]]));
   }
   for(const width of [1300,820,390,320]){

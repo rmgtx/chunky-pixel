@@ -52,3 +52,6 @@
  .atlas-actions{flex-wrap:wrap}.atlas-stat strong{font-size:29px}
 }
 @media(max-width:390px){#atlas-grid article{padding:16px}#atlas-detail{padding-inline:14px}#atlas-detail :is(td,th){padding:9px 3px;font-size:12px}}
+[data-chart=area] .atlas-plot{position:relative;cursor:ew-resize;touch-action:pan-y}
+.pace-date{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+[data-chart=area] .atlas-plot:has(.pace-date:focus-visible){outline:var(--cp-control-outline) solid var(--cp-night-light);outline-offset:5px;border-radius:6px}

@@ -22,7 +22,7 @@ for(const part of parts)foundationShell=foundationShell.replace('<!-- '+part+' -
 const labCss=['style','buttons','dashboard','inspection','status','states','compare','charts'].map(name=>lab(name+'.css')).join('\n');
 const demos=[
   'const venueShows='+JSON.stringify(JSON.parse(lab('venue-sample.json')))+';',
-  read('src/art/land.js'),lab('atlas-art.js'),
+  read('src/art/land.js'),lab('atlas-art.js'),lab('booking-pace.js'),lab('arrival-heat.js'),
   ...['demo',...parts].map(name=>lab(name+'.js'))
 ].join('\n');
 emit('examples/foundations/index.html',page(

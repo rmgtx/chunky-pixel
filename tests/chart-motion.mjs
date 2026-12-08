@@ -12,7 +12,7 @@ try{
   for(const section of ['compare','charts']){
     const url=new URL('../examples/foundations/index.html#'+section,import.meta.url).href;
     const canvas=p.locator('#'+section+' canvas');
-    const capture=async()=> (await canvas.evaluateAll(els=>els.map(c=>c.toDataURL())))
+    const capture=async(target=canvas)=> (await target.evaluateAll(els=>els.map(c=>c.toDataURL())))
       .map(data=>createHash('sha256').update(data).digest('hex'));
     const ready=async()=>{
       await p.goto(url);
@@ -24,11 +24,19 @@ try{
     };
     await p.emulateMedia({reducedMotion:'no-preference'});
     await ready();
-    await p.waitForTimeout(490);
-    const mid=await capture();
-    await p.waitForTimeout(1800);
+    const targets=section==='compare'?['.pair-house','.pair-mirror']:['[data-chart=area]','[data-chart=heatmap]'];
+    const sample=()=>Promise.all(targets.map(selector=>capture(p.locator(selector+' canvas'))));
+    await p.waitForTimeout(480);
+    const first=await sample();
+    await p.waitForTimeout(1320);
+    const second=await sample();
+    await p.waitForTimeout(2100);
+    const settled=await sample();
+    for(const [i,target] of targets.entries()){
+      assert.notDeepEqual(first[i],second[i],target+' must show a first movement');
+      assert.notDeepEqual(second[i],settled[i],target+' must have a distinct final beat');
+    }
     const end=await capture();
-    assert.notDeepEqual(mid,end,section+' must highlight a reading');
     await p.waitForTimeout(150);
     assert.deepEqual(await capture(),end,section+' must settle');
     await p.emulateMedia({reducedMotion:'reduce'});

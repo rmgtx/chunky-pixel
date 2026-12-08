@@ -1,5 +1,5 @@
-// One shared pair, three questions. Every mark keeps its final position.
-// A short wave of light follows only the surplus on the larger side.
+// The final values and every occupied position are visible immediately.
+// Matched counts settle together. Only the larger crowd extends past them.
 (()=>{
   const root=$('#compare'),find=sel=>root.querySelector(sel);
   const picks=[find('#pair-a'),find('#pair-b')];
@@ -17,14 +17,16 @@
     find('#pair-bins').append(row);
     return row;
   });
+  bins[4].insertAdjacentHTML('beforebegin','<div class="pair-zero">Showtime</div>');
   // The two shapes are fixed across all twelve performances. The number
   // of positions is independent of the largest value in the selected pair.
   const seats=Array.from({length:20},(_,row)=>{
     const n=29+2*row,r=(n+4)/2;
     return Array.from({length:n},(_,i)=>{
       const a=2*(i+.5+Math.floor(i*5/n))/(n+4)-1;
-      return [31.5+r*Math.sin(a),r*Math.cos(a)-8];
-    });
+      const dx=Math.sin(a),dy=Math.cos(a);
+      return {x:31.5+r*dx,y:r*dy-8,dx,dy,angle:Math.abs(a),row};
+    }).sort((a,b)=>a.angle-b.angle);
   }).flat();
   const ring=[40,33,27].flatMap((n,lane)=>Array.from({length:n},(_,i)=>{
     const angle=(i+.5)/n,r=11.8-1.9*lane;
@@ -39,34 +41,65 @@
       ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
     };
   }
-  const light=(t,f)=>Math.max(0,1-Math.abs(t-f*.78-.22)/.22);
-  function fill(draw,x,y,i,count,other,step,t,dark=false){
-    const extra=i>=other&&i<count;
-    const pulse=extra?light(t,(i-other)/Math.max(1,count-other-1)):0;
-    const color=i>=count?(dark?col.dim:col.quiet):extra?(pulse>.55?col.glow:col.accent):(dark?col.paper:col.ink);
-    draw(x,y,step*(i>=count?.244:.405+pulse*.073),color);
+  const clamp=n=>Math.max(0,Math.min(1,n));
+  const ease=n=>{const p=clamp(n);return p*p*(3-2*p)};
+  // A reserved position is already legible before it takes its place.
+  // One short lift along the local axis, then a spring into the final seat.
+  function arrive(draw,x,y,dx,dy,age,extra){
+    const p=clamp(age/430),drop=ease(p/.61),land=ease((p-.61)/.39);
+    const lift=.24*Math.sin(Math.PI*drop);
+    // Leave the neighboring positions clear even at maximum lift.
+    const radius=.32+.131*drop-.046*land-.65*lift;
+    const color=p===0?(extra?'#f68757':'#858882'):extra?(p<.62?col.glow:col.accent):col.ink;
+    draw(x-dx*lift,y-dy*lift,radius,color);
   }
   const charts=[
-    {el:find('.pair-house'),draw(t,[a,b]){
-      const draw=art(this.el.querySelector('canvas'),63);
+    {el:find('.pair-house'),plot:find('.pair-house .pair-art'),duration:3200,draw(ms,[a,b]){
+      const draw=art(this.plot.querySelector('canvas'),63);
       const max=Math.max(a.arrived,b.arrived),min=Math.min(a.arrived,b.arrived);
-      seats.forEach(([x,y],i)=>fill(draw,x,y,i,max,min,1,t));
-    }},
-    {el:find('.pair-rate'),draw(t,pair){
-      const totals=pair.map(show=>Math.round(rate(show)));
-      this.el.querySelectorAll('canvas').forEach((canvas,k)=>{
-        const draw=art(canvas,26);
-        ring.forEach(({x,y},i)=>fill(draw,x,y,i,totals[k],totals[1-k],1.82,t,true));
+      const last=seats[min-1].row;
+      seats.forEach(({x,y,dx,dy,row,angle},i)=>{
+        if(i>=max)return draw(x,y,.20,col.quiet);
+        const extra=i>=min;
+        // Read the smaller audience from the front row to the back.
+        // Then let the additional seats fan out over the same aisles.
+        const delay=extra
+          ? 1560+1100*(i-min)/Math.max(1,max-min-1)
+          : 900*row/Math.max(1,last)+210*angle;
+        arrive(draw,x,y,dx,dy,ms-delay,extra);
       });
     }},
-    {el:find('.pair-times'),draw(t,pair){
+    {el:find('.pair-rate'),plot:find('.pair-rate .pair-art'),duration:1910,draw(ms,pair){
+      const totals=pair.map(show=>Math.round(rate(show)));
+      this.plot.querySelectorAll('canvas').forEach((canvas,k)=>{
+        const draw=art(canvas,26);
+        ring.forEach(({x,y},i)=>{
+          const count=totals[k],other=totals[1-k];
+          const extra=i>=other&&i<count;
+          const f=(i-other)/Math.max(1,count-other-1);
+          const pulse=extra?Math.max(0,1-Math.abs(ms/1150-f*.78-.22)/.22):0;
+          const color=i>=count?col.dim:extra?(pulse>.55?col.glow:col.accent):col.paper;
+          draw(x,y,1.82*(i>=count?.244:.405+pulse*.073),color);
+        });
+      });
+    }},
+    {el:find('.pair-times'),plot:find('.pair-mirror'),duration:3600,draw(ms,pair){
       bins.forEach((row,j)=>{
         const totals=pair.map(show=>Math.round(show.intervals[j]/5));
+        const common=Math.min(...totals),extraCount=Math.abs(totals[0]-totals[1]);
+        const peak=row.hasAttribute('data-peak');
         row.querySelectorAll('canvas').forEach((canvas,k)=>{
           const draw=art(canvas,15);
           for(let i=0;i<60;i++){
-            const col=Math.floor(i/4);
-            fill(draw,(k?col:14-col)+.5,3.5-i%4,i,totals[k],totals[1-k],1,t-.067*j);
+            const column=Math.floor(i/4),x=(k?column:14-column)+.5,y=3.5-i%4;
+            if(i>=totals[k]){draw(x,y,.194,col.quiet);continue}
+            // Equal positions leave the middle together in each time
+            // window. Read the unmatched ends, saving the largest for last.
+            const extra=i>=common;
+            const delay=extra
+              ? (peak?2570:1550+105*j)+(peak?550:230)*(i-common)/Math.max(1,extraCount-1)
+              : 195*j+34*column+14*(i%4);
+            arrive(draw,x,y,k?1:-1,0,ms-delay,extra);
           }
         });
       });
@@ -74,16 +107,23 @@
   ];
   let pair,frame=0;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function arm(scene){
+    scene.start=null;scene.done=false;
+    // The chart can enter by a sliver at the fold. Paint immediately,
+    // but wait for enough of it to be visible to tell the story.
+    if(!root.hidden)scene.draw(reduced.matches?scene.duration:0,pair);
+    scene.done=reduced.matches&&!root.hidden;
+  }
   function step(now){
     frame=0;
     if(root.hidden||document.hidden)return;
     let more=false;
     for(const scene of charts){
-      if(!scene.visible||scene.done)continue;
+      if(scene.done||(!scene.visible&&!reduced.matches))continue;
       scene.start??=now;
-      const t=reduced.matches?2:(now-scene.start)/1150;
-      scene.draw(t,pair);
-      if(t>=1.66)scene.done=true;
+      const ms=reduced.matches?scene.duration:Math.min(scene.duration,now-scene.start);
+      scene.draw(ms,pair);
+      if(ms===scene.duration)scene.done=true;
       else more=true;
     }
     if(more)wake();
@@ -91,12 +131,19 @@
   function wake(){if(!frame&&!root.hidden&&!document.hidden)frame=requestAnimationFrame(step)}
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){
-      const scene=charts.find(c=>c.el===entry.target);
-      scene.visible=entry.isIntersecting;
+      const scene=charts.find(c=>c.plot===entry.target);
+      scene.visible=entry.intersectionRatio>=.4;
     }
     wake();
-  });
-  charts.forEach(scene=>observer.observe(scene.el));
+  },{threshold:[0,.4]});
+  charts.forEach(scene=>observer.observe(scene.plot));
+  new MutationObserver(()=>{
+    if(!root.hidden){
+      arm(charts[0]);arm(charts[2]);
+      if(!charts[1].done)arm(charts[1]);
+      wake();
+    }
+  }).observe(root,{attributes:true,attributeFilter:['hidden']});
   reduced.addEventListener('change',wake);
   document.addEventListener('visibilitychange',wake);
   function lead(id,diff,unit,detail){
@@ -116,6 +163,10 @@
     const count=a.arrived-b.arrived,points=rate(a)-rate(b);
     const winner=diff=>diff===0?'Both shows':label(diff>0?a:b);
     lead('count',Math.abs(count),count?'more check-ins':'difference in check-ins',winner(count));
+    const low=Math.min(a.arrived,b.arrived),high=Math.max(a.arrived,b.arrived);
+    find('.pair-sum').innerHTML=count
+      ? '<span>'+low+'</span> + <span>'+Math.abs(count)+' extra</span> = '+high
+      : low+' at each show';
     lead('turnout',Math.abs(points).toFixed(1),points?'percentage points higher':'percentage point gap',winner(points));
     for(const [k,scene] of charts.slice(0,2).entries()){
       const values=scene.el.querySelector('.pair-values');
@@ -138,9 +189,11 @@
       row.firstChild.textContent=a.intervals[i];
       row.lastChild.textContent=b.intervals[i];
       row.toggleAttribute('data-peak',i===peak);
+      row.firstChild.toggleAttribute('data-lead',gaps[i]>0);
+      row.lastChild.toggleAttribute('data-lead',gaps[i]<0);
     });
     find('.pair-live').textContent=(count?winner(count)+' led by '+Math.abs(count)+' check-ins. ':'Both shows had '+a.arrived+' check-ins. ')+winner(points)+' led by '+Math.abs(points).toFixed(1)+' percentage points of turnout.';
-    charts.forEach(scene=>{scene.start=null;scene.done=false});
+    charts.forEach(arm);
     wake();
   }
   picks.forEach((select,k)=>{

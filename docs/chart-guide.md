@@ -12,7 +12,20 @@ Start with Thursday at 6 PM and Saturday at 5 PM. Swap their positions and check
 | Which show had higher turnout? | Saturday by 7.3 percentage points, 499 of 602 eligible tickets versus 563 of 745. | Two 100-dot fields put both rates on the same scale. One dot is about one percentage point. |
 | When did the crowds differ most? | Thursday had 38 more arrivals in the first 15 minutes **after** showtime. Saturday had 18 more in the final 15 minutes **before** it. | Mirrored rows align the same windows. Each dot represents about five first scans. Read the labels for exact counts. |
 
-Keep the shared portion still. Highlight only the gap, then leave it visible. Compute differences from the underlying values before rounding. A small difference can fit inside one dot, so the labels must carry the answer even with reduced motion.
+## Four ways to tell a story with the dots
+
+Watch [the seating and arrival comparisons](../examples/foundations/compare.gif) and [booking pace and the final 15 minutes](../examples/foundations/charts.gif). Exact totals are available on the first frame. Motion explains how the totals relate.
+
+| Study | Movement | What stays legible at rest |
+| --- | --- | --- |
+| Amphitheater · 3.2 s | Seat the smaller crowd from front to back, then fan the additional seats out from the middle of each row. | In the starting pair, 499 dark seats plus 64 orange seats make 563. Empty positions complete the 960-seat house. A tie has no orange seats. |
+| Mirrored arrivals · 3.6 s | Start matched dots at the center of each time window in chronological order. Settle the unmatched dots last, finishing with the largest gap. | The showtime divider separates early and late scans. Color on the larger exact count preserves leads smaller than a five-scan dot. |
+| Booking pace · 3.6 s | Follow daily booking totals from left to right. Hold at the selected date, then add the later bookings in orange above that level. | At 6 PM, 2,106 tickets were booked by Dec 7. Another 785 came in through Dec 14. The top dot of each column is positioned at the exact daily total. Interior dots shade the area. |
+| Final 15 minutes · 3.4 s | At the selected hour, compare equal quantities across all four nights. Stop each night at its rounded count. Resolve the lead over the runner-up in black. | Thursday's 256 beats Friday's 244 at 6 PM. One dot is about 20 arrivals. The exact gap is 12. |
+
+Drag or tap the booking chart to set the cutoff. With the chart focused, use arrow keys for single days, Home and End for the bounds, and Escape for Dec 7. The same date carries across showtimes. The seven-day default compares calendar dates across four performances, independent of each show's start date.
+
+Compute differences from raw counts before rounding. Keep the mark for each position whole. Distinguish an occupied position waiting for emphasis from an empty position. Start movement when enough of the plot is visible, let it finish, and hold the answer. Changing the data or returning to the section starts another reading. A date adjustment takes effect immediately. Reduced motion goes straight to the same final frame.
 
 ## Ten chart types
 

@@ -724,6 +724,12 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 #compare .pair-values span{line-height:1.2}
 #compare .pair-note{margin-top:18px;border-top:1px solid var(--cp-color-line);padding-top:13px;text-wrap:pretty}
 #compare .pair-rate .pair-note{border-color:var(--cp-night-line)}
+#compare .pair-key{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+#compare .pair-sum{color:var(--cp-color-ink);white-space:nowrap}
+#compare .pair-sum span{font-weight:var(--cp-type-medium)}
+#compare .pair-sum span+span{color:var(--cp-color-link-hover)}
+#compare .pair-sum span:before{content:"";display:inline-block;width:.56em;height:.56em;margin-right:.28em;border-radius:50%;background:var(--cp-color-ink);vertical-align:.05em}
+#compare .pair-sum span+span:before{background:var(--cp-color-accent)}
 #compare .pair-times{display:grid;align-items:center;grid-template-columns:minmax(198px,.85fr) minmax(0,2fr);gap:5%}
 #compare .pair-times .pair-lead{font-size:var(--cp-type-label);margin-top:16px}
 #pair-where{margin-top:13px;font-size:var(--cp-type-notes);text-wrap:pretty}
@@ -738,6 +744,10 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 #compare .pair-bin strong:last-child{text-align:right}
 #compare .pair-bin canvas{max-width:192px}
 #compare .pair-bin canvas:first-of-type{justify-self:end}
+#compare .pair-zero{display:flex;align-items:center;gap:12px;font-size:var(--cp-type-legend);color:var(--cp-color-sub);margin:2px 0}
+#compare .pair-zero:before,#compare .pair-zero:after{content:"";flex:1;height:1px;background:var(--cp-color-line)}
+#compare .pair-bin [data-lead]{color:var(--cp-color-link-hover)}
+#compare .pair-bin[data-peak] [data-lead]{font-weight:var(--cp-type-emphasis)}
 #compare .pair-bin[data-peak] span{color:var(--cp-color-ink);font-weight:var(--cp-type-emphasis)}
 @container(max-width:410px){
  #compare .pair-note,#compare .pair-lead small,#compare .pair-values span{font-size:var(--cp-type-legend)}
@@ -835,6 +845,9 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
  .atlas-actions{flex-wrap:wrap}.atlas-stat strong{font-size:29px}
 }
 @media(max-width:390px){#atlas-grid article{padding:16px}#atlas-detail{padding-inline:14px}#atlas-detail :is(td,th){padding:9px 3px;font-size:12px}}
+[data-chart=area] .atlas-plot{position:relative;cursor:ew-resize;touch-action:pan-y}
+.pace-date{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+[data-chart=area] .atlas-plot:has(.pace-date:focus-visible){outline:var(--cp-control-outline) solid var(--cp-night-light);outline-offset:5px;border-radius:6px}
 
 </style></head>
 <body>
@@ -1074,7 +1087,7 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
     <p class="pair-lead" id="pair-count"></p>
     <div class="pair-art"><canvas aria-hidden="true" width="1386" height="616"></canvas></div>
     <div class="pair-values"></div>
-    <p class="pair-note">One dot per seat · Orange shows the extra check-ins.</p>
+    <p class="pair-note pair-key"><span>One dot per seat</span><span class="pair-sum"></span></p>
   </article>
   <article class="pair-rate" aria-labelledby="pair-rate-title">
     <h3 id="pair-rate-title" class="cp-label">Turnout</h3>
@@ -1569,6 +1582,205 @@ function atlasArt(type,ctx,t,index){
   if(type==='map')map();
   else if(type==='pie')pie();
   else if(type==='treemap')treemap();
+  ctx.restore();
+}
+
+// The top dot sits on the exact daily total. Interior dots shade the area
+// under it. Only tickets added after the chosen date get orange ink.
+function bookingPace(canvas,dates,readSeries){
+  const ctx=canvas.getContext('2d');
+  const last=dates.length-1,initial=last-7;
+  const X=k=>46+k*(344/last),Y=n=>168-130*n/3000;
+  const foreground=tokens['night.ink'],muted=tokens['night.sub'],grid=tokens['night.grid'];
+  const amber=tokens['chart.highlight'],accent=tokens['chart.accent'];
+  const format=value=>value.toLocaleString('en-US');
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  const ease=v=>{const u=clamp(v);return u*u*(3-2*u)};
+  let day=initial,drag=null;
+
+  // Let a native slider handle keyboard and assistive technology. Its
+  // parent maps touch and pointer events to the plotted axis, excluding
+  // the left label gutter and the browser-specific slider thumb width.
+  const plot=canvas.parentElement;
+  const field=document.createElement('input');
+  field.type='range';field.min=0;field.max=last;field.value=day;
+  field.setAttribute('aria-label','Compare tickets booked by this date with later bookings');
+  field.className='pace-date';
+  canvas.after(field);
+  function sync(){
+    const {cumulative,total,time}=readSeries();
+    field.setAttribute('aria-valuetext',dates[day]+', '+format(cumulative[day])+' booked, '+
+      format(total-cumulative[day])+' more through '+dates[last]+' for '+time+' shows');
+  }
+  function change(k){
+    day=Math.max(0,Math.min(last,k));field.value=day;
+    sync();
+    // Direct manipulation always wins over a running entrance.
+    canvas.dispatchEvent(new Event('pace-select'));
+  }
+  field.oninput=()=>change(field.valueAsNumber);
+  field.onkeydown=e=>{
+    if(e.key==='Escape'){e.preventDefault();change(initial)}
+  };
+  function at(e){
+    const box=canvas.getBoundingClientRect();
+    change(Math.round(((e.clientX-box.left)*400/box.width-X(0))/(X(last)-X(0))*last));
+  }
+  plot.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    e.preventDefault();
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,ready:e.pointerType!=='touch'};
+    plot.setPointerCapture(e.pointerId);
+    if(drag.ready){field.focus({preventScroll:true});at(e)}
+  };
+  plot.onpointermove=e=>{
+    if(e.pointerId!==drag?.id)return;
+    if(!drag.ready){
+      const dx=Math.abs(e.clientX-drag.x),dy=Math.abs(e.clientY-drag.y);
+      if(Math.max(dx,dy)<6)return;
+      if(dy>dx){drag=null;return}
+      drag.ready=true;
+    }
+    at(e);
+  };
+  plot.onpointerup=e=>{
+    if(e.pointerId!==drag?.id)return;
+    at(e);drag=null;
+  };
+  plot.onlostpointercapture=plot.onpointercancel=()=>{drag=null};
+
+  function draw(t){
+    const {cumulative:values,total}=readSeries(),baseline=values[day];
+    function dot(x,y,r,fill){
+      ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+    }
+    function text(value,x,y,fill,align='center',size=14,weight=500){
+      ctx.fillStyle=fill;ctx.textAlign=align;ctx.textBaseline='middle';
+      ctx.font=weight+' '+size+'px "Helvetica Neue", Arial, sans-serif';
+      ctx.fillText(value,x,y);
+    }
+    // Both exact values stay printed as the daily booking curve develops.
+    dot(6,11,4.6,foreground);
+    text(format(baseline)+' by '+dates[day],18,12,foreground,'left',15,550);
+    const extra=day===last?'0 later':'+'+format(total-baseline)+' through '+dates[last];
+    text(extra,394,12,foreground,'right',15,550);
+    dot(382-ctx.measureText(extra).width,11,4.6,accent);
+    for(const n of [0,1500,3000])text(format(n),35,Y(n),muted,'right',13);
+    const split=X(day),low=Y(baseline);
+    // March in calendar order. Pause briefly at the cutoff so the second
+    // movement can separate the new bookings from the carried total.
+    const splitTime=.13+.51*day/last;
+    const onset=k=>k<=day?splitTime*k/Math.max(day,1):
+      splitTime+.085+(.85-splitTime-.085)*(k-day)/(last-day);
+    for(let k=0;k<=last;k++){
+      const x=X(k),top=Y(values[k]);
+      const start=onset(k);
+      // The unswept area is still a complete, quieter silhouette. A strip
+      // of empty space preserves the outline even at small screen sizes.
+      for(let row=0;row<13;row++){
+        const y=163-row*10;
+        if(y<top-8){dot(x,y,1.44,grid);continue}
+        if(y<top+9)continue;
+        const later=y<low&&k>day;
+        const phase=(t-start-(168-y)/130*.061)/.085;
+        const u=ease(phase),lift=Math.sin(Math.PI*u);
+        ctx.globalAlpha=.37+.63*u;
+        dot(x,y,3.04+u*1.11+lift*.92,later?accent:foreground);
+        ctx.globalAlpha=1;
+      }
+      // The individual end-of-day position never snaps to a 200-ticket bin.
+      const u=ease((t-start-.045)/.09);
+      const later=k>day&&values[k]>baseline;
+      const pulse=Math.sin(Math.PI*u);
+      ctx.globalAlpha=.69+u*.31;
+      dot(x,top,4.28+.8*pulse,later?(pulse>.48?amber:accent):foreground);
+      ctx.globalAlpha=1;
+    }
+    // Mark the cutoff on the exact end-of-day position.
+    const settle=ease((t-splitTime)/.065);
+    for(let y=35;y<low-10;y+=6)dot(split,y,1.35,muted);
+    dot(split,low,6.1,tokens['night.paper']);dot(split,low,4.9,foreground);
+    dot(split,low,2.6,settle===1?tokens['night.paper']:amber);
+    const labelX=Math.max(46,Math.min(358,split));
+    if(split-X(0)>82)text(dates[0],X(0),194,muted,'left',13);
+    if(X(last)-split>82)text(dates[last],X(last),194,muted,'right',13);
+    if(day===0||day===last)text(dates[15],X(15),194,muted,'center',13);
+    text(dates[day],labelX,194,foreground,'center',14,600);
+    // A pair of open chevrons shows the horizontal axis is adjustable.
+    const side=ctx.measureText(dates[day]).width/2+8;
+    for(const dir of [-1,1]){
+      if((day===0&&dir<0)||(day===last&&dir>0))continue;
+      const x=labelX+side*dir;
+      ctx.strokeStyle=muted;ctx.lineWidth=1.5;ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.beginPath();ctx.moveTo(x,190);ctx.lineTo(x+dir*3.5,194);ctx.lineTo(x,198);ctx.stroke();
+    }
+  }
+  return {draw,sync};
+}
+
+// Match equal volumes across the four nights before resolving the lead.
+// Fixed positions and exact labels keep the full comparison visible throughout.
+function drawArrivalHeat(ctx,t,index,venueShows){
+  const times=[...new Set(venueShows.map(s=>s.time))];
+  const nights=[...new Set(venueShows.map(s=>s.day))];
+  const cells=venueShows.map(s=>({
+    day:s.day,column:times.indexOf(s.time),value:s.intervals[3],units:Math.round(s.intervals[3]/20)
+  }));
+  const [peak,second]=cells.filter(c=>c.column===index).sort((a,b)=>b.value-a.value);
+  const ink=tokens['chart.ink'],sub=tokens['color.sub'];
+  const colors=['#ffb37f','#ff894e','#f75a24','#bc360b'];
+  const pitch=11.2;
+  const column=k=>99+119*k;
+  function dot(x,y,r,color){
+    ctx.fillStyle=color;
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  }
+  function label(text,x,y,color,size,align='center',bold=false){
+    ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';
+    ctx.font=(bold?'600 ':'500 ')+size+'px "Helvetica Neue", Arial, sans-serif';
+    ctx.fillText(text,x,y);
+  }
+  ctx.save();
+  ctx.fillStyle=tokens['color.tint'];ctx.beginPath();
+  ctx.roundRect(column(index)-55,0,110,179,13);ctx.fill();
+  times.forEach((hour,k)=>label(hour,column(k),13,k===index?ink:sub,15,'center',k===index));
+  // The last beat spans just the excess. A one-dot margin gets enough
+  // time to register, while larger margins resolve in consecutive steps.
+  const split=.76-.035*Math.max(0,peak.units-second.units-1);
+  for(const [row,day] of nights.entries()){
+    const y=44+row*38;
+    label(day,1,y,day===peak.day?ink:sub,15,'left',day===peak.day);
+    for(const cell of cells){
+      if(cell.day!==day)continue;
+      const {column:k,value,units}=cell,x=column(k);
+      const color=colors[Number(value>=150)+Number(value>=200)+Number(value>=250)];
+      for(let j=0;j<15;j++){
+        const cx=x-42+Math.floor(j/3)*pitch,cy=y+(1-j%3)*pitch;
+        if(j>=units){
+          dot(cx,cy,1.96,k===index?'#dcc7b9':tokens['color.border']);
+          continue;
+        }
+        const lead=cell===peak&&j>=second.units;
+        const start=lead?split+(j-second.units)*(.84-split)/Math.max(1,units-second.units-1):
+          j*(split-.15)/Math.max(1,second.units-1);
+        const u=k===index?Math.max(0,Math.min(1,(t-start)/.16)):1;
+        // Emphasize one matched quantity on each night simultaneously.
+        // The smaller resting dots are always distinct from vacant sites.
+        const rise=1-(1-u)**3;
+        const lift=Math.sin(Math.PI*u);
+        ctx.globalAlpha=.55+.45*rise;
+        dot(cx,cy+.74*(1-rise),3.6+1.08*rise+.64*lift,lead?ink:color);
+        ctx.globalAlpha=1;
+      }
+      label(value,x+46,y,ink,cell===peak?18:15,'right',cell===peak);
+    }
+  }
+  const gap=peak.value-second.value;
+  for(let k=0;k<colors.length;k++)dot(6+k*11,195,4.6,colors[k]);
+  label('1 dot ≈ 20 arrivals',50,195,sub,14,'left');
+  const margin=gap?'+'+gap+' over '+second.day:'Tied for first';
+  label(margin,397,195,ink,14,'right',true);
+  dot(385-ctx.measureText(margin).width,195,4.65,ink);
   ctx.restore();
 }
 
@@ -2426,8 +2638,8 @@ function exportShows(rows){
   document.addEventListener('visibilitychange',wake);
 })();
 
-// One shared pair, three questions. Every mark keeps its final position.
-// A short wave of light follows only the surplus on the larger side.
+// The final values and every occupied position are visible immediately.
+// Matched counts settle together. Only the larger crowd extends past them.
 (()=>{
   const root=$('#compare'),find=sel=>root.querySelector(sel);
   const picks=[find('#pair-a'),find('#pair-b')];
@@ -2445,14 +2657,16 @@ function exportShows(rows){
     find('#pair-bins').append(row);
     return row;
   });
+  bins[4].insertAdjacentHTML('beforebegin','<div class="pair-zero">Showtime</div>');
   // The two shapes are fixed across all twelve performances. The number
   // of positions is independent of the largest value in the selected pair.
   const seats=Array.from({length:20},(_,row)=>{
     const n=29+2*row,r=(n+4)/2;
     return Array.from({length:n},(_,i)=>{
       const a=2*(i+.5+Math.floor(i*5/n))/(n+4)-1;
-      return [31.5+r*Math.sin(a),r*Math.cos(a)-8];
-    });
+      const dx=Math.sin(a),dy=Math.cos(a);
+      return {x:31.5+r*dx,y:r*dy-8,dx,dy,angle:Math.abs(a),row};
+    }).sort((a,b)=>a.angle-b.angle);
   }).flat();
   const ring=[40,33,27].flatMap((n,lane)=>Array.from({length:n},(_,i)=>{
     const angle=(i+.5)/n,r=11.8-1.9*lane;
@@ -2467,34 +2681,65 @@ function exportShows(rows){
       ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
     };
   }
-  const light=(t,f)=>Math.max(0,1-Math.abs(t-f*.78-.22)/.22);
-  function fill(draw,x,y,i,count,other,step,t,dark=false){
-    const extra=i>=other&&i<count;
-    const pulse=extra?light(t,(i-other)/Math.max(1,count-other-1)):0;
-    const color=i>=count?(dark?col.dim:col.quiet):extra?(pulse>.55?col.glow:col.accent):(dark?col.paper:col.ink);
-    draw(x,y,step*(i>=count?.244:.405+pulse*.073),color);
+  const clamp=n=>Math.max(0,Math.min(1,n));
+  const ease=n=>{const p=clamp(n);return p*p*(3-2*p)};
+  // A reserved position is already legible before it takes its place.
+  // One short lift along the local axis, then a spring into the final seat.
+  function arrive(draw,x,y,dx,dy,age,extra){
+    const p=clamp(age/430),drop=ease(p/.61),land=ease((p-.61)/.39);
+    const lift=.24*Math.sin(Math.PI*drop);
+    // Leave the neighboring positions clear even at maximum lift.
+    const radius=.32+.131*drop-.046*land-.65*lift;
+    const color=p===0?(extra?'#f68757':'#858882'):extra?(p<.62?col.glow:col.accent):col.ink;
+    draw(x-dx*lift,y-dy*lift,radius,color);
   }
   const charts=[
-    {el:find('.pair-house'),draw(t,[a,b]){
-      const draw=art(this.el.querySelector('canvas'),63);
+    {el:find('.pair-house'),plot:find('.pair-house .pair-art'),duration:3200,draw(ms,[a,b]){
+      const draw=art(this.plot.querySelector('canvas'),63);
       const max=Math.max(a.arrived,b.arrived),min=Math.min(a.arrived,b.arrived);
-      seats.forEach(([x,y],i)=>fill(draw,x,y,i,max,min,1,t));
-    }},
-    {el:find('.pair-rate'),draw(t,pair){
-      const totals=pair.map(show=>Math.round(rate(show)));
-      this.el.querySelectorAll('canvas').forEach((canvas,k)=>{
-        const draw=art(canvas,26);
-        ring.forEach(({x,y},i)=>fill(draw,x,y,i,totals[k],totals[1-k],1.82,t,true));
+      const last=seats[min-1].row;
+      seats.forEach(({x,y,dx,dy,row,angle},i)=>{
+        if(i>=max)return draw(x,y,.20,col.quiet);
+        const extra=i>=min;
+        // Read the smaller audience from the front row to the back.
+        // Then let the additional seats fan out over the same aisles.
+        const delay=extra
+          ? 1560+1100*(i-min)/Math.max(1,max-min-1)
+          : 900*row/Math.max(1,last)+210*angle;
+        arrive(draw,x,y,dx,dy,ms-delay,extra);
       });
     }},
-    {el:find('.pair-times'),draw(t,pair){
+    {el:find('.pair-rate'),plot:find('.pair-rate .pair-art'),duration:1910,draw(ms,pair){
+      const totals=pair.map(show=>Math.round(rate(show)));
+      this.plot.querySelectorAll('canvas').forEach((canvas,k)=>{
+        const draw=art(canvas,26);
+        ring.forEach(({x,y},i)=>{
+          const count=totals[k],other=totals[1-k];
+          const extra=i>=other&&i<count;
+          const f=(i-other)/Math.max(1,count-other-1);
+          const pulse=extra?Math.max(0,1-Math.abs(ms/1150-f*.78-.22)/.22):0;
+          const color=i>=count?col.dim:extra?(pulse>.55?col.glow:col.accent):col.paper;
+          draw(x,y,1.82*(i>=count?.244:.405+pulse*.073),color);
+        });
+      });
+    }},
+    {el:find('.pair-times'),plot:find('.pair-mirror'),duration:3600,draw(ms,pair){
       bins.forEach((row,j)=>{
         const totals=pair.map(show=>Math.round(show.intervals[j]/5));
+        const common=Math.min(...totals),extraCount=Math.abs(totals[0]-totals[1]);
+        const peak=row.hasAttribute('data-peak');
         row.querySelectorAll('canvas').forEach((canvas,k)=>{
           const draw=art(canvas,15);
           for(let i=0;i<60;i++){
-            const col=Math.floor(i/4);
-            fill(draw,(k?col:14-col)+.5,3.5-i%4,i,totals[k],totals[1-k],1,t-.067*j);
+            const column=Math.floor(i/4),x=(k?column:14-column)+.5,y=3.5-i%4;
+            if(i>=totals[k]){draw(x,y,.194,col.quiet);continue}
+            // Equal positions leave the middle together in each time
+            // window. Read the unmatched ends, saving the largest for last.
+            const extra=i>=common;
+            const delay=extra
+              ? (peak?2570:1550+105*j)+(peak?550:230)*(i-common)/Math.max(1,extraCount-1)
+              : 195*j+34*column+14*(i%4);
+            arrive(draw,x,y,k?1:-1,0,ms-delay,extra);
           }
         });
       });
@@ -2502,16 +2747,23 @@ function exportShows(rows){
   ];
   let pair,frame=0;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function arm(scene){
+    scene.start=null;scene.done=false;
+    // The chart can enter by a sliver at the fold. Paint immediately,
+    // but wait for enough of it to be visible to tell the story.
+    if(!root.hidden)scene.draw(reduced.matches?scene.duration:0,pair);
+    scene.done=reduced.matches&&!root.hidden;
+  }
   function step(now){
     frame=0;
     if(root.hidden||document.hidden)return;
     let more=false;
     for(const scene of charts){
-      if(!scene.visible||scene.done)continue;
+      if(scene.done||(!scene.visible&&!reduced.matches))continue;
       scene.start??=now;
-      const t=reduced.matches?2:(now-scene.start)/1150;
-      scene.draw(t,pair);
-      if(t>=1.66)scene.done=true;
+      const ms=reduced.matches?scene.duration:Math.min(scene.duration,now-scene.start);
+      scene.draw(ms,pair);
+      if(ms===scene.duration)scene.done=true;
       else more=true;
     }
     if(more)wake();
@@ -2519,12 +2771,19 @@ function exportShows(rows){
   function wake(){if(!frame&&!root.hidden&&!document.hidden)frame=requestAnimationFrame(step)}
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){
-      const scene=charts.find(c=>c.el===entry.target);
-      scene.visible=entry.isIntersecting;
+      const scene=charts.find(c=>c.plot===entry.target);
+      scene.visible=entry.intersectionRatio>=.4;
     }
     wake();
-  });
-  charts.forEach(scene=>observer.observe(scene.el));
+  },{threshold:[0,.4]});
+  charts.forEach(scene=>observer.observe(scene.plot));
+  new MutationObserver(()=>{
+    if(!root.hidden){
+      arm(charts[0]);arm(charts[2]);
+      if(!charts[1].done)arm(charts[1]);
+      wake();
+    }
+  }).observe(root,{attributes:true,attributeFilter:['hidden']});
   reduced.addEventListener('change',wake);
   document.addEventListener('visibilitychange',wake);
   function lead(id,diff,unit,detail){
@@ -2544,6 +2803,10 @@ function exportShows(rows){
     const count=a.arrived-b.arrived,points=rate(a)-rate(b);
     const winner=diff=>diff===0?'Both shows':label(diff>0?a:b);
     lead('count',Math.abs(count),count?'more check-ins':'difference in check-ins',winner(count));
+    const low=Math.min(a.arrived,b.arrived),high=Math.max(a.arrived,b.arrived);
+    find('.pair-sum').innerHTML=count
+      ? '<span>'+low+'</span> + <span>'+Math.abs(count)+' extra</span> = '+high
+      : low+' at each show';
     lead('turnout',Math.abs(points).toFixed(1),points?'percentage points higher':'percentage point gap',winner(points));
     for(const [k,scene] of charts.slice(0,2).entries()){
       const values=scene.el.querySelector('.pair-values');
@@ -2566,9 +2829,11 @@ function exportShows(rows){
       row.firstChild.textContent=a.intervals[i];
       row.lastChild.textContent=b.intervals[i];
       row.toggleAttribute('data-peak',i===peak);
+      row.firstChild.toggleAttribute('data-lead',gaps[i]>0);
+      row.lastChild.toggleAttribute('data-lead',gaps[i]<0);
     });
     find('.pair-live').textContent=(count?winner(count)+' led by '+Math.abs(count)+' check-ins. ':'Both shows had '+a.arrived+' check-ins. ')+winner(points)+' led by '+Math.abs(points).toFixed(1)+' percentage points of turnout.';
-    charts.forEach(scene=>{scene.start=null;scene.done=false});
+    charts.forEach(arm);
     wake();
   }
   picks.forEach((select,k)=>{
@@ -2609,16 +2874,16 @@ function exportShows(rows){
       orders:maxBy(shows,s=>s.orders)};
   });
   const cards=[
+    ['area','Booking pace','Area','shows',true],
+    ['heatmap','Final 15 minutes','Heatmap','shows'],
     ['line','Daily bookings','Line','shows',true],
     ['bar','Check-ins by night','Bar','shows'],
     ['map','Solar output by site','Map','solar'],
-    ['area','Tickets booked to date','Area','shows'],
     ['scatter','Tickets vs. check-ins','Scatter','shows'],
     ['crosstab','Turnout by show','Crosstab','shows'],
+    ['bubble','Order size and volume','Bubble','shows',true],
     ['pie','Share of visits','Pie','traffic'],
-    ['treemap','Traffic by source','Treemap','traffic'],
-    ['heatmap','Final 15 minutes','Heatmap','shows'],
-    ['bubble','Order size and volume','Bubble','shows',true]
+    ['treemap','Traffic by source','Treemap','traffic']
   ];
   function describe({type,source}){
     const {index:i,choices,values}=sources[source];
@@ -2636,9 +2901,9 @@ function exportShows(rows){
       case 'line':case 'area':{
         const line=type==='line';
         return {stat:line?[daily[peak],'tickets on '+dates[peak],'Peak day · Four '+time+' shows']:
-          [fmt(total),'tickets booked','Four '+time+' shows · Through Dec 14'],
+          [fmt(total),'tickets across four '+time+' shows','Drag or tap to change the date'],
           note:(line?'Follow the 32 daily counts from left to right. Orange marks the busiest booking day.':
-            'Each column adds that day’s bookings to the running total. Each whole dot represents about 200 tickets.')+' All four '+time+' shows combined.',
+            'The top dot shows the exact total by the end of each day. Orange shows bookings after the chosen date. Drag, tap or use the arrow keys to move the date. Escape returns to Dec 7.')+' All four '+time+' shows combined.',
           head:['Booking day','Daily','To date'],rows:dates.map((date,k)=>[date,daily[k],fmt(cumulative[k])])};
       }
       case 'bar':return {stat:[busy.arrived,'check-ins · '+busy.day+' at '+time,'Busiest night · One dot ≈ 10 people'],
@@ -2651,7 +2916,7 @@ function exportShows(rows){
         note:'Each cell divides check-ins by eligible tickets. A full row of ten dots means 100%. The tinted column follows the chosen showtime.',
         head:['Show','In','Eligible','Turnout'],rows:venueShows.map(s=>[s.day+' '+s.time,s.arrived,s.eligible,rate(s).toFixed(1)+'%'])};
       case 'heatmap':return {stat:[rush.intervals[3],'arrivals · '+rush.day+' at '+time,'Busiest final 15 minutes at '+time],
-        note:'First scans in the 15 minutes before each show. Follow the selected column to its busiest window. Darker cells mean more arrivals.',
+        note:'First scans in the 15 minutes before each show. Each dot is about 20 arrivals. Darker orange means busier. Black dots mark the lead over the next busiest night at the selected hour.',
         head:['Night',...times],rows:nights.map(day=>[day,...venueShows.filter(s=>s.day===day).map(s=>s.intervals[3])])};
       case 'bubble':return {stat:[orders.orders,'orders · '+orders.day+' at '+time,'Area = orders · Height = tickets per order'],
         note:'Bubble area shows order volume, with roughly four orders per dot. Height shows average tickets per order. Orange marks the night with the most orders.',
@@ -2659,13 +2924,15 @@ function exportShows(rows){
     }
   }
 
-  // The chart is complete at t=0. A passing highlight traces the reading
-  // order without inventing intermediate counts or changing the scales.
+  // Show the complete dataset from the first frame. Each card keeps the same
+  // scale across showtimes and settles to its reduced-motion rendering.
   function render(card,t){
     const {type,source,ctx,night}=card,index=sources[source].index;
     ctx.setTransform(3,0,0,3,0,0);ctx.clearRect(0,0,400,208);
     if(source!=='shows')return atlasArt(type,ctx,t,index);
-    const {shows,daily,cumulative,peak,busy,orders,rush,time}=series[index];
+    if(type==='area')return card.pace.draw(t);
+    if(type==='heatmap')return drawArrivalHeat(ctx,t,index,venueShows);
+    const {shows,daily,peak,busy,orders,time}=series[index];
     const trace=tokens[night?'night.grid':'chart.grid'],sub=tokens[night?'night.sub':'color.sub'];
     const fg=night?tokens['night.ink']:ink,glow=tokens['chart.highlight'];
     function dot(x,y,r,color){
@@ -2680,36 +2947,26 @@ function exportShows(rows){
     function lattice(left,top,dx,dy,w,h){
       for(let x=0;x<w;x++)for(let y=0;y<h;y++)dot(left+x*dx,top+y*dy,1.45,trace);
     }
-    if(type==='line'||type==='area'){
-      const line=type==='line',values=line?daily:cumulative,top=line?300:3000;
+    if(type==='line'){
+      const values=daily,top=300;
       const x=k=>43+k*11.2,y=value=>171-150*value/top;
       for(const v of [0,top/2,top])label(fmt(v),34,y(v),sub,'right',13);
       for(const k of [0,10,20,31])label(dates[k],x(k),195,sub,k===0?'left':k===31?'right':'center',13);
-      if(line){
-        lattice(43,21,11.2,10,32,16);
-        values.forEach((v,k)=>{
-          if(!k)return;
-          const x0=x(k-1),y0=y(values[k-1]),dx=x(k)-x0,dy=y(v)-y0;
-          const steps=Math.round(Math.hypot(dx,dy)/5.2);
-          for(let j=1;j<steps;j++){
-            const u=j/steps;
-            dot(x0+dx*u,y0+dy*u,1.65,light((k-1+u)/31)>.45?glow:sub);
-          }
-        });
-        values.forEach((v,k)=>{
-          const pulse=light(k/31);
-          dot(x(k),y(v),(k===peak?6.1:4.4)+pulse, k===peak?orange:pulse>.38?glow:fg);
-          if(k===peak)label(v,x(k)+(k<2?13:0),y(v)-16,fg,k<2?'left':'center',14,true);
-        });
-      }else{
-        values.forEach((v,k)=>{
-          const n=Math.round(v/200);
-          for(let j=0;j<15;j++){
-            const pulse=light(k/31);
-            dot(x(k),166-j*10,j<n?4.22+pulse*.45:1.45,j>=n?trace:pulse>.45?glow:j===n-1?ink:orange);
-          }
-        });
-      }
+      lattice(43,21,11.2,10,32,16);
+      values.forEach((v,k)=>{
+        if(!k)return;
+        const x0=x(k-1),y0=y(values[k-1]),dx=x(k)-x0,dy=y(v)-y0;
+        const steps=Math.round(Math.hypot(dx,dy)/5.2);
+        for(let j=1;j<steps;j++){
+          const u=j/steps;
+          dot(x0+dx*u,y0+dy*u,1.65,light((k-1+u)/31)>.45?glow:sub);
+        }
+      });
+      values.forEach((v,k)=>{
+        const pulse=light(k/31);
+        dot(x(k),y(v),(k===peak?6.1:4.4)+pulse, k===peak?orange:pulse>.38?glow:fg);
+        if(k===peak)label(v,x(k)+(k<2?13:0),y(v)-16,fg,k<2?'left':'center',14,true);
+      });
     }else if(type==='bar'){
       const base=Math.round(Math.min(...shows.map(s=>s.arrived))/10);
       shows.forEach((s,k)=>{
@@ -2740,30 +2997,6 @@ function exportShows(rows){
         dot(x,y,sel?8:5.9,'white');dot(x,y,sel?6.7+pulse:4.7,sel?pulse>.4?glow:orange:'#687674');
         if(s===busy)dot(x,y,2.4,ink);
       }
-    }else if(type==='heatmap'){
-      const colors=['#ffdac1','#ff995f','#dc480e','#782306'];
-      times.forEach((hour,k)=>label(hour,104+116*k,12,k===index?ink:sub,'center',14,k===index));
-      nights.forEach((day,n)=>{
-        const y=42+n*38;
-        label(day,1,y,sub,'left',14);
-        times.forEach((hour,k)=>{
-          const s=venueShows.find(s=>s.day===day&&s.time===hour);
-          const v=s.intervals[3],x=104+k*116;
-          const color=colors[Number(v>=150)+Number(v>=200)+Number(v>=250)];
-          for(let j=0;j<24;j++){
-            const pulse=k===index?light((n+j%8/8)/4):0;
-            dot(x-49+j%8*8.5,y+(Math.floor(j/8)-1)*8.5,3.52+pulse*.58,color);
-          }
-          label(v,x+51,y,fg,'right',14,s===rush);
-          if(k===index){
-            const cursor=light(n/3);
-            if(s===rush||cursor>0)for(let j=0;j<8;j++)dot(x+23+4*j,y+11,s===rush?1.55:1.5*cursor,orange);
-          }
-        });
-      });
-      ['<150','150–199','200–249','250+'].forEach((v,k)=>{
-        dot(12+k*103,194,5.6,colors[k]);label(v,24+k*103,194,sub,'left',13);
-      });
     }else if(type==='bubble'){
       const y=v=>105-(v-4)*146;
       label('Tickets per order',38,11,sub,'left',13);
@@ -2819,7 +3052,9 @@ function exportShows(rows){
     choose(card.group,index);
     card.reading.innerHTML='<strong>'+stat[0]+'</strong><span>'+stat[1]+'<small>'+stat[2]+'</small></span>';
     if(card.type==='crosstab')cross(card);
+    card.pace?.sync();
     card.start=null;card.done=false;
+    if(card.duration&&card.visible&&!card.ready)render(card,1);
   }
   const views=cards.map(([type,title,kind,source,night])=>{
     const el=document.createElement('article');
@@ -2835,6 +3070,14 @@ function exportShows(rows){
     $('#atlas-grid').append(el);
     const group=el.querySelector('.cp-segments'),plot=el.querySelector('.atlas-plot');
     const card={type,source,night,group,plot,reading:el.querySelector('.atlas-stat'),ctx:plot.querySelector('canvas')?.getContext('2d')};
+    if(type==='area'){
+      card.pace=bookingPace(card.ctx.canvas,dates,()=>series[sources.shows.index]);
+      card.ctx.canvas.addEventListener('pace-select',()=>{
+        card.done=true;render(card,1);
+      });
+      card.duration=3600;
+    }
+    if(type==='heatmap')card.duration=3400;
     wire(group,k=>{
       if(sources[source].index===k)return;
       sources[source].index=k;
@@ -2858,9 +3101,9 @@ function exportShows(rows){
     frame=0;
     if(document.hidden||$('#charts').hidden)return;
     for(const card of views){
-      if(!card.visible||card.done)continue;
+      if(!card.ready||card.done)continue;
       card.start??=now;
-      const t=motionPref.matches?1:Math.min(1,(now-card.start)/1350);
+      const t=motionPref.matches?1:Math.min(1,(now-card.start)/(card.duration||1350));
       if(card.ctx)render(card,t);
       else if(!motionPref.matches){
         card.plot.querySelectorAll('td[data-spot] svg').forEach((row,k)=>{
@@ -2874,9 +3117,26 @@ function exportShows(rows){
     }
   }
   const observer=new IntersectionObserver(entries=>{
-    for(const entry of entries)views.find(c=>c.plot===entry.target).visible=entry.isIntersecting;
+    for(const entry of entries){
+      const card=views.find(c=>c.plot===entry.target);
+      card.visible=entry.isIntersecting;
+      card.ready=card.visible&&(!card.duration||entry.intersectionRatio>=.38);
+      if(card.duration&&card.visible&&!card.ready&&!card.done){
+        // A sliver at the fold deserves a complete still. Reserve the entrance
+        // until the reader can see it. Scrolling away ends an active study.
+        render(card,1);
+        if(card.start!==null)card.done=true;
+      }
+    }
     wake();
-  });
+  },{threshold:[0,.38]});
+  const chartsPanel=$('#charts');
+  new MutationObserver(()=>{
+    if(!chartsPanel.hidden)return;
+    for(const card of views)if(card.duration){
+      card.start=null;card.done=false;card.ready=false;
+    }
+  }).observe(chartsPanel,{attributes:true,attributeFilter:['hidden']});
   for(const card of views)observer.observe(card.plot);
   motionPref.addEventListener('change',()=>{
     if(motionPref.matches)for(const animation of $('#atlas-grid').getAnimations({subtree:true}))animation.cancel();

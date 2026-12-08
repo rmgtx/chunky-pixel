@@ -26,6 +26,12 @@
 #compare .pair-values span{line-height:1.2}
 #compare .pair-note{margin-top:18px;border-top:1px solid var(--cp-color-line);padding-top:13px;text-wrap:pretty}
 #compare .pair-rate .pair-note{border-color:var(--cp-night-line)}
+#compare .pair-key{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+#compare .pair-sum{color:var(--cp-color-ink);white-space:nowrap}
+#compare .pair-sum span{font-weight:var(--cp-type-medium)}
+#compare .pair-sum span+span{color:var(--cp-color-link-hover)}
+#compare .pair-sum span:before{content:"";display:inline-block;width:.56em;height:.56em;margin-right:.28em;border-radius:50%;background:var(--cp-color-ink);vertical-align:.05em}
+#compare .pair-sum span+span:before{background:var(--cp-color-accent)}
 #compare .pair-times{display:grid;align-items:center;grid-template-columns:minmax(198px,.85fr) minmax(0,2fr);gap:5%}
 #compare .pair-times .pair-lead{font-size:var(--cp-type-label);margin-top:16px}
 #pair-where{margin-top:13px;font-size:var(--cp-type-notes);text-wrap:pretty}
@@ -40,6 +46,10 @@
 #compare .pair-bin strong:last-child{text-align:right}
 #compare .pair-bin canvas{max-width:192px}
 #compare .pair-bin canvas:first-of-type{justify-self:end}
+#compare .pair-zero{display:flex;align-items:center;gap:12px;font-size:var(--cp-type-legend);color:var(--cp-color-sub);margin:2px 0}
+#compare .pair-zero:before,#compare .pair-zero:after{content:"";flex:1;height:1px;background:var(--cp-color-line)}
+#compare .pair-bin [data-lead]{color:var(--cp-color-link-hover)}
+#compare .pair-bin[data-peak] [data-lead]{font-weight:var(--cp-type-emphasis)}
 #compare .pair-bin[data-peak] span{color:var(--cp-color-ink);font-weight:var(--cp-type-emphasis)}
 @container(max-width:410px){
  #compare .pair-note,#compare .pair-lead small,#compare .pair-values span{font-size:var(--cp-type-legend)}

@@ -23,16 +23,16 @@
       orders:maxBy(shows,s=>s.orders)};
   });
   const cards=[
+    ['area','Booking pace','Area','shows',true],
+    ['heatmap','Final 15 minutes','Heatmap','shows'],
     ['line','Daily bookings','Line','shows',true],
     ['bar','Check-ins by night','Bar','shows'],
     ['map','Solar output by site','Map','solar'],
-    ['area','Tickets booked to date','Area','shows'],
     ['scatter','Tickets vs. check-ins','Scatter','shows'],
     ['crosstab','Turnout by show','Crosstab','shows'],
+    ['bubble','Order size and volume','Bubble','shows',true],
     ['pie','Share of visits','Pie','traffic'],
-    ['treemap','Traffic by source','Treemap','traffic'],
-    ['heatmap','Final 15 minutes','Heatmap','shows'],
-    ['bubble','Order size and volume','Bubble','shows',true]
+    ['treemap','Traffic by source','Treemap','traffic']
   ];
   function describe({type,source}){
     const {index:i,choices,values}=sources[source];
@@ -50,9 +50,9 @@
       case 'line':case 'area':{
         const line=type==='line';
         return {stat:line?[daily[peak],'tickets on '+dates[peak],'Peak day · Four '+time+' shows']:
-          [fmt(total),'tickets booked','Four '+time+' shows · Through Dec 14'],
+          [fmt(total),'tickets across four '+time+' shows','Drag or tap to change the date'],
           note:(line?'Follow the 32 daily counts from left to right. Orange marks the busiest booking day.':
-            'Each column adds that day’s bookings to the running total. Each whole dot represents about 200 tickets.')+' All four '+time+' shows combined.',
+            'The top dot shows the exact total by the end of each day. Orange shows bookings after the chosen date. Drag, tap or use the arrow keys to move the date. Escape returns to Dec 7.')+' All four '+time+' shows combined.',
           head:['Booking day','Daily','To date'],rows:dates.map((date,k)=>[date,daily[k],fmt(cumulative[k])])};
       }
       case 'bar':return {stat:[busy.arrived,'check-ins · '+busy.day+' at '+time,'Busiest night · One dot ≈ 10 people'],
@@ -65,7 +65,7 @@
         note:'Each cell divides check-ins by eligible tickets. A full row of ten dots means 100%. The tinted column follows the chosen showtime.',
         head:['Show','In','Eligible','Turnout'],rows:venueShows.map(s=>[s.day+' '+s.time,s.arrived,s.eligible,rate(s).toFixed(1)+'%'])};
       case 'heatmap':return {stat:[rush.intervals[3],'arrivals · '+rush.day+' at '+time,'Busiest final 15 minutes at '+time],
-        note:'First scans in the 15 minutes before each show. Follow the selected column to its busiest window. Darker cells mean more arrivals.',
+        note:'First scans in the 15 minutes before each show. Each dot is about 20 arrivals. Darker orange means busier. Black dots mark the lead over the next busiest night at the selected hour.',
         head:['Night',...times],rows:nights.map(day=>[day,...venueShows.filter(s=>s.day===day).map(s=>s.intervals[3])])};
       case 'bubble':return {stat:[orders.orders,'orders · '+orders.day+' at '+time,'Area = orders · Height = tickets per order'],
         note:'Bubble area shows order volume, with roughly four orders per dot. Height shows average tickets per order. Orange marks the night with the most orders.',
@@ -73,13 +73,15 @@
     }
   }
 
-  // The chart is complete at t=0. A passing highlight traces the reading
-  // order without inventing intermediate counts or changing the scales.
+  // Show the complete dataset from the first frame. Each card keeps the same
+  // scale across showtimes and settles to its reduced-motion rendering.
   function render(card,t){
     const {type,source,ctx,night}=card,index=sources[source].index;
     ctx.setTransform(3,0,0,3,0,0);ctx.clearRect(0,0,400,208);
     if(source!=='shows')return atlasArt(type,ctx,t,index);
-    const {shows,daily,cumulative,peak,busy,orders,rush,time}=series[index];
+    if(type==='area')return card.pace.draw(t);
+    if(type==='heatmap')return drawArrivalHeat(ctx,t,index,venueShows);
+    const {shows,daily,peak,busy,orders,time}=series[index];
     const trace=tokens[night?'night.grid':'chart.grid'],sub=tokens[night?'night.sub':'color.sub'];
     const fg=night?tokens['night.ink']:ink,glow=tokens['chart.highlight'];
     function dot(x,y,r,color){
@@ -94,36 +96,26 @@
     function lattice(left,top,dx,dy,w,h){
       for(let x=0;x<w;x++)for(let y=0;y<h;y++)dot(left+x*dx,top+y*dy,1.45,trace);
     }
-    if(type==='line'||type==='area'){
-      const line=type==='line',values=line?daily:cumulative,top=line?300:3000;
+    if(type==='line'){
+      const values=daily,top=300;
       const x=k=>43+k*11.2,y=value=>171-150*value/top;
       for(const v of [0,top/2,top])label(fmt(v),34,y(v),sub,'right',13);
       for(const k of [0,10,20,31])label(dates[k],x(k),195,sub,k===0?'left':k===31?'right':'center',13);
-      if(line){
-        lattice(43,21,11.2,10,32,16);
-        values.forEach((v,k)=>{
-          if(!k)return;
-          const x0=x(k-1),y0=y(values[k-1]),dx=x(k)-x0,dy=y(v)-y0;
-          const steps=Math.round(Math.hypot(dx,dy)/5.2);
-          for(let j=1;j<steps;j++){
-            const u=j/steps;
-            dot(x0+dx*u,y0+dy*u,1.65,light((k-1+u)/31)>.45?glow:sub);
-          }
-        });
-        values.forEach((v,k)=>{
-          const pulse=light(k/31);
-          dot(x(k),y(v),(k===peak?6.1:4.4)+pulse, k===peak?orange:pulse>.38?glow:fg);
-          if(k===peak)label(v,x(k)+(k<2?13:0),y(v)-16,fg,k<2?'left':'center',14,true);
-        });
-      }else{
-        values.forEach((v,k)=>{
-          const n=Math.round(v/200);
-          for(let j=0;j<15;j++){
-            const pulse=light(k/31);
-            dot(x(k),166-j*10,j<n?4.22+pulse*.45:1.45,j>=n?trace:pulse>.45?glow:j===n-1?ink:orange);
-          }
-        });
-      }
+      lattice(43,21,11.2,10,32,16);
+      values.forEach((v,k)=>{
+        if(!k)return;
+        const x0=x(k-1),y0=y(values[k-1]),dx=x(k)-x0,dy=y(v)-y0;
+        const steps=Math.round(Math.hypot(dx,dy)/5.2);
+        for(let j=1;j<steps;j++){
+          const u=j/steps;
+          dot(x0+dx*u,y0+dy*u,1.65,light((k-1+u)/31)>.45?glow:sub);
+        }
+      });
+      values.forEach((v,k)=>{
+        const pulse=light(k/31);
+        dot(x(k),y(v),(k===peak?6.1:4.4)+pulse, k===peak?orange:pulse>.38?glow:fg);
+        if(k===peak)label(v,x(k)+(k<2?13:0),y(v)-16,fg,k<2?'left':'center',14,true);
+      });
     }else if(type==='bar'){
       const base=Math.round(Math.min(...shows.map(s=>s.arrived))/10);
       shows.forEach((s,k)=>{
@@ -154,30 +146,6 @@
         dot(x,y,sel?8:5.9,'white');dot(x,y,sel?6.7+pulse:4.7,sel?pulse>.4?glow:orange:'#687674');
         if(s===busy)dot(x,y,2.4,ink);
       }
-    }else if(type==='heatmap'){
-      const colors=['#ffdac1','#ff995f','#dc480e','#782306'];
-      times.forEach((hour,k)=>label(hour,104+116*k,12,k===index?ink:sub,'center',14,k===index));
-      nights.forEach((day,n)=>{
-        const y=42+n*38;
-        label(day,1,y,sub,'left',14);
-        times.forEach((hour,k)=>{
-          const s=venueShows.find(s=>s.day===day&&s.time===hour);
-          const v=s.intervals[3],x=104+k*116;
-          const color=colors[Number(v>=150)+Number(v>=200)+Number(v>=250)];
-          for(let j=0;j<24;j++){
-            const pulse=k===index?light((n+j%8/8)/4):0;
-            dot(x-49+j%8*8.5,y+(Math.floor(j/8)-1)*8.5,3.52+pulse*.58,color);
-          }
-          label(v,x+51,y,fg,'right',14,s===rush);
-          if(k===index){
-            const cursor=light(n/3);
-            if(s===rush||cursor>0)for(let j=0;j<8;j++)dot(x+23+4*j,y+11,s===rush?1.55:1.5*cursor,orange);
-          }
-        });
-      });
-      ['<150','150–199','200–249','250+'].forEach((v,k)=>{
-        dot(12+k*103,194,5.6,colors[k]);label(v,24+k*103,194,sub,'left',13);
-      });
     }else if(type==='bubble'){
       const y=v=>105-(v-4)*146;
       label('Tickets per order',38,11,sub,'left',13);
@@ -233,7 +201,9 @@
     choose(card.group,index);
     card.reading.innerHTML='<strong>'+stat[0]+'</strong><span>'+stat[1]+'<small>'+stat[2]+'</small></span>';
     if(card.type==='crosstab')cross(card);
+    card.pace?.sync();
     card.start=null;card.done=false;
+    if(card.duration&&card.visible&&!card.ready)render(card,1);
   }
   const views=cards.map(([type,title,kind,source,night])=>{
     const el=document.createElement('article');
@@ -249,6 +219,14 @@
     $('#atlas-grid').append(el);
     const group=el.querySelector('.cp-segments'),plot=el.querySelector('.atlas-plot');
     const card={type,source,night,group,plot,reading:el.querySelector('.atlas-stat'),ctx:plot.querySelector('canvas')?.getContext('2d')};
+    if(type==='area'){
+      card.pace=bookingPace(card.ctx.canvas,dates,()=>series[sources.shows.index]);
+      card.ctx.canvas.addEventListener('pace-select',()=>{
+        card.done=true;render(card,1);
+      });
+      card.duration=3600;
+    }
+    if(type==='heatmap')card.duration=3400;
     wire(group,k=>{
       if(sources[source].index===k)return;
       sources[source].index=k;
@@ -272,9 +250,9 @@
     frame=0;
     if(document.hidden||$('#charts').hidden)return;
     for(const card of views){
-      if(!card.visible||card.done)continue;
+      if(!card.ready||card.done)continue;
       card.start??=now;
-      const t=motionPref.matches?1:Math.min(1,(now-card.start)/1350);
+      const t=motionPref.matches?1:Math.min(1,(now-card.start)/(card.duration||1350));
       if(card.ctx)render(card,t);
       else if(!motionPref.matches){
         card.plot.querySelectorAll('td[data-spot] svg').forEach((row,k)=>{
@@ -288,9 +266,26 @@
     }
   }
   const observer=new IntersectionObserver(entries=>{
-    for(const entry of entries)views.find(c=>c.plot===entry.target).visible=entry.isIntersecting;
+    for(const entry of entries){
+      const card=views.find(c=>c.plot===entry.target);
+      card.visible=entry.isIntersecting;
+      card.ready=card.visible&&(!card.duration||entry.intersectionRatio>=.38);
+      if(card.duration&&card.visible&&!card.ready&&!card.done){
+        // A sliver at the fold deserves a complete still. Reserve the entrance
+        // until the reader can see it. Scrolling away ends an active study.
+        render(card,1);
+        if(card.start!==null)card.done=true;
+      }
+    }
     wake();
-  });
+  },{threshold:[0,.38]});
+  const chartsPanel=$('#charts');
+  new MutationObserver(()=>{
+    if(!chartsPanel.hidden)return;
+    for(const card of views)if(card.duration){
+      card.start=null;card.done=false;card.ready=false;
+    }
+  }).observe(chartsPanel,{attributes:true,attributeFilter:['hidden']});
   for(const card of views)observer.observe(card.plot);
   motionPref.addEventListener('change',()=>{
     if(motionPref.matches)for(const animation of $('#atlas-grid').getAnimations({subtree:true}))animation.cancel();
