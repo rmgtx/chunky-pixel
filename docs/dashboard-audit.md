@@ -39,6 +39,13 @@ The [Controls study](../examples/foundations/index.html#controls) links night an
 
 The [navigation tests](../tests/navigation.mjs) and [gate tests](../tests/inspection.mjs) cover desktop, phone, keyboard and touch. These remain working examples. A future shared component should preserve the host's units, denominator and source coverage. The next connected check is to verify export scope, refresh failures and stale timestamps against the actual feed.
 
-## Where pixels earn their place
+## Third pass · loading, empty results, recovery and freshness
 
-Use a small state change in an action icon when it confirms a real outcome. Keep dense tables and neighboring buttons still. A selected row may change a single marker while the chart shows the result. Suppress movement for reduced motion, preserve the final shape and label, and give touch and keyboard the same outcome as a pointer.
+[Open Data states](../examples/foundations/index.html#states) or see the [motion preview](../examples/foundations/states.gif). The four examples use independent fictional feeds. See [the state rules](foundations.md#data-states) for interpretation and [browser checks](../tests/states.mjs) for acceptance cases.
+
+- **Loading.** Switch nights during a scan. The new request starts with zero received reports. Old results cannot fill in the new night.
+- **Empty.** The group-size filter yields zero matching orders. All orders restores 75 tickets. In the venue show map, verified zero also has zero filled dots. Missing attendance keeps an unavailable reading.
+- **Recovery.** Retry retains 248 orders and the verified time. Only a successful response updates the count to 251. The Dashboard panel also lets you simulate a failed refresh, an unchanged result and a retry.
+- **Freshness.** Advance the demo clock or refresh. The 15-minute boundary is inclusive. The next step marks the snapshot stale. Check that the old timestamp survives while a request is pending.
+
+CTAs and selections now use plain labels or conventional line icons. Pixel marks remain in the visualizations. The connected product still needs validation of its actual update cadence, error paths and export scope before adopting these examples.

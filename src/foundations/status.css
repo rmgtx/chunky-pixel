@@ -12,25 +12,10 @@
 #sync-demo .sync-actions {display:flex;align-items:flex-end;gap:var(--cp-space-8);flex-wrap:wrap}
 #sync-demo .sync-picker {min-width:0}
 #sync-demo .sync-picker>label {display:block;margin-bottom:var(--cp-space-6)}
-#sync-demo #sync-run {min-width:142px}
-#sync-demo .sync-dots {
-  display:grid;grid-template-columns:repeat(5,4px);grid-template-rows:repeat(5,4px);
-  gap:1px;place-items:center;flex:none;
-}
-#sync-demo .sync-dots i {width:4px;height:4px;background:currentColor;border-radius:50%;opacity:.32;transform:scale(.4)}
-#sync-demo .sync-dots i.filled {opacity:1;transform:scale(1)}
-#sync-demo[data-state=pending] .sync-dots i.filled {color:var(--cp-chart-highlight)}
+#sync-demo #sync-run {min-width:110px}
 #sync-demo #sync-result {grid-column:1/-1;border-top:1px solid var(--cp-color-line);padding-top:var(--cp-space-14)}
 #sync-demo[data-state=updated] #sync-result {color:var(--cp-color-positive)}
 #sync-demo[data-state=failure] #sync-result {color:var(--cp-color-invalid)}
-@media (prefers-reduced-motion:no-preference) {
-  #sync-demo .sync-dots i {transition:transform var(--cp-motion-feedback) var(--cp-motion-ease),opacity var(--cp-motion-feedback)}
-  #sync-demo[data-state=pending] .sync-dots i.incoming {animation:cp-sync-in 420ms var(--cp-motion-ease) var(--delay) 2}
-  @keyframes cp-sync-in {
-    0%,100% {transform:scale(.4);opacity:.32}
-    35%,58% {transform:scale(1);opacity:1}
-  }
-}
 @media (max-width:960px) {
   #sync-demo {grid-template-columns:1fr auto}
   #sync-demo .sync-actions {grid-column:1/-1}
@@ -40,5 +25,5 @@
   #sync-demo .sync-actions {gap:var(--cp-space-12)}
   #sync-demo .sync-picker {flex:1 1 170px}
   #sync-demo .sync-picker .cp-select {width:100%}
-  #sync-demo #sync-run {flex:1 1 142px;min-width:0}
+  #sync-demo #sync-run {flex:1 1 110px;min-width:0}
 }

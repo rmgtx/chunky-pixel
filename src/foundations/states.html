@@ -1,0 +1,50 @@
+<section id="states" aria-label="Data states" hidden>
+  <article id="load-study" aria-labelledby="loading-heading">
+    <div class="state-head">
+      <h2 class="cp-section" id="loading-heading">Loading</h2>
+      <div class="cp-segments cp-compact" role="group" id="report-night" aria-label="Report night">
+        <button aria-pressed="true">Friday</button><button aria-pressed="false">Saturday</button>
+      </div>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="state-result" role="status" aria-atomic="true">
+      <strong></strong><p></p>
+    </div>
+  </article>
+  <article id="empty-study" aria-labelledby="empty-heading">
+    <div class="state-head">
+      <h2 class="cp-section" id="empty-heading">Empty results</h2>
+      <div class="cp-segments cp-compact" role="group" id="party-size" aria-label="Order size">
+        <button aria-pressed="true">10+ tickets</button><button aria-pressed="false">All orders</button>
+      </div>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="state-result" role="status" aria-atomic="true">
+      <strong></strong><p></p>
+    </div>
+  </article>
+  <article id="retry-study" aria-labelledby="recovery-heading">
+    <div class="state-head">
+      <h2 class="cp-section" id="recovery-heading">Error recovery</h2>
+      <button class="cp-button cp-primary" id="retry-feed" type="button">Retry</button>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="state-result" role="status" aria-atomic="true">
+      <strong></strong><p></p>
+    </div>
+  </article>
+  <article id="age-study" aria-labelledby="age-heading">
+    <div class="state-head">
+      <h2 class="cp-section" id="age-heading">Data freshness</h2>
+      <div class="age-actions">
+        <button class="cp-button cp-ghost" id="advance-clock" type="button" aria-label="Advance example clock by five minutes">+5 min</button>
+        <button class="cp-button" id="refresh-feed" type="button">Refresh</button>
+      </div>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="state-result" role="status" aria-atomic="true">
+      <strong></strong><p></p>
+    </div>
+  </article>
+  <p class="state-key cp-caption">Fictional box office · Four independent examples. The clock advances in five-minute steps. A reading goes stale after 15 minutes.</p>
+</section>

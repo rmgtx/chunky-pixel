@@ -12,14 +12,14 @@ function emit(file,body){
 const js=assemble(cards);
 const iconNames=new Script(read('src/lucide.js')+'\nObject.keys(iconPaths)').runInNewContext();
 emit('dist/chunky.css',css);
-emit('dist/index.js',js+'\nexport { catalog as stories, mountStory, readStory, trackSelection, enhancePicker, icon, mountPixelAction };\n');
+emit('dist/index.js',js+'\nexport { catalog as stories, mountStory, readStory, trackSelection, enhancePicker, icon };\n');
 emit('examples/gallery/index.html',page(js,read('src/gallery/shell.html'),read('src/gallery/gallery.js')));
 emit('examples/starter/index.html',page(js,read('src/starter.html'),read('src/starter.js')));
 const lab=file=>read('src/foundations/'+file);
-const parts=['pickers','buttons','dashboard','inspection','status'];
+const parts=['pickers','buttons','dashboard','inspection','status','states'];
 let foundationShell=lab('shell.html');
 for(const part of parts)foundationShell=foundationShell.replace('<!-- '+part+' -->',()=>lab(part+'.html'));
-const labCss=['style','buttons','dashboard','inspection','status'].map(name=>lab(name+'.css')).join('\n');
+const labCss=['style','buttons','dashboard','inspection','status','states'].map(name=>lab(name+'.css')).join('\n');
 const demos=['demo',...parts].map(name=>lab(name+'.js')).join('\n');
 emit('examples/foundations/index.html',page(
   ['const tokens='+JSON.stringify(t)+';',controls].join('\n'),
@@ -43,10 +43,6 @@ export interface Story {
 }
 export type IconName = ${iconNames.map(k=>JSON.stringify(k)).join(' | ')};
 export function icon(name: IconName, size?: 16|18|20): string;
-export function mountPixelAction(button: HTMLButtonElement, kind: 'bookmark'|'copy'|'download'): {
-  setState(state: 'idle'|'pending'|'success'|'error'): void;
-  destroy(): void;
-};
 export function enhancePicker(select: HTMLSelectElement): () => void;
 export function trackSelection(group: HTMLElement): () => void;
 export const stories: readonly Story[];

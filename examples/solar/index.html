@@ -71,8 +71,7 @@ canvas{width:100%;height:auto;aspect-ratio:1;display:block}
 .row:active:before{background:var(--grid)}
 .row .name{display:flex;align-items:center;gap:9px;color:var(--muted)}
 .row[aria-pressed=true] .name{color:var(--ink);font-weight:var(--cp-type-medium)}
-.row .name:before{content:"";width:8px;height:8px;border-radius:50%;background:transparent;flex:none}
-.row[aria-pressed=true] .name:before{background:var(--accent);box-shadow:0 0 0 3px var(--cp-color-tint)}
+.row[aria-pressed=true]:before{background:var(--cp-color-tint);opacity:1}
 .row svg{width:100%;overflow:visible}
 .row .amt{text-align:right;font-weight:var(--cp-type-medium);white-space:nowrap}
 .amt small{font-size:var(--cp-type-legend);color:var(--muted)}
@@ -126,7 +125,7 @@ footer{flex-wrap:wrap;row-gap:4px}
  @keyframes notes-enter{from{opacity:0;translate:0 7px}}
 }
 @media(forced-colors:active){
- .row[aria-pressed=true] .name:before{background:Highlight;forced-color-adjust:none}
+ .row[aria-pressed=true]{outline:2px solid Highlight}
  .current{text-decoration-color:currentColor}
 }
 .title .picker .cp-picker{background:transparent;color:var(--ink);border:0;box-shadow:none;font:inherit;font-weight:var(--cp-type-medium);letter-spacing:inherit;padding:0;gap:8px}

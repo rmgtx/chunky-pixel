@@ -2,7 +2,7 @@
 body{margin:0;background:var(--cp-color-page);color:var(--cp-color-ink);font:var(--cp-type-body)/var(--cp-type-body-leading) var(--cp-type-family);letter-spacing:calc(var(--cp-type-body-tracking)*1em);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 main{width:min(93vw,var(--cp-layout-max-width));margin:0 auto 56px}
 h1,h2,p{margin:0}strong{font-weight:var(--cp-type-medium)}
-svg:where(:not(#logo,#pointer,.graph,.cp-glyph,.cp-pixel-mark)){width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex:none}
+svg:where(:not(#logo,#pointer,.graph,.cp-glyph)){width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex:none}
 [hidden]{display:none!important}
 header,.brand,nav,a,.mast,.flex,.row,.stage-label,.stage-label>span,.base,.sample,.stepper,.typebook label,.timing,.measure{display:flex;align-items:center}
 header,.mast,.flex,.row,.stage-label,.base,.timing,.measure {justify-content:space-between;gap:12px}
@@ -13,7 +13,7 @@ nav a svg{width:16px;height:16px;transition:translate var(--cp-motion-feedback) 
 a:hover{color:var(--cp-color-link-hover)}a:hover svg{translate:2px -2px}
 a:focus-visible,.swatch:focus-visible{outline:var(--cp-control-outline) solid var(--cp-color-focus);outline-offset:3px}
 .mast{margin:32px 0 24px;flex-wrap:wrap}
-#sections{background:var(--cp-color-line)}
+#sections{background:var(--cp-color-line);overflow:clip}
 article,dialog{background:var(--cp-color-paper);border-radius:var(--cp-card-radius);box-shadow:var(--cp-card-shadow);padding:28px;min-width:0}
 .lab{display:grid;grid-template-columns:1.48fr 1fr;padding:14px;gap:18px}
 .stage{position:relative;display:grid;place-items:center;min-height:354px;border-radius:16px;background-color:color-mix(in srgb,var(--cp-color-page) 60%,white);overflow:hidden;isolation:isolate}

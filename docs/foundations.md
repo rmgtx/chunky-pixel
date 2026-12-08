@@ -38,52 +38,32 @@ Use the system sans stack. Keep the negative tracking of display type out of pro
 - **Pending and unavailable.** Use native `disabled` for unavailable buttons. For ongoing work, set `aria-busy="true"`, prevent repeat activation in code and show a specific label such as “Exporting…”. Preserve width and announce the result. Attribute-only disabled links still need activation blocked.
 - **Validation.** Keep an explicit label. Set `aria-invalid="true"` and refer to corrective text with `aria-describedby`. Keep what the user entered. A positive or invalid color always has a text equivalent.
 
-## Lucide and Bookmark actions
+## Control artwork
 
-![Save, copy and export in the Controls playground](../examples/foundations/buttons.gif)
+Keep CTAs, dropdown triggers, options and segmented choices free of pixel artwork. Use clear labels, steady widths, a visible focus outline and a restrained background for the active choice. An ordinary Lucide glyph can help identify a familiar utility. Use `icon('sort', 16)` in a table, `icon('download')` beside a label or `icon('audience', 20)` in navigation. Keep the native 2-unit stroke and 24-unit viewBox. [Icon decisions](icon-review.md) explain how to refresh the offline set.
 
-Start with the space for the symbol. In a dense table use `icon('sort', 16)`. For an ordinary action use `icon('download')` at 18 px. For labeled navigation use `icon('audience', 20)`. Keep the 24-unit viewBox and 2-unit stroke. The SVG is decorative. Label the button with visible text or an accessible name. In React, use the equivalent named Lucide imports. Leave the picker and its calendar, clock and chevron intact.
+The [working toolbar](../src/foundations/buttons.js) operates on the selected shows. Saved views last until reload. A denied clipboard write opens a manual copy dialog. A CSV acknowledgment confirms preparation only. Reserve a stable space for each text response.
 
-For a larger action, reserve a 32 px field in a 56 px button. Keep the target and label in place. Hover and keyboard focus fill a familiar outline, press compresses the field, and confirmation replaces the silhouette with a check. Under reduced motion the field changes directly to the result. Each of the 49 positions stays visible. Small status cues such as sync can use a simpler 5 × 5 field alongside text.
+## Data states
 
-| Action | Intent | Confirmation | Reset |
-| --- | --- | --- | --- |
-| Bookmark | Fill the ribbon from the top | The view is stored and can be recalled | Select again to remove |
-| Copy | Fill the front sheet from left to right | Clipboard write resolves | Return to Copy after a short acknowledgment |
-| Download | Set the arrow into its tray | CSV prepared and handed to the browser | Return to Export without claiming the file was saved |
+[Try the four examples](../examples/foundations/index.html#states) · [Motion preview](../examples/foundations/states.gif) · [Source](../src/foundations/states.js)
 
-The [working buttons](../src/foundations/buttons.js) use the filters in [Controls](../examples/foundations/index.html#controls). Saved views live on the page until reload. Denied clipboard access opens a manual copy dialog. The check only appears after a successful write.
+Use the smallest scene that answers a question. Put the exact state, scope and action in text. A canvas remains decorative. Keep an illustrated chart readable while someone inspects its measurements. The data marks can sit inside a keyboard-accessible chart target. Use a plain surface or outline for selection.
 
-```js
-import { icon, mountPixelAction } from './dist/index.js'
+| Question | Picture and timing | Text and interaction |
+| --- | --- | --- |
+| How much has arrived? | A scanner crosses a ticket for each pending report. A punched position appears only on receipt. | Count confirmed reports. Changing nights cancels the previous request. Show turnout after all three arrive. Use indeterminate language when there is no known total. |
+| Did this filter match anything? | Keep 120 seat positions. A short wave reveals the empty house. Clearing the group-size filter fills 75 positions. | State why the result is empty and offer All orders. A missing feed cannot establish zero matches. |
+| Can I trust the previous count? | The drawbridge stays open after failure. Retry lowers both sides. Only a confirmed response joins the deck and sends a packet across. | Retain the last successful count and time. Block duplicate retries. Commit the count and time together. |
+| How old is the reading? | The hands show example time. Each lit minute mark spans one minute since verification, up to an hour. A successful refresh clears the elapsed arc. | Show both timestamps. In this example the reading is current through 15 minutes. Choose the real threshold from the feed's update schedule. |
 
-exportButton.insertAdjacentHTML('afterbegin', icon('download'))
-const mark = mountPixelAction(saveButton, 'bookmark')
-async function save() {
-  if (saveButton.hasAttribute('aria-busy')) return
-  saveButton.setAttribute('aria-busy', 'true')
-  mark.setState('pending')
-  try {
-    await storeView()
-    mark.setState('success')
-    label.textContent = 'Saved'
-    status.textContent = 'View saved'
-  } catch {
-    mark.setState('error')
-    status.textContent = 'Could not save this view. Try again.'
-  } finally {
-    saveButton.removeAttribute('aria-busy')
-  }
-}
-```
-
-Use separate buttons for the two treatments. Bind the handler in the host, reserve space for the longest label and provide a live status element. Use `idle` to restore the outline. For a toggle, expose the last confirmed state with `aria-pressed` and a stable name. If removal fails, keep the check and explain why. Call `mark.destroy()` when unmounting.
+These are separate fictional feeds. Their timers simulate reports. In a product, drive transitions from requests and verified timestamps. Never synthesize progress, replace a failed reading with zero or treat an attempted refresh as verification. Stop drawing offscreen. Reduced motion goes directly to each meaningful pose while the same status text and controls remain available.
 
 ## Dropdowns
 
 [Preview the open performance picker](../examples/foundations/picker.png) or try it in [Controls](../examples/foundations/index.html#controls).
 
-Use `enhancePicker` from [the module](../dist/index.js) with a flat single-select list. The native field remains the form value and change-event source. Leave multi-selects and grouped options native. A picker can show a calendar or clock, a choice label, and a short right-aligned fact. Keep counts out of the value itself.
+Use `enhancePicker` from [the module](../dist/index.js) with a flat single-select list. If you load raw browser scripts, load `src/lucide.js` and `src/icons.js` before `src/picker.js`. The native field remains the form value and change-event source. Leave multi-selects and grouped options native. A picker can show a calendar or clock, a choice label, and a short right-aligned fact. Keep counts out of the value itself.
 
 ```html
 <label for="night">Show night</label>
@@ -102,7 +82,7 @@ Use `enhancePicker` from [the module](../dist/index.js) with a flat single-selec
 </script>
 ```
 
-- A raised menu shows the committed choice in rust with a dot check. A separate marker identifies the candidate. Arrow keys, Home, End and typing move the candidate. Enter or Space commits. Escape, Tab and outside clicks dismiss without changing the value.
+- A raised menu shows the committed choice in rust with a Lucide check. A quiet background identifies the keyboard candidate. Arrow keys, Home, End and typing move the candidate. Enter or Space commits. Escape, Tab and outside clicks dismiss without changing the value.
 - The menu opens above the trigger when space below is short. The trigger retains keyboard focus. Keep dates and counts legible at narrow widths. The [React adapter](../examples/venue/src/studio/Picker.tsx) handles mount, state changes and cleanup.
 - When a parent filter changes, remove unavailable choices, reset to a valid scope and recalculate the visible numerator and denominator together. The [interactive dashboard](../examples/foundations/index.html#dashboard) exports only visible rows in their displayed order. Its refresh example uses a separate simulated feed.
 

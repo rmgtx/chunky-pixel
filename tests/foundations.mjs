@@ -14,15 +14,17 @@ try {
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w,p.url()+' overflow');
   };
   await open('foundations');
-  const action=name=>p.locator('[data-pixel='+name+']');
+  // Small utilities may use Lucide strokes. Pixel fields belong in the artwork.
+  const checkChoices=async()=>{
+    const choices=p.locator('.cp-picker,.cp-option,.cp-segments button');
+    assert.equal(await choices.locator('.cp-matrix,.cp-pixel-mark,.sync-dots').count(),0);
+    assert.ok(await choices.evaluateAll(els=>els.every(el=>el.querySelectorAll('circle, i').length<5)));
+  };
+  await checkChoices();
+  assert.equal(await p.locator('#filter-actions button *, #sync-run *').count(),0);
+  assert.equal(await p.innerText('#filter-scope'),'All nights · 6 shows');
+  const action=name=>p.locator('#filter-actions [data-action='+name+']');
   const bookmark=action('bookmark'),copy=action('copy');
-  for(const button of await p.locator('[data-pixel]').all()){
-    assert.equal(await button.locator('circle').count(),49);
-    await button.hover();
-    await p.waitForFunction(name=>getComputedStyle(document.querySelector('[data-pixel="'+name+'"] .cp-fill')).opacity==='1',
-      await button.getAttribute('data-pixel'));
-    assert.equal(await button.getAttribute('data-cp-action'),'idle');
-  }
   for(const size of [16,18,20]){
     const glyph=p.locator('#glyphs svg[width="'+size+'"]').first();
     assert.equal((await glyph.boundingBox()).width,size);
@@ -39,11 +41,12 @@ try {
   await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('denied'))}}));
   await copy.click();
   await p.locator('#source[open]').waitFor();
-  assert.equal(await copy.getAttribute('data-cp-action'),'error');
+  assert.equal(await copy.innerText(),'Copy summary');
   await p.keyboard.press('Escape');
   await p.evaluate(()=>navigator.clipboard.writeText=value=>new Promise(resolve=>{window.summary=value;window.complete=resolve}));
   await copy.press('Enter');
-  assert.equal(await copy.getAttribute('data-cp-action'),'pending');
+  assert.equal(await copy.getAttribute('aria-busy'),'true');
+  assert.equal(await copy.innerText(),'Copying…');
   await p.evaluate(()=>window.complete());
   assert.equal(await copy.innerText(),'Copied');
   assert.match(await p.evaluate(()=>window.summary),/515 of 656/);
@@ -57,8 +60,10 @@ try {
   assert.equal(await p.inputValue('#study-night'),'1');
   await slot.click();
   assert.equal(await p.getByRole('option').count(),4);
+  await checkChoices();
   await p.getByRole('option',{name:/Sat · 6 PM/}).click();
   assert.equal(await p.innerText('.filter-report strong'),'96.7%');
+  assert.equal(await p.innerText('#filter-scope'),'Sat · 6 PM · 1 show');
   assert.equal(await copy.innerText(),'Copy summary');
   const [selectedCSV]=await Promise.all([p.waitForEvent('download'),action('download').click()]);
   const {readFile}=await import('node:fs/promises');
@@ -74,9 +79,12 @@ try {
   await night.press('Home');
   await night.press('Enter');
   assert.equal(await bookmark.innerText(),'Save view');
+  assert.equal(await p.locator('#saved-views button *').count(),0);
   await p.locator('#saved-views button').click();
+  assert.equal(await p.locator('#saved-views button').getAttribute('aria-current'),'true');
   assert.equal(await bookmark.innerText(),'Saved');
   assert.equal(await p.innerText('.filter-report strong'),'96.7%');
+  assert.equal(await p.innerText('#filter-scope'),'Sat · 6 PM · 1 show');
   await bookmark.click();
   assert.ok(await p.locator('#saved-views').isHidden());
   await p.click('[data-panel=dashboard]');
@@ -98,12 +106,16 @@ try {
   await p.getByRole('option',{name:'Connection failure'}).click();
   const timestamp=await p.innerText('#sync-time');
   await p.click('#sync-run');
+  await p.waitForSelector('#sync-demo[data-state=pending]');
+  assert.equal(await p.innerText('#sync-run'),'Checking…');
   await p.waitForSelector('#sync-demo[data-state=failure]');
+  assert.equal(await p.innerText('#sync-run'),'Retry');
   assert.equal(await p.innerText('#sync-time'),timestamp);
   assert.equal(await p.innerText('#sync-count'),'248');
   await p.click('#sync-run');
   await p.waitForSelector('#sync-demo[data-state=updated]');
   assert.equal(await p.innerText('#sync-count'),'251');
+  assert.equal(await p.innerText('#sync-run'),'Refresh');
   await p.click('[data-panel=controls]');
   await p.waitForSelector("#variant[data-cp-track]");
   await p.evaluate(()=>new Promise(requestAnimationFrame));
@@ -145,11 +157,13 @@ try {
       await p.keyboard.press('Escape');
     }
   }
-  await p.locator('[data-pixel=bookmark]').press('Enter');
-  assert.equal(await p.locator('[data-pixel=bookmark]').innerText(),'Saved');
-  assert.equal(await bookmark.locator('.cp-tick').first().evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
+  assert.ok(await p.locator('#filter-actions button').evaluateAll(els=>els.every(el=>el.scrollWidth<=el.clientWidth+1)));
+  await bookmark.press('Enter');
+  assert.equal(await bookmark.innerText(),'Saved');
+  assert.equal(await bookmark.evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
   await open('solar');
   await p.locator('.picker .cp-picker').click();
+  await checkChoices();
   await p.getByRole('option',{name:'Kyoto'}).click();
   assert.equal(await p.innerText('.picker .cp-picker-text'),'Kyoto');
   await p.locator('.modes button').first().press('ArrowRight');
@@ -160,6 +174,7 @@ try {
   await dates.waitFor();
   assert.ok(await dates.locator('.cp-picker-text').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
   await dates.click();
+  await checkChoices();
   await p.getByRole('option').last().click();
   assert.ok((await dates.innerText()).includes('14'));
   await dates.press('Enter');await dates.press('Home');await dates.press('Enter');

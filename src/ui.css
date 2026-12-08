@@ -84,26 +84,3 @@
   .cp-switch {appearance:auto}
   .cp-switch:before,.cp-switch:after {display:none}
 }
-
-/* A stationary target and a continuous 7 × 7 field. Only the ink responds. */
-.cp-button[data-cp-action] {min-block-size:56px;gap:12px;border-radius:16px;padding-inline:18px;translate:none}
-.cp-pixel-mark {display:block;width:32px;height:32px;pointer-events:none;fill:var(--cp-color-accent);stroke:none}
-.cp-pixel-mark circle {transform-origin:center;transform-box:fill-box;scale:.32;opacity:.3}
-.cp-pixel-mark .cp-line {scale:1;opacity:1}
-[data-cp-action=success] .cp-pixel-mark circle {scale:.32;opacity:.28;fill:var(--cp-color-positive)}
-[data-cp-action=success].cp-primary .cp-pixel-mark circle {fill:var(--cp-chart-highlight)}
-[data-cp-action=success] .cp-pixel-mark .cp-tick {scale:1;opacity:1}
-@media (prefers-reduced-motion:no-preference) {
-  .cp-pixel-mark {transition:scale var(--cp-motion-feedback) var(--cp-motion-ease)}
-  .cp-pixel-mark circle {transition:scale 190ms var(--cp-motion-ease),opacity 190ms,fill 190ms}
-  [data-cp-action=success] .cp-pixel-mark circle {transition-duration:260ms;transition-delay:var(--confirm)}
-  [data-cp-action]:active:not(:disabled,[aria-disabled=true]) .cp-pixel-mark {scale:1 .89;transition-duration:var(--cp-motion-press)}
-  :is([data-cp-action=idle],[data-cp-action=error]):focus-visible:not(:disabled,[aria-disabled=true]) .cp-fill,
-  [data-cp-action=pending] .cp-fill {scale:1;opacity:1;transition-delay:var(--intent)}
-}
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  :is([data-cp-action=idle],[data-cp-action=error]):hover:not(:disabled,[aria-disabled=true]) .cp-fill {scale:1;opacity:1;transition-delay:var(--intent)}
-}
-@media (forced-colors:active) {
-  .cp-pixel-mark,.cp-button[data-cp-action] .cp-pixel-mark circle {fill:ButtonText}
-}

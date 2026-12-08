@@ -3,15 +3,8 @@ select[hidden]+.cp-picker{display:inline-flex}
 .cp-button.cp-picker{padding-inline:var(--cp-space-14);gap:10px;justify-content:flex-start;min-width:0;text-align:start;white-space:nowrap}
 .cp-picker .cp-picker-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .cp-button.cp-picker[aria-expanded=true]{background:var(--cp-color-paper);box-shadow:0 0 0 2px var(--cp-color-ink);border-color:transparent;translate:none}
-.cp-matrix{display:grid;flex:none;grid-template-columns:repeat(7,1fr);width:20px;height:20px;align-items:center;justify-items:center;pointer-events:none}
-.cp-matrix i{display:block;width:80%;aspect-ratio:1;border-radius:100%;background:currentColor;opacity:0}
-.cp-matrix i.on{opacity:1}
-.cp-calendar .on:nth-child(n+36):nth-child(-n+40),.cp-clock i.on:nth-child(25),.cp-clock i.on:nth-child(26){color:var(--cp-color-accent)}
-.cp-picker .cp-down{grid-template-columns:repeat(5,1fr);width:16px;height:10px;margin-inline-start:auto}
-.cp-down i.on{width:88%;transition:translate var(--cp-motion-select) var(--cp-motion-ease),color var(--cp-motion-feedback)}
-.cp-picker[aria-expanded=true] .cp-down i.on:nth-child(-n+5){translate:0 6.6px}
-.cp-picker[aria-expanded=true] .cp-down i.on:nth-child(n+11){translate:0 -6.6px}
-.cp-picker[aria-expanded=true] .cp-down i.on{color:var(--cp-color-focus)}
+.cp-picker .cp-down{margin-inline-start:auto}
+.cp-picker[aria-expanded=true] .cp-down{rotate:180deg}
 .cp-options[hidden],.cp-option[hidden]{display:none}
 .cp-options {
   box-sizing:border-box;position:fixed;inset:auto;margin:0;z-index:1000;
@@ -28,21 +21,12 @@ select[hidden]+.cp-picker{display:inline-flex}
 .cp-option[data-active]{background:var(--cp-color-page)}
 .cp-option[aria-selected=true]{background:var(--cp-color-tint);color:var(--cp-color-focus)}
 .cp-option[aria-selected=true] .cp-option-meta{color:inherit}
-.cp-option .cp-check{width:18px;height:16px}
-.cp-option:not([aria-selected=true]) .cp-check i.on{opacity:0}
-.cp-option[data-active]:not([aria-selected=true]) .cp-check i:nth-child(25){opacity:1;scale:2.4;color:var(--cp-color-ink)}
+.cp-option:not([aria-selected=true]) .cp-check{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
+  .cp-picker .cp-down{transition:rotate var(--cp-motion-feedback) var(--cp-motion-ease)}
   .cp-options{animation:cp-open var(--cp-motion-feedback) var(--cp-motion-ease);transform-origin:top left}
   .cp-options[data-side=up]{transform-origin:bottom left}
   @keyframes cp-open{from{opacity:0;transform:scale(.98)}}
-  .cp-option[aria-selected=true] .cp-check i.on{animation:cp-ink var(--cp-motion-select) var(--cp-motion-ease) backwards}
-  .cp-option[aria-selected=true] .cp-check i.on:nth-child(-n+21){animation-delay:65ms}
-  @keyframes cp-ink{from{opacity:0;scale:.35}}
   .cp-option{transition:background-color var(--cp-motion-press)}
 }
-@media(prefers-reduced-motion:reduce){.cp-down i.on{transition:none}}
-@media(forced-colors:active){.cp-option[data-active]{outline:2px solid Highlight;outline-offset:-2px}.cp-option[aria-selected=true]{text-decoration:underline}.cp-matrix i{forced-color-adjust:none}}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- .cp-picker:enabled:hover[aria-expanded=false] .cp-down i.on{translate:0 1.5px;color:var(--cp-color-focus)}
- .cp-picker:enabled:hover[aria-expanded=false] .cp-down i.on:nth-child(n+11){translate:0 2.5px}
-}
+@media(forced-colors:active){.cp-option[data-active]{outline:2px solid Highlight;outline-offset:-2px}.cp-option[aria-selected=true]{text-decoration:underline}}

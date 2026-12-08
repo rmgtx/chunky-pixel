@@ -1002,6 +1002,9 @@ const iconPaths={
   "download": "<path d=\"M12 15V3\"></path><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><path d=\"m7 10 5 5 5-5\"></path>",
   "close": "<path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path>",
   "sort": "<path d=\"m21 16-4 4-4-4\"></path><path d=\"M17 20V4\"></path><path d=\"m3 8 4-4 4 4\"></path><path d=\"M7 4v16\"></path>",
+  "calendar": "<path d=\"M8 2v3\"></path><path d=\"M16 2v3\"></path><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><path d=\"M3 9h18\"></path>",
+  "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 6v6l4 2\"></path>",
+  "down": "<path d=\"m6 9 6 6 6-6\"></path>",
   "ascending": "<path d=\"m5 12 7-7 7 7\"></path><path d=\"M12 19V5\"></path>",
   "descending": "<path d=\"M12 5v14\"></path><path d=\"m19 12-7 7-7-7\"></path>",
   "overview": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"></rect>",
@@ -1023,45 +1026,6 @@ function placeIcons(root){
   for(const slot of root.querySelectorAll('[data-cp-glyph]')){
     slot.outerHTML=icon(slot.dataset.cpGlyph,Number(slot.dataset.size||18));
   }
-}
-
-// The application owns the operation, label and accessible state. The field
-// acknowledges its result without guessing from a click or running a timer.
-const actionShapes={
-  bookmark:['.#####.','.#+++#.','.#+++#.','.#+++#.','.#+#+#.','.##.##.','.#...#.'],
-  copy:['#####..','#...#..','#.#####','#.#+++#','###+++#','..#+++#','..#####'],
-  download:['...#...','...#...','.#+#+#.','..###..','...#...','#+++++#','#######']
-};
-const actionCheck=['......#','.....##','....##.','#..##..','####...','.##....','.......'];
-function mountPixelAction(button,kind){
-  if(!Object.hasOwn(actionShapes,kind))throw new RangeError('Unknown pixel action');
-  if(button.querySelector('.cp-pixel-mark'))throw new Error('Pixel action already mounted');
-  const field=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  field.setAttribute('viewBox','0 0 32 32');
-  field.setAttribute('class','cp-pixel-mark');
-  field.setAttribute('aria-hidden','true');
-  field.setAttribute('focusable','false');
-  actionShapes[kind].forEach((line,y)=>[...line].forEach((cell,x)=>{
-    const dot=document.createElementNS(field.namespaceURI,'circle');
-    dot.setAttribute('cx',String(2.35+x*4.55));
-    dot.setAttribute('cy',String(2.35+y*4.55));
-    dot.setAttribute('r','1.95');
-    if(cell==='#')dot.classList.add('cp-line');
-    if(cell==='+')dot.classList.add('cp-fill');
-    if(actionCheck[y][x]==='#')dot.classList.add('cp-tick');
-    dot.style.setProperty('--intent',(kind==='copy'?x:y)*27+'ms');
-    dot.style.setProperty('--confirm',x*29+'ms');
-    field.append(dot);
-  }));
-  button.prepend(field);
-  button.dataset.cpAction='idle';
-  return {
-    setState(state){
-      if(!['idle','pending','success','error'].includes(state))throw new RangeError('Unknown action state');
-      if(field.parentNode===button)button.dataset.cpAction=state;
-    },
-    destroy(){if(field.parentNode===button){field.remove();delete button.dataset.cpAction}}
-  };
 }
 
 // Optional sliding surface for a single-choice group. Native buttons own interaction.
@@ -1136,23 +1100,19 @@ function enhancePicker(select){
   trigger.setAttribute('aria-haspopup','listbox');
   trigger.setAttribute('aria-expanded','false');
   trigger.setAttribute('aria-controls',id);
-  const pattern={
-    calendar:['.#...#.','#######','#.....#','#######','#.....#','#.##..#','#######'],
-    clock:['..###..','.#...#.','#..#..#','#..##.#','#.....#','.#...#.','..###..'],
-    check:['......#','.....##','....##.','#..##..','####...','.##....'],
-    down:['#...#','.#.#.','..#..']
-  };
-  function glyph(kind){
-    const grid=pattern[kind],widget=make('span','cp-matrix cp-'+kind);
-    widget.setAttribute('aria-hidden','true');
-    for(const row of grid)for(const p of row)widget.append(make('i',p==='#'?'on':''));
-    return widget;
+  function glyph(kind,size=16){
+    const template=document.createElement('template');
+    template.innerHTML=icon(kind,size);
+    const mark=template.content.firstElementChild;
+    mark.classList.add('cp-'+kind);
+    return mark;
   }
+  const check=glyph('check');
   const label=make('span','cp-picker-text');
   const labels=Array.from(select.labels||[]).filter(el=>el.htmlFor);
   trigger.id=id+'-button';
   for(const l of labels)l.htmlFor=trigger.id;
-  if(['calendar','clock'].includes(select.dataset.icon))trigger.append(glyph(select.dataset.icon));
+  if(['calendar','clock'].includes(select.dataset.icon))trigger.append(glyph(select.dataset.icon,trigger.classList.contains('cp-compact')?16:18));
   trigger.append(label,glyph('down'));
   const panel=make('div','cp-options');
   panel.id=id;panel.setAttribute('role','listbox');panel.hidden=true;
@@ -1178,7 +1138,7 @@ function enhancePicker(select){
       row.setAttribute('aria-selected',String(i===select.selectedIndex));
       if(o.disabled)row.setAttribute('aria-disabled','true');
       row.hidden=o.hidden;
-      row.append(glyph('check'),make('span','cp-option-main',o.label));
+      row.append(check.cloneNode(true),make('span','cp-option-main',o.label));
       if(o.dataset.meta)row.append(make('span','cp-option-meta',o.dataset.meta));
       return row;
     });
@@ -1244,11 +1204,6 @@ function enhancePicker(select){
     select.selectedIndex=i;
     sync();
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      const cells=trigger.querySelectorAll('.cp-matrix:not(.cp-down) i.on');
-      for(const [index,cell] of cells.entries()){
-        cell.animate([{color:'var(--cp-color-accent)',scale:1.13},{color:'currentColor',scale:1}],
-          {duration:240,delay:index*8,easing:'ease-out'});
-      }
       label.animate([{opacity:.42,translate:'0 2px'},{opacity:1,translate:'0 0'}],{duration:160,easing:'ease-out'});
     }
     select.dispatchEvent(new Event('input',{bubbles:true}));
@@ -1445,4 +1400,4 @@ function mountStory(host,id,options={}){
   }};
 }
 
-export { catalog as stories, mountStory, readStory, trackSelection, enhancePicker, icon, mountPixelAction };
+export { catalog as stories, mountStory, readStory, trackSelection, enhancePicker, icon };

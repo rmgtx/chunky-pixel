@@ -283,43 +283,13 @@
   .cp-switch {appearance:auto}
   .cp-switch:before,.cp-switch:after {display:none}
 }
-
-/* A stationary target and a continuous 7 × 7 field. Only the ink responds. */
-.cp-button[data-cp-action] {min-block-size:56px;gap:12px;border-radius:16px;padding-inline:18px;translate:none}
-.cp-pixel-mark {display:block;width:32px;height:32px;pointer-events:none;fill:var(--cp-color-accent);stroke:none}
-.cp-pixel-mark circle {transform-origin:center;transform-box:fill-box;scale:.32;opacity:.3}
-.cp-pixel-mark .cp-line {scale:1;opacity:1}
-[data-cp-action=success] .cp-pixel-mark circle {scale:.32;opacity:.28;fill:var(--cp-color-positive)}
-[data-cp-action=success].cp-primary .cp-pixel-mark circle {fill:var(--cp-chart-highlight)}
-[data-cp-action=success] .cp-pixel-mark .cp-tick {scale:1;opacity:1}
-@media (prefers-reduced-motion:no-preference) {
-  .cp-pixel-mark {transition:scale var(--cp-motion-feedback) var(--cp-motion-ease)}
-  .cp-pixel-mark circle {transition:scale 190ms var(--cp-motion-ease),opacity 190ms,fill 190ms}
-  [data-cp-action=success] .cp-pixel-mark circle {transition-duration:260ms;transition-delay:var(--confirm)}
-  [data-cp-action]:active:not(:disabled,[aria-disabled=true]) .cp-pixel-mark {scale:1 .89;transition-duration:var(--cp-motion-press)}
-  :is([data-cp-action=idle],[data-cp-action=error]):focus-visible:not(:disabled,[aria-disabled=true]) .cp-fill,
-  [data-cp-action=pending] .cp-fill {scale:1;opacity:1;transition-delay:var(--intent)}
-}
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  :is([data-cp-action=idle],[data-cp-action=error]):hover:not(:disabled,[aria-disabled=true]) .cp-fill {scale:1;opacity:1;transition-delay:var(--intent)}
-}
-@media (forced-colors:active) {
-  .cp-pixel-mark,.cp-button[data-cp-action] .cp-pixel-mark circle {fill:ButtonText}
-}
 /* Progressive enhancement of an ordinary flat, single-value select. */
 select[hidden]+.cp-picker{display:inline-flex}
 .cp-button.cp-picker{padding-inline:var(--cp-space-14);gap:10px;justify-content:flex-start;min-width:0;text-align:start;white-space:nowrap}
 .cp-picker .cp-picker-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .cp-button.cp-picker[aria-expanded=true]{background:var(--cp-color-paper);box-shadow:0 0 0 2px var(--cp-color-ink);border-color:transparent;translate:none}
-.cp-matrix{display:grid;flex:none;grid-template-columns:repeat(7,1fr);width:20px;height:20px;align-items:center;justify-items:center;pointer-events:none}
-.cp-matrix i{display:block;width:80%;aspect-ratio:1;border-radius:100%;background:currentColor;opacity:0}
-.cp-matrix i.on{opacity:1}
-.cp-calendar .on:nth-child(n+36):nth-child(-n+40),.cp-clock i.on:nth-child(25),.cp-clock i.on:nth-child(26){color:var(--cp-color-accent)}
-.cp-picker .cp-down{grid-template-columns:repeat(5,1fr);width:16px;height:10px;margin-inline-start:auto}
-.cp-down i.on{width:88%;transition:translate var(--cp-motion-select) var(--cp-motion-ease),color var(--cp-motion-feedback)}
-.cp-picker[aria-expanded=true] .cp-down i.on:nth-child(-n+5){translate:0 6.6px}
-.cp-picker[aria-expanded=true] .cp-down i.on:nth-child(n+11){translate:0 -6.6px}
-.cp-picker[aria-expanded=true] .cp-down i.on{color:var(--cp-color-focus)}
+.cp-picker .cp-down{margin-inline-start:auto}
+.cp-picker[aria-expanded=true] .cp-down{rotate:180deg}
 .cp-options[hidden],.cp-option[hidden]{display:none}
 .cp-options {
   box-sizing:border-box;position:fixed;inset:auto;margin:0;z-index:1000;
@@ -336,24 +306,15 @@ select[hidden]+.cp-picker{display:inline-flex}
 .cp-option[data-active]{background:var(--cp-color-page)}
 .cp-option[aria-selected=true]{background:var(--cp-color-tint);color:var(--cp-color-focus)}
 .cp-option[aria-selected=true] .cp-option-meta{color:inherit}
-.cp-option .cp-check{width:18px;height:16px}
-.cp-option:not([aria-selected=true]) .cp-check i.on{opacity:0}
-.cp-option[data-active]:not([aria-selected=true]) .cp-check i:nth-child(25){opacity:1;scale:2.4;color:var(--cp-color-ink)}
+.cp-option:not([aria-selected=true]) .cp-check{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
+  .cp-picker .cp-down{transition:rotate var(--cp-motion-feedback) var(--cp-motion-ease)}
   .cp-options{animation:cp-open var(--cp-motion-feedback) var(--cp-motion-ease);transform-origin:top left}
   .cp-options[data-side=up]{transform-origin:bottom left}
   @keyframes cp-open{from{opacity:0;transform:scale(.98)}}
-  .cp-option[aria-selected=true] .cp-check i.on{animation:cp-ink var(--cp-motion-select) var(--cp-motion-ease) backwards}
-  .cp-option[aria-selected=true] .cp-check i.on:nth-child(-n+21){animation-delay:65ms}
-  @keyframes cp-ink{from{opacity:0;scale:.35}}
   .cp-option{transition:background-color var(--cp-motion-press)}
 }
-@media(prefers-reduced-motion:reduce){.cp-down i.on{transition:none}}
-@media(forced-colors:active){.cp-option[data-active]{outline:2px solid Highlight;outline-offset:-2px}.cp-option[aria-selected=true]{text-decoration:underline}.cp-matrix i{forced-color-adjust:none}}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- .cp-picker:enabled:hover[aria-expanded=false] .cp-down i.on{translate:0 1.5px;color:var(--cp-color-focus)}
- .cp-picker:enabled:hover[aria-expanded=false] .cp-down i.on:nth-child(n+11){translate:0 2.5px}
-}
+@media(forced-colors:active){.cp-option[data-active]{outline:2px solid Highlight;outline-offset:-2px}.cp-option[aria-selected=true]{text-decoration:underline}}
 
 *{box-sizing:border-box}
 :root{--page:var(--cp-color-page);--ink:var(--cp-color-ink);--sub:var(--cp-color-sub);--paper:var(--cp-color-paper);--line:var(--cp-color-line);--ease:var(--cp-motion-ease)}
@@ -1470,6 +1431,9 @@ const iconPaths={
   "download": "<path d=\"M12 15V3\"></path><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><path d=\"m7 10 5 5 5-5\"></path>",
   "close": "<path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path>",
   "sort": "<path d=\"m21 16-4 4-4-4\"></path><path d=\"M17 20V4\"></path><path d=\"m3 8 4-4 4 4\"></path><path d=\"M7 4v16\"></path>",
+  "calendar": "<path d=\"M8 2v3\"></path><path d=\"M16 2v3\"></path><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><path d=\"M3 9h18\"></path>",
+  "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 6v6l4 2\"></path>",
+  "down": "<path d=\"m6 9 6 6 6-6\"></path>",
   "ascending": "<path d=\"m5 12 7-7 7 7\"></path><path d=\"M12 19V5\"></path>",
   "descending": "<path d=\"M12 5v14\"></path><path d=\"m19 12-7 7-7-7\"></path>",
   "overview": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"></rect>",
@@ -1491,45 +1455,6 @@ function placeIcons(root){
   for(const slot of root.querySelectorAll('[data-cp-glyph]')){
     slot.outerHTML=icon(slot.dataset.cpGlyph,Number(slot.dataset.size||18));
   }
-}
-
-// The application owns the operation, label and accessible state. The field
-// acknowledges its result without guessing from a click or running a timer.
-const actionShapes={
-  bookmark:['.#####.','.#+++#.','.#+++#.','.#+++#.','.#+#+#.','.##.##.','.#...#.'],
-  copy:['#####..','#...#..','#.#####','#.#+++#','###+++#','..#+++#','..#####'],
-  download:['...#...','...#...','.#+#+#.','..###..','...#...','#+++++#','#######']
-};
-const actionCheck=['......#','.....##','....##.','#..##..','####...','.##....','.......'];
-function mountPixelAction(button,kind){
-  if(!Object.hasOwn(actionShapes,kind))throw new RangeError('Unknown pixel action');
-  if(button.querySelector('.cp-pixel-mark'))throw new Error('Pixel action already mounted');
-  const field=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  field.setAttribute('viewBox','0 0 32 32');
-  field.setAttribute('class','cp-pixel-mark');
-  field.setAttribute('aria-hidden','true');
-  field.setAttribute('focusable','false');
-  actionShapes[kind].forEach((line,y)=>[...line].forEach((cell,x)=>{
-    const dot=document.createElementNS(field.namespaceURI,'circle');
-    dot.setAttribute('cx',String(2.35+x*4.55));
-    dot.setAttribute('cy',String(2.35+y*4.55));
-    dot.setAttribute('r','1.95');
-    if(cell==='#')dot.classList.add('cp-line');
-    if(cell==='+')dot.classList.add('cp-fill');
-    if(actionCheck[y][x]==='#')dot.classList.add('cp-tick');
-    dot.style.setProperty('--intent',(kind==='copy'?x:y)*27+'ms');
-    dot.style.setProperty('--confirm',x*29+'ms');
-    field.append(dot);
-  }));
-  button.prepend(field);
-  button.dataset.cpAction='idle';
-  return {
-    setState(state){
-      if(!['idle','pending','success','error'].includes(state))throw new RangeError('Unknown action state');
-      if(field.parentNode===button)button.dataset.cpAction=state;
-    },
-    destroy(){if(field.parentNode===button){field.remove();delete button.dataset.cpAction}}
-  };
 }
 
 // Optional sliding surface for a single-choice group. Native buttons own interaction.
@@ -1604,23 +1529,19 @@ function enhancePicker(select){
   trigger.setAttribute('aria-haspopup','listbox');
   trigger.setAttribute('aria-expanded','false');
   trigger.setAttribute('aria-controls',id);
-  const pattern={
-    calendar:['.#...#.','#######','#.....#','#######','#.....#','#.##..#','#######'],
-    clock:['..###..','.#...#.','#..#..#','#..##.#','#.....#','.#...#.','..###..'],
-    check:['......#','.....##','....##.','#..##..','####...','.##....'],
-    down:['#...#','.#.#.','..#..']
-  };
-  function glyph(kind){
-    const grid=pattern[kind],widget=make('span','cp-matrix cp-'+kind);
-    widget.setAttribute('aria-hidden','true');
-    for(const row of grid)for(const p of row)widget.append(make('i',p==='#'?'on':''));
-    return widget;
+  function glyph(kind,size=16){
+    const template=document.createElement('template');
+    template.innerHTML=icon(kind,size);
+    const mark=template.content.firstElementChild;
+    mark.classList.add('cp-'+kind);
+    return mark;
   }
+  const check=glyph('check');
   const label=make('span','cp-picker-text');
   const labels=Array.from(select.labels||[]).filter(el=>el.htmlFor);
   trigger.id=id+'-button';
   for(const l of labels)l.htmlFor=trigger.id;
-  if(['calendar','clock'].includes(select.dataset.icon))trigger.append(glyph(select.dataset.icon));
+  if(['calendar','clock'].includes(select.dataset.icon))trigger.append(glyph(select.dataset.icon,trigger.classList.contains('cp-compact')?16:18));
   trigger.append(label,glyph('down'));
   const panel=make('div','cp-options');
   panel.id=id;panel.setAttribute('role','listbox');panel.hidden=true;
@@ -1646,7 +1567,7 @@ function enhancePicker(select){
       row.setAttribute('aria-selected',String(i===select.selectedIndex));
       if(o.disabled)row.setAttribute('aria-disabled','true');
       row.hidden=o.hidden;
-      row.append(glyph('check'),make('span','cp-option-main',o.label));
+      row.append(check.cloneNode(true),make('span','cp-option-main',o.label));
       if(o.dataset.meta)row.append(make('span','cp-option-meta',o.dataset.meta));
       return row;
     });
@@ -1712,11 +1633,6 @@ function enhancePicker(select){
     select.selectedIndex=i;
     sync();
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      const cells=trigger.querySelectorAll('.cp-matrix:not(.cp-down) i.on');
-      for(const [index,cell] of cells.entries()){
-        cell.animate([{color:'var(--cp-color-accent)',scale:1.13},{color:'currentColor',scale:1}],
-          {duration:240,delay:index*8,easing:'ease-out'});
-      }
       label.animate([{opacity:.42,translate:'0 2px'},{opacity:1,translate:'0 0'}],{duration:160,easing:'ease-out'});
     }
     select.dispatchEvent(new Event('input',{bubbles:true}));

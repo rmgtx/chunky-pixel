@@ -18,23 +18,19 @@ function enhancePicker(select){
   trigger.setAttribute('aria-haspopup','listbox');
   trigger.setAttribute('aria-expanded','false');
   trigger.setAttribute('aria-controls',id);
-  const pattern={
-    calendar:['.#...#.','#######','#.....#','#######','#.....#','#.##..#','#######'],
-    clock:['..###..','.#...#.','#..#..#','#..##.#','#.....#','.#...#.','..###..'],
-    check:['......#','.....##','....##.','#..##..','####...','.##....'],
-    down:['#...#','.#.#.','..#..']
-  };
-  function glyph(kind){
-    const grid=pattern[kind],widget=make('span','cp-matrix cp-'+kind);
-    widget.setAttribute('aria-hidden','true');
-    for(const row of grid)for(const p of row)widget.append(make('i',p==='#'?'on':''));
-    return widget;
+  function glyph(kind,size=16){
+    const template=document.createElement('template');
+    template.innerHTML=icon(kind,size);
+    const mark=template.content.firstElementChild;
+    mark.classList.add('cp-'+kind);
+    return mark;
   }
+  const check=glyph('check');
   const label=make('span','cp-picker-text');
   const labels=Array.from(select.labels||[]).filter(el=>el.htmlFor);
   trigger.id=id+'-button';
   for(const l of labels)l.htmlFor=trigger.id;
-  if(['calendar','clock'].includes(select.dataset.icon))trigger.append(glyph(select.dataset.icon));
+  if(['calendar','clock'].includes(select.dataset.icon))trigger.append(glyph(select.dataset.icon,trigger.classList.contains('cp-compact')?16:18));
   trigger.append(label,glyph('down'));
   const panel=make('div','cp-options');
   panel.id=id;panel.setAttribute('role','listbox');panel.hidden=true;
@@ -60,7 +56,7 @@ function enhancePicker(select){
       row.setAttribute('aria-selected',String(i===select.selectedIndex));
       if(o.disabled)row.setAttribute('aria-disabled','true');
       row.hidden=o.hidden;
-      row.append(glyph('check'),make('span','cp-option-main',o.label));
+      row.append(check.cloneNode(true),make('span','cp-option-main',o.label));
       if(o.dataset.meta)row.append(make('span','cp-option-meta',o.dataset.meta));
       return row;
     });
@@ -126,11 +122,6 @@ function enhancePicker(select){
     select.selectedIndex=i;
     sync();
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      const cells=trigger.querySelectorAll('.cp-matrix:not(.cp-down) i.on');
-      for(const [index,cell] of cells.entries()){
-        cell.animate([{color:'var(--cp-color-accent)',scale:1.13},{color:'currentColor',scale:1}],
-          {duration:240,delay:index*8,easing:'ease-out'});
-      }
       label.animate([{opacity:.42,translate:'0 2px'},{opacity:1,translate:'0 0'}],{duration:160,easing:'ease-out'});
     }
     select.dispatchEvent(new Event('input',{bubbles:true}));

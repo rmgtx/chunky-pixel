@@ -1,22 +1,15 @@
-# Lucide and Bookmark decisions
+# Control artwork and utility icons
 
-**Adopted.** Lucide supplies the compact utility icons. Bookmark supplies the motion for larger actions. Try the [working controls](../examples/foundations/index.html#controls) or read the [implementation guide](foundations.md#lucide-and-bookmark-actions). The picker keeps its existing artwork and behavior.
-
-## Where the detail belongs
-
-The [Bookmark renderer](../src/pixel-action.js) holds the button, label and hit area steady. One familiar silhouette fills on intent and changes into a check on confirmation. Use that sequence for an action with a meaningful result. A real save should show success only after the write succeeds. Keep the last confirmed state on failure, with a readable explanation. Under reduced motion, go straight to the resolved state.
-
-The outline uses a 4.55 px pitch and 3.9 px dots in a roughly 32 px field. At 18 px, scaling that same drawing leaves only 0.37 CSS px between marks. The notch becomes harder to distinguish. Choose the artwork based on the space available for the **glyph** independently of the button's target size.
+**Decision.** Use text for primary actions and ordinary strokes for familiar utilities. Keep pixel illustrations out of CTAs, dropdowns, options and selection markers. The previous Bookmark study informed the timing rule. Acknowledge a result only after the operation succeeds. Put the expressive work into [data states](../examples/foundations/index.html#states).
 
 | Available size | Treatment | Example |
 | --- | --- | --- |
-| 16 px | One simple line symbol with a nearby label | Sort, expand, open |
-| 18 px | Standard line icon beside an action | Export, save, close |
-| 20 px | Navigation icon with a visible name | Audience, shows, bookings |
-| 24 px | Try a simple 5 × 5 dot mark if the silhouette survives at 1× | Sync outcome with visible status text |
-| About 28–32 px | A dedicated dot field with a recognizable resting image and a meaningful change | Bookmark → saved |
+| 16 px | Single line symbol beside a label | Sort, expand, open |
+| 18 px | Optional action icon | Download, close |
+| 20 px | Navigation icon with visible name | Audience, shows, bookings |
+| Full chart or status area | Whole dots, open grid, visible reading | Loading progress, failed connection, elapsed minutes |
 
-These are starting sizes for new work. Keep existing picker glyphs and interactions unchanged. Preserve accessible names, visible focus and the established touch targets.
+The [working reference](../examples/foundations/index.html#controls) uses Lucide calendar, clock, chevron and check glyphs. Selected rows have a quiet tint and an explicit check. Keep the controls visually calm when the artwork changes.
 
 ## Library comparison
 

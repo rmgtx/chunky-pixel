@@ -116,7 +116,9 @@ Keep every dot whole, including the last mark in a count. Flat artwork uses a 36
 
 ## Interface controls
 
-Use Lucide at 16 px for dense rows, 18 px for actions and 20 px for navigation. Keep its native 2-unit stroke. Give a consequential action with enough room one 32 px field of whole dots. Follow the Bookmark sequence. Fill the shape on intent, tuck it on press and reveal a check only on confirmation. Preserve the label position and the faint grid. Leave picker glyphs alone.
+Keep buttons, dropdowns, menu choices and selection indicators free of pixel artwork. Prefer a clear text label. Use Lucide only when a familiar utility symbol helps. Use 16 px in dense rows, 18 px for actions and 20 px for navigation.
+
+In [Data states](examples/foundations/index.html#states), a scanner reads reports, a seating chart explains an empty filter, a bridge reconnects and a clock measures age. Tie each change to a real event. Keep the last verified reading and time visible during recovery. Show zero only when a measurement confirms it.
 
 Use ink for a primary action, a paper outline for a peer action and a quiet button for a secondary escape. Default to 42 px controls, 36 px in a compact desktop toolbar and 44 px targets on touch screens. Keep labels stable, focus visible and the selected surface aligned with its choice. Follow [the implementation guide](docs/foundations.md) and [working examples](examples/foundations/index.html).
 

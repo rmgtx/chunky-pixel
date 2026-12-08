@@ -10,6 +10,7 @@ const license=readFileSync(require.resolve('lucide-react/LICENSE'),'utf8').trim(
 const names={
   launch:'ArrowUpRight',copy:'Copy',bookmark:'Bookmark',check:'Check',back:'ChevronLeft',
   next:'ChevronRight',resize:'MoveHorizontal',download:'Download',close:'X',sort:'ArrowUpDown',
+  calendar:'Calendar',clock:'Clock',down:'ChevronDown',
   ascending:'ArrowUp',descending:'ArrowDown',overview:'LayoutGrid',table:'Table2',
   audience:'UsersRound',shows:'Tickets',bookings:'ChartNoAxesCombined',sunrise:'Sunrise',target:'Target'
 };

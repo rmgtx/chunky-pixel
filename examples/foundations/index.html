@@ -284,43 +284,13 @@
   .cp-switch {appearance:auto}
   .cp-switch:before,.cp-switch:after {display:none}
 }
-
-/* A stationary target and a continuous 7 × 7 field. Only the ink responds. */
-.cp-button[data-cp-action] {min-block-size:56px;gap:12px;border-radius:16px;padding-inline:18px;translate:none}
-.cp-pixel-mark {display:block;width:32px;height:32px;pointer-events:none;fill:var(--cp-color-accent);stroke:none}
-.cp-pixel-mark circle {transform-origin:center;transform-box:fill-box;scale:.32;opacity:.3}
-.cp-pixel-mark .cp-line {scale:1;opacity:1}
-[data-cp-action=success] .cp-pixel-mark circle {scale:.32;opacity:.28;fill:var(--cp-color-positive)}
-[data-cp-action=success].cp-primary .cp-pixel-mark circle {fill:var(--cp-chart-highlight)}
-[data-cp-action=success] .cp-pixel-mark .cp-tick {scale:1;opacity:1}
-@media (prefers-reduced-motion:no-preference) {
-  .cp-pixel-mark {transition:scale var(--cp-motion-feedback) var(--cp-motion-ease)}
-  .cp-pixel-mark circle {transition:scale 190ms var(--cp-motion-ease),opacity 190ms,fill 190ms}
-  [data-cp-action=success] .cp-pixel-mark circle {transition-duration:260ms;transition-delay:var(--confirm)}
-  [data-cp-action]:active:not(:disabled,[aria-disabled=true]) .cp-pixel-mark {scale:1 .89;transition-duration:var(--cp-motion-press)}
-  :is([data-cp-action=idle],[data-cp-action=error]):focus-visible:not(:disabled,[aria-disabled=true]) .cp-fill,
-  [data-cp-action=pending] .cp-fill {scale:1;opacity:1;transition-delay:var(--intent)}
-}
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  :is([data-cp-action=idle],[data-cp-action=error]):hover:not(:disabled,[aria-disabled=true]) .cp-fill {scale:1;opacity:1;transition-delay:var(--intent)}
-}
-@media (forced-colors:active) {
-  .cp-pixel-mark,.cp-button[data-cp-action] .cp-pixel-mark circle {fill:ButtonText}
-}
 /* Progressive enhancement of an ordinary flat, single-value select. */
 select[hidden]+.cp-picker{display:inline-flex}
 .cp-button.cp-picker{padding-inline:var(--cp-space-14);gap:10px;justify-content:flex-start;min-width:0;text-align:start;white-space:nowrap}
 .cp-picker .cp-picker-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .cp-button.cp-picker[aria-expanded=true]{background:var(--cp-color-paper);box-shadow:0 0 0 2px var(--cp-color-ink);border-color:transparent;translate:none}
-.cp-matrix{display:grid;flex:none;grid-template-columns:repeat(7,1fr);width:20px;height:20px;align-items:center;justify-items:center;pointer-events:none}
-.cp-matrix i{display:block;width:80%;aspect-ratio:1;border-radius:100%;background:currentColor;opacity:0}
-.cp-matrix i.on{opacity:1}
-.cp-calendar .on:nth-child(n+36):nth-child(-n+40),.cp-clock i.on:nth-child(25),.cp-clock i.on:nth-child(26){color:var(--cp-color-accent)}
-.cp-picker .cp-down{grid-template-columns:repeat(5,1fr);width:16px;height:10px;margin-inline-start:auto}
-.cp-down i.on{width:88%;transition:translate var(--cp-motion-select) var(--cp-motion-ease),color var(--cp-motion-feedback)}
-.cp-picker[aria-expanded=true] .cp-down i.on:nth-child(-n+5){translate:0 6.6px}
-.cp-picker[aria-expanded=true] .cp-down i.on:nth-child(n+11){translate:0 -6.6px}
-.cp-picker[aria-expanded=true] .cp-down i.on{color:var(--cp-color-focus)}
+.cp-picker .cp-down{margin-inline-start:auto}
+.cp-picker[aria-expanded=true] .cp-down{rotate:180deg}
 .cp-options[hidden],.cp-option[hidden]{display:none}
 .cp-options {
   box-sizing:border-box;position:fixed;inset:auto;margin:0;z-index:1000;
@@ -337,30 +307,21 @@ select[hidden]+.cp-picker{display:inline-flex}
 .cp-option[data-active]{background:var(--cp-color-page)}
 .cp-option[aria-selected=true]{background:var(--cp-color-tint);color:var(--cp-color-focus)}
 .cp-option[aria-selected=true] .cp-option-meta{color:inherit}
-.cp-option .cp-check{width:18px;height:16px}
-.cp-option:not([aria-selected=true]) .cp-check i.on{opacity:0}
-.cp-option[data-active]:not([aria-selected=true]) .cp-check i:nth-child(25){opacity:1;scale:2.4;color:var(--cp-color-ink)}
+.cp-option:not([aria-selected=true]) .cp-check{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
+  .cp-picker .cp-down{transition:rotate var(--cp-motion-feedback) var(--cp-motion-ease)}
   .cp-options{animation:cp-open var(--cp-motion-feedback) var(--cp-motion-ease);transform-origin:top left}
   .cp-options[data-side=up]{transform-origin:bottom left}
   @keyframes cp-open{from{opacity:0;transform:scale(.98)}}
-  .cp-option[aria-selected=true] .cp-check i.on{animation:cp-ink var(--cp-motion-select) var(--cp-motion-ease) backwards}
-  .cp-option[aria-selected=true] .cp-check i.on:nth-child(-n+21){animation-delay:65ms}
-  @keyframes cp-ink{from{opacity:0;scale:.35}}
   .cp-option{transition:background-color var(--cp-motion-press)}
 }
-@media(prefers-reduced-motion:reduce){.cp-down i.on{transition:none}}
-@media(forced-colors:active){.cp-option[data-active]{outline:2px solid Highlight;outline-offset:-2px}.cp-option[aria-selected=true]{text-decoration:underline}.cp-matrix i{forced-color-adjust:none}}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- .cp-picker:enabled:hover[aria-expanded=false] .cp-down i.on{translate:0 1.5px;color:var(--cp-color-focus)}
- .cp-picker:enabled:hover[aria-expanded=false] .cp-down i.on:nth-child(n+11){translate:0 2.5px}
-}
+@media(forced-colors:active){.cp-option[data-active]{outline:2px solid Highlight;outline-offset:-2px}.cp-option[aria-selected=true]{text-decoration:underline}}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--cp-color-page);color:var(--cp-color-ink);font:var(--cp-type-body)/var(--cp-type-body-leading) var(--cp-type-family);letter-spacing:calc(var(--cp-type-body-tracking)*1em);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 main{width:min(93vw,var(--cp-layout-max-width));margin:0 auto 56px}
 h1,h2,p{margin:0}strong{font-weight:var(--cp-type-medium)}
-svg:where(:not(#logo,#pointer,.graph,.cp-glyph,.cp-pixel-mark)){width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex:none}
+svg:where(:not(#logo,#pointer,.graph,.cp-glyph)){width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex:none}
 [hidden]{display:none!important}
 header,.brand,nav,a,.mast,.flex,.row,.stage-label,.stage-label>span,.base,.sample,.stepper,.typebook label,.timing,.measure{display:flex;align-items:center}
 header,.mast,.flex,.row,.stage-label,.base,.timing,.measure {justify-content:space-between;gap:12px}
@@ -371,7 +332,7 @@ nav a svg{width:16px;height:16px;transition:translate var(--cp-motion-feedback) 
 a:hover{color:var(--cp-color-link-hover)}a:hover svg{translate:2px -2px}
 a:focus-visible,.swatch:focus-visible{outline:var(--cp-control-outline) solid var(--cp-color-focus);outline-offset:3px}
 .mast{margin:32px 0 24px;flex-wrap:wrap}
-#sections{background:var(--cp-color-line)}
+#sections{background:var(--cp-color-line);overflow:clip}
 article,dialog{background:var(--cp-color-paper);border-radius:var(--cp-card-radius);box-shadow:var(--cp-card-shadow);padding:28px;min-width:0}
 .lab{display:grid;grid-template-columns:1.48fr 1fr;padding:14px;gap:18px}
 .stage{position:relative;display:grid;place-items:center;min-height:354px;border-radius:16px;background-color:color-mix(in srgb,var(--cp-color-page) 60%,white);overflow:hidden;isolation:isolate}
@@ -464,18 +425,32 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
  dialog[open]{animation:none}
 }
 
-.directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cp-layout-gap);margin-bottom:var(--cp-layout-gap)}
-.directions article{padding:var(--cp-card-inset)}
-.paper{display:grid;place-items:center;height:184px;position:relative;isolation:isolate}
-.paper:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,var(--cp-chart-grid) 1.28px,transparent 1.55px) center / 11px 11px;mask-image:linear-gradient(transparent,#000 14%,#000 85%,transparent)}
-.study-note{padding:14px 11px 10px}
-.study-note p{color:var(--cp-color-sub);font-size:var(--cp-type-caption);margin-top:5px}
-.directions [data-pixel] {width:200px;justify-content:flex-start;gap:12px;font-size:var(--cp-type-body);letter-spacing:-.022em;box-shadow:0 2px 2px #20211e0d,0 7px 12px -7px #20211e52}
-.directions [data-pixel] span {flex:1;white-space:nowrap}
-.directions [data-pixel=download] {background:var(--cp-color-accent);border-color:transparent;color:#141510}
-.directions [data-pixel=download] .cp-pixel-mark,.directions [data-pixel=download] .cp-pixel-mark circle {fill:currentColor}
-#saved-views:not([hidden]){display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 var(--cp-layout-gap)}
-#saved-views>span{margin-inline:6px}
+/* Keep the summary, scoped actions and recall controls in one surface. */
+.filter-card{
+  --inset:28px;background:var(--cp-color-paper);border-radius:var(--cp-card-radius);
+  box-shadow:var(--cp-card-shadow);margin-bottom:var(--cp-layout-gap);padding:var(--inset);
+}
+.filter-card .filter-trial{box-shadow:none;padding:0}
+.filter-tools,#filter-actions,#saved-views{display:flex;align-items:center;flex-wrap:wrap;gap:var(--cp-space-8)}
+.filter-tools{justify-content:space-between;border-top:1px solid var(--cp-color-line);padding-top:var(--cp-space-14)}
+#filter-actions button{white-space:nowrap}
+#filter-actions [data-action=bookmark]{min-width:92px}
+#filter-actions [data-action=copy]{min-width:126px}
+#filter-actions [data-action=download]{min-width:106px}
+#filter-actions [aria-pressed=true]{color:var(--cp-color-link-hover);background:var(--cp-color-tint)}
+#saved-views{margin-top:var(--cp-space-14)}
+#saved-views>span{margin-inline-end:4px}
+#saved-views [aria-current=true]{border-color:var(--cp-color-ink)}
+@media(max-width:990px){.filter-card{--inset:22px}}
+@media(max-width:600px){
+  .filter-card{--inset:18px}
+  #filter-actions{display:grid;grid-template-columns:.95fr 1.28fr 1.05fr;width:100%;gap:5px}
+  #filter-actions button[data-action]{min-width:0;padding-inline:4px;font-size:var(--cp-type-legend)}
+}
+@media(max-width:360px){
+  .filter-card{--inset:14px}
+  #filter-actions button[data-action]{font-size:12px}
+}
 #utility-library,#glyphs,#glyphs>div{display:flex;align-items:center;flex-wrap:wrap;gap:20px;justify-content:space-between}
 #utility-library{margin-top:var(--cp-layout-gap)}
 #utility-library p{margin-top:5px}
@@ -483,32 +458,15 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 #glyphs>div{gap:0}
 #glyphs span{margin-right:6px}
 @media(max-width:760px){#glyphs,#glyphs>div{width:100%;gap:0}#glyphs span{margin-right:auto}}
-@media (max-width:920px){
- .directions{gap:12px}.directions article{padding:10px}.study-note{padding:10px 8px}.paper{height:152px}
-}
-@media(max-width:760px){
- .directions{grid-template-columns:1fr;gap:10px}
- .directions article{display:flex;align-items:center;gap:14px;padding:12px 16px}
- .directions .paper{order:2;flex:none;width:216px;height:96px}
- .study-note{flex:1;padding-inline:4px}
-}
-@media(max-width:520px){
- .directions article{display:block;padding:10px 14px 14px}.directions .paper{width:100%;height:103px}
- .study-note{padding:4px 6px}.study-note p{margin-top:2px}
- #sections{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
- #sections button{grid-column:span 2;font-size:14px}
- #sections button:nth-child(n+4){grid-column:span 3}
-}
-@media(max-width:355px){#sections button{font-size:13px}}
-.filter-trial{display:grid;grid-template-columns:1.1fr 1fr 1.3fr 1.05fr;align-items:center;gap:26px;margin-bottom:var(--cp-layout-gap)}
+.filter-trial{display:grid;grid-template-columns:1.1fr 1fr 1.3fr 1.05fr;align-items:center;gap:26px;margin-bottom:20px}
 .filter-slot{min-width:0}.filter-slot .cp-picker{width:100%;display:flex}
 .filter-slot>.cp-caption{display:block;margin-bottom:7px}
 .filter-intro p{margin-top:4px}
 .filter-report{border-inline-start:1px solid var(--cp-color-line);padding-inline-start:24px;display:grid;gap:5px}
 #sync-demo .sync-picker>.cp-picker{width:100%}
-@media(max-width:990px){.filter-trial{gap:16px;padding:22px;grid-template-columns:1fr 1fr 1.25fr 1fr}.filter-report{padding-inline-start:14px}}
+@media(max-width:990px){.filter-trial{gap:16px;grid-template-columns:1fr 1fr 1.25fr 1fr}.filter-report{padding-inline-start:14px}}
 @media(max-width:840px){.filter-trial{grid-template-columns:1fr 1fr}.filter-report{grid-area:1/2;text-align:end;border:0}.filter-report strong{font-size:26px}}
-@media(max-width:540px){.filter-trial{padding:18px;gap:12px}.filter-slot{grid-column:span 2}.filter-intro p,.filter-report .cp-caption{font-size:13px}.filter-report{padding:0}.filter-slot>.cp-caption{margin-bottom:4px}}
+@media(max-width:540px){.filter-trial{gap:12px}.filter-slot{grid-column:span 2}.filter-intro p,.filter-report .cp-caption{font-size:13px}.filter-report{padding:0}.filter-slot>.cp-caption{margin-bottom:4px}}
 
 #dashboard :is(.desk-head,.desk-actions,.desk-foot,.desk-show,.desk-rate,.desk-reading,#desk-counts div,#desk-counts dt){display:flex;align-items:center;gap:var(--cp-space-12)}
 #dashboard :is(.desk-head,.desk-foot,#desk-counts div){justify-content:space-between}
@@ -664,25 +622,10 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 #sync-demo .sync-actions {display:flex;align-items:flex-end;gap:var(--cp-space-8);flex-wrap:wrap}
 #sync-demo .sync-picker {min-width:0}
 #sync-demo .sync-picker>label {display:block;margin-bottom:var(--cp-space-6)}
-#sync-demo #sync-run {min-width:142px}
-#sync-demo .sync-dots {
-  display:grid;grid-template-columns:repeat(5,4px);grid-template-rows:repeat(5,4px);
-  gap:1px;place-items:center;flex:none;
-}
-#sync-demo .sync-dots i {width:4px;height:4px;background:currentColor;border-radius:50%;opacity:.32;transform:scale(.4)}
-#sync-demo .sync-dots i.filled {opacity:1;transform:scale(1)}
-#sync-demo[data-state=pending] .sync-dots i.filled {color:var(--cp-chart-highlight)}
+#sync-demo #sync-run {min-width:110px}
 #sync-demo #sync-result {grid-column:1/-1;border-top:1px solid var(--cp-color-line);padding-top:var(--cp-space-14)}
 #sync-demo[data-state=updated] #sync-result {color:var(--cp-color-positive)}
 #sync-demo[data-state=failure] #sync-result {color:var(--cp-color-invalid)}
-@media (prefers-reduced-motion:no-preference) {
-  #sync-demo .sync-dots i {transition:transform var(--cp-motion-feedback) var(--cp-motion-ease),opacity var(--cp-motion-feedback)}
-  #sync-demo[data-state=pending] .sync-dots i.incoming {animation:cp-sync-in 420ms var(--cp-motion-ease) var(--delay) 2}
-  @keyframes cp-sync-in {
-    0%,100% {transform:scale(.4);opacity:.32}
-    35%,58% {transform:scale(1);opacity:1}
-  }
-}
 @media (max-width:960px) {
   #sync-demo {grid-template-columns:1fr auto}
   #sync-demo .sync-actions {grid-column:1/-1}
@@ -692,7 +635,53 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
   #sync-demo .sync-actions {gap:var(--cp-space-12)}
   #sync-demo .sync-picker {flex:1 1 170px}
   #sync-demo .sync-picker .cp-select {width:100%}
-  #sync-demo #sync-run {flex:1 1 142px;min-width:0}
+  #sync-demo #sync-run {flex:1 1 110px;min-width:0}
+}
+
+#states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cp-layout-gap)}
+#states article{display:flex;flex-direction:column;justify-content:space-between;padding:20px 24px 22px;container-type:inline-size}
+.state-head,.age-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.state-head{min-height:44px;flex-wrap:wrap}
+.state-head h2{font-size:clamp(20px,5.2cqi,24px);line-height:1.14}
+#states canvas{display:block;inline-size:100%;aspect-ratio:45/15;margin-block:12px 14px}
+.state-result strong{display:block;font-size:clamp(28px,7.4cqi,38px);font-weight:var(--cp-type-medium);letter-spacing:-.05em;line-height:1.12}
+.state-result p{color:var(--cp-color-sub);font-size:var(--cp-type-caption);margin-top:5px}
+.state-key{grid-column:1/-1;text-align:center;text-wrap:balance;margin-top:3px}
+#retry-feed{min-width:98px}
+#retry-study[data-phase=failed] .state-result p{color:var(--cp-color-invalid)}
+#age-study{background:var(--cp-night-paper);color:var(--cp-night-ink);color-scheme:dark}
+#age-study .state-result p{color:var(--cp-night-sub)}
+#age-study[data-phase=stale] strong{color:var(--cp-night-light)}
+#age-study button{color:var(--cp-night-ink);box-shadow:none;padding-inline:13px}
+#age-study #refresh-feed{background:var(--cp-night-line);border-color:transparent;min-width:87px}
+#age-study .cp-button:hover:not(:disabled,[aria-disabled=true]){background:#424649}
+#age-study #refresh-feed:hover:not(:disabled,[aria-disabled=true]){background:#515659}
+#age-study .cp-button:focus-visible{outline-color:var(--cp-night-light)}
+@container (max-width:380px){
+  .state-head{gap:5px}
+  .state-head .cp-segments button,#age-study .cp-button{padding-inline:9px;font-size:13px}
+  .age-actions{gap:0}
+  .state-result p{min-height:2.9em}
+}
+@container (max-width:308px){
+  .state-head h2{font-size:18px}
+  #age-study .cp-button,.state-head .cp-segments button{padding-inline:7px;font-size:12px}
+  #age-study #refresh-feed{min-width:65px}
+  #states .state-head h2{letter-spacing:-.045em}
+}
+@media(max-width:930px){
+  #states{gap:12px}
+  #states article{padding:16px 17px 18px}
+}
+@media(max-width:760px){
+  #states{grid-template-columns:1fr}
+  #states article{padding:18px 20px}
+  .state-key{font-size:13px;padding-inline:10px}
+}
+@media(max-width:370px){#states article{padding:13px 14px 16px}}
+@media(max-width:590px){
+  #sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+  #sections button{grid-column:span 1}
 }
 
 </style></head>
@@ -703,24 +692,10 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 <nav><a href="../gallery/index.html">Story cards<span data-cp-glyph="launch" data-size="16"></span></a><a href="../venue/index.html">Ticket Desk<span data-cp-glyph="launch" data-size="16"></span></a></nav></header>
 <div class="mast"><h1 class="cp-display">Foundations</h1>
 <div class="cp-segments" id="sections" role="group" aria-label="Foundation">
-<button aria-pressed="true" data-panel="controls">Controls</button><button aria-pressed="false" data-panel="dashboard">Dashboard</button><button aria-pressed="false" data-panel="typography">Typography</button><button aria-pressed="false" data-panel="motion">Motion</button><button aria-pressed="false" data-panel="color">Color &amp; space</button>
+<button aria-pressed="true" data-panel="controls">Controls</button><button aria-pressed="false" data-panel="dashboard">Dashboard</button><button aria-pressed="false" data-panel="states">Data states</button><button aria-pressed="false" data-panel="typography">Typography</button><button aria-pressed="false" data-panel="motion">Motion</button><button aria-pressed="false" data-panel="color">Color &amp; space</button>
 </div></div>
 <section id="controls" aria-label="Controls">
-<div class="directions" role="group" aria-label="Actions for the selected shows">
-  <article>
-    <div class="paper"><button class="cp-button cp-primary" type="button" data-pixel="bookmark" aria-label="Save view" aria-pressed="false"><span>Save view</span></button></div>
-    <div class="study-note"><h2 class="cp-label">Bookmark</h2><p>Keep this selection until you leave.</p></div>
-  </article>
-  <article>
-    <div class="paper"><button class="cp-button" type="button" data-pixel="copy"><span>Copy summary</span></button></div>
-    <div class="study-note"><h2 class="cp-label">Copy</h2><p>Copy turnout for the selected shows.</p></div>
-  </article>
-  <article>
-    <div class="paper"><button class="cp-button" type="button" data-pixel="download"><span>Export CSV</span></button></div>
-    <div class="study-note"><h2 class="cp-label">Export</h2><p>One row per selected performance.</p></div>
-  </article>
-</div>
-
+<div class="filter-card">
 <article class="filter-trial" aria-labelledby="pickers-title">
   <div class="filter-intro"><h2 class="cp-section" id="pickers-title">Dropdowns</h2><p class="cp-caption">Choose a night, then a show.</p></div>
   <div class="filter-slot">
@@ -738,7 +713,17 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
   <output class="filter-report" aria-live="polite"><strong class="cp-title"></strong><span class="cp-caption"></span></output>
 </article>
 
-<div id="saved-views" role="group" aria-label="Saved views" hidden><span class="cp-caption">Saved views</span></div>
+<div class="filter-tools">
+  <span class="cp-caption" id="filter-scope"></span>
+  <div id="filter-actions" role="group" aria-label="Actions for the selected shows" aria-describedby="filter-scope">
+    <button class="cp-button cp-compact cp-ghost" type="button" data-action="bookmark" aria-label="Save view" aria-pressed="false">Save view</button>
+    <button class="cp-button cp-compact" type="button" data-action="copy">Copy summary</button>
+    <button class="cp-button cp-compact cp-primary" type="button" data-action="download">Export CSV</button>
+  </div>
+</div>
+
+<div id="saved-views" role="group" aria-label="Saved views" hidden><span class="cp-caption">Saved this visit</span></div>
+</div>
 <article class="lab">
 <div class="stage" id="stage">
 <div class="stage-label"><span id="state" aria-live="polite">Default</span><span><span data-cp-glyph="resize" data-size="16"></span><output id="size"></output></span></div>
@@ -864,13 +849,62 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
         <option value="failure">Connection failure</option>
       </select>
     </div>
-    <button class="cp-button cp-primary" id="sync-run" type="button">
-      <span class="sync-dots" aria-hidden="true"></span><span>Refresh</span>
-    </button>
+    <button class="cp-button cp-primary" id="sync-run" type="button">Refresh</button>
   </div>
   <p id="sync-result" role="status" aria-atomic="true" class="cp-caption">Choose a response, then refresh the order count.</p>
 </article>
 
+</section>
+
+<section id="states" aria-label="Data states" hidden>
+  <article id="load-study" aria-labelledby="loading-heading">
+    <div class="state-head">
+      <h2 class="cp-section" id="loading-heading">Loading</h2>
+      <div class="cp-segments cp-compact" role="group" id="report-night" aria-label="Report night">
+        <button aria-pressed="true">Friday</button><button aria-pressed="false">Saturday</button>
+      </div>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="state-result" role="status" aria-atomic="true">
+      <strong></strong><p></p>
+    </div>
+  </article>
+  <article id="empty-study" aria-labelledby="empty-heading">
+    <div class="state-head">
+      <h2 class="cp-section" id="empty-heading">Empty results</h2>
+      <div class="cp-segments cp-compact" role="group" id="party-size" aria-label="Order size">
+        <button aria-pressed="true">10+ tickets</button><button aria-pressed="false">All orders</button>
+      </div>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="state-result" role="status" aria-atomic="true">
+      <strong></strong><p></p>
+    </div>
+  </article>
+  <article id="retry-study" aria-labelledby="recovery-heading">
+    <div class="state-head">
+      <h2 class="cp-section" id="recovery-heading">Error recovery</h2>
+      <button class="cp-button cp-primary" id="retry-feed" type="button">Retry</button>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="state-result" role="status" aria-atomic="true">
+      <strong></strong><p></p>
+    </div>
+  </article>
+  <article id="age-study" aria-labelledby="age-heading">
+    <div class="state-head">
+      <h2 class="cp-section" id="age-heading">Data freshness</h2>
+      <div class="age-actions">
+        <button class="cp-button cp-ghost" id="advance-clock" type="button" aria-label="Advance example clock by five minutes">+5 min</button>
+        <button class="cp-button" id="refresh-feed" type="button">Refresh</button>
+      </div>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="state-result" role="status" aria-atomic="true">
+      <strong></strong><p></p>
+    </div>
+  </article>
+  <p class="state-key cp-caption">Fictional box office · Four independent examples. The clock advances in five-minute steps. A reading goes stale after 15 minutes.</p>
 </section>
 
 <section id="typography" hidden aria-label="Typography">
@@ -948,6 +982,9 @@ const iconPaths={
   "download": "<path d=\"M12 15V3\"></path><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><path d=\"m7 10 5 5 5-5\"></path>",
   "close": "<path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path>",
   "sort": "<path d=\"m21 16-4 4-4-4\"></path><path d=\"M17 20V4\"></path><path d=\"m3 8 4-4 4 4\"></path><path d=\"M7 4v16\"></path>",
+  "calendar": "<path d=\"M8 2v3\"></path><path d=\"M16 2v3\"></path><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><path d=\"M3 9h18\"></path>",
+  "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 6v6l4 2\"></path>",
+  "down": "<path d=\"m6 9 6 6 6-6\"></path>",
   "ascending": "<path d=\"m5 12 7-7 7 7\"></path><path d=\"M12 19V5\"></path>",
   "descending": "<path d=\"M12 5v14\"></path><path d=\"m19 12-7 7-7-7\"></path>",
   "overview": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"></rect>",
@@ -969,45 +1006,6 @@ function placeIcons(root){
   for(const slot of root.querySelectorAll('[data-cp-glyph]')){
     slot.outerHTML=icon(slot.dataset.cpGlyph,Number(slot.dataset.size||18));
   }
-}
-
-// The application owns the operation, label and accessible state. The field
-// acknowledges its result without guessing from a click or running a timer.
-const actionShapes={
-  bookmark:['.#####.','.#+++#.','.#+++#.','.#+++#.','.#+#+#.','.##.##.','.#...#.'],
-  copy:['#####..','#...#..','#.#####','#.#+++#','###+++#','..#+++#','..#####'],
-  download:['...#...','...#...','.#+#+#.','..###..','...#...','#+++++#','#######']
-};
-const actionCheck=['......#','.....##','....##.','#..##..','####...','.##....','.......'];
-function mountPixelAction(button,kind){
-  if(!Object.hasOwn(actionShapes,kind))throw new RangeError('Unknown pixel action');
-  if(button.querySelector('.cp-pixel-mark'))throw new Error('Pixel action already mounted');
-  const field=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  field.setAttribute('viewBox','0 0 32 32');
-  field.setAttribute('class','cp-pixel-mark');
-  field.setAttribute('aria-hidden','true');
-  field.setAttribute('focusable','false');
-  actionShapes[kind].forEach((line,y)=>[...line].forEach((cell,x)=>{
-    const dot=document.createElementNS(field.namespaceURI,'circle');
-    dot.setAttribute('cx',String(2.35+x*4.55));
-    dot.setAttribute('cy',String(2.35+y*4.55));
-    dot.setAttribute('r','1.95');
-    if(cell==='#')dot.classList.add('cp-line');
-    if(cell==='+')dot.classList.add('cp-fill');
-    if(actionCheck[y][x]==='#')dot.classList.add('cp-tick');
-    dot.style.setProperty('--intent',(kind==='copy'?x:y)*27+'ms');
-    dot.style.setProperty('--confirm',x*29+'ms');
-    field.append(dot);
-  }));
-  button.prepend(field);
-  button.dataset.cpAction='idle';
-  return {
-    setState(state){
-      if(!['idle','pending','success','error'].includes(state))throw new RangeError('Unknown action state');
-      if(field.parentNode===button)button.dataset.cpAction=state;
-    },
-    destroy(){if(field.parentNode===button){field.remove();delete button.dataset.cpAction}}
-  };
 }
 
 // Optional sliding surface for a single-choice group. Native buttons own interaction.
@@ -1082,23 +1080,19 @@ function enhancePicker(select){
   trigger.setAttribute('aria-haspopup','listbox');
   trigger.setAttribute('aria-expanded','false');
   trigger.setAttribute('aria-controls',id);
-  const pattern={
-    calendar:['.#...#.','#######','#.....#','#######','#.....#','#.##..#','#######'],
-    clock:['..###..','.#...#.','#..#..#','#..##.#','#.....#','.#...#.','..###..'],
-    check:['......#','.....##','....##.','#..##..','####...','.##....'],
-    down:['#...#','.#.#.','..#..']
-  };
-  function glyph(kind){
-    const grid=pattern[kind],widget=make('span','cp-matrix cp-'+kind);
-    widget.setAttribute('aria-hidden','true');
-    for(const row of grid)for(const p of row)widget.append(make('i',p==='#'?'on':''));
-    return widget;
+  function glyph(kind,size=16){
+    const template=document.createElement('template');
+    template.innerHTML=icon(kind,size);
+    const mark=template.content.firstElementChild;
+    mark.classList.add('cp-'+kind);
+    return mark;
   }
+  const check=glyph('check');
   const label=make('span','cp-picker-text');
   const labels=Array.from(select.labels||[]).filter(el=>el.htmlFor);
   trigger.id=id+'-button';
   for(const l of labels)l.htmlFor=trigger.id;
-  if(['calendar','clock'].includes(select.dataset.icon))trigger.append(glyph(select.dataset.icon));
+  if(['calendar','clock'].includes(select.dataset.icon))trigger.append(glyph(select.dataset.icon,trigger.classList.contains('cp-compact')?16:18));
   trigger.append(label,glyph('down'));
   const panel=make('div','cp-options');
   panel.id=id;panel.setAttribute('role','listbox');panel.hidden=true;
@@ -1124,7 +1118,7 @@ function enhancePicker(select){
       row.setAttribute('aria-selected',String(i===select.selectedIndex));
       if(o.disabled)row.setAttribute('aria-disabled','true');
       row.hidden=o.hidden;
-      row.append(glyph('check'),make('span','cp-option-main',o.label));
+      row.append(check.cloneNode(true),make('span','cp-option-main',o.label));
       if(o.dataset.meta)row.append(make('span','cp-option-meta',o.dataset.meta));
       return row;
     });
@@ -1190,11 +1184,6 @@ function enhancePicker(select){
     select.selectedIndex=i;
     sync();
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      const cells=trigger.querySelectorAll('.cp-matrix:not(.cp-down) i.on');
-      for(const [index,cell] of cells.entries()){
-        cell.animate([{color:'var(--cp-color-accent)',scale:1.13},{color:'currentColor',scale:1}],
-          {duration:240,delay:index*8,easing:'ease-out'});
-      }
       label.animate([{opacity:.42,translate:'0 2px'},{opacity:1,translate:'0 0'}],{duration:160,easing:'ease-out'});
     }
     select.dispatchEvent(new Event('input',{bubbles:true}));
@@ -1486,25 +1475,27 @@ const fixtures=[[106,75],[119,112],[96,53],[114,92],[120,116],[101,67]]
   const selection=()=>night.value+'/'+slot.value;
   const bookmarks=new Map();
   const viewName=()=>slot.value?slot.selectedOptions[0].text:night.selectedOptions[0].text;
-  const bind=kind=>{
-    const button=$('[data-pixel="'+kind+'"]');
-    const mark=mountPixelAction(button,kind);
-    const label=button.querySelector('span'),original=label.textContent;
-    let timeout;
-    return {button,show(state,text=original,reset=false){
-      clearTimeout(timeout);
-      mark.setState(state);
-      label.textContent=text;
-      if(reset)timeout=setTimeout(()=>this.show('idle'),2200);
-    }};
-  };
-  const bookmark=bind('bookmark'),copy=bind('copy'),download=bind('download');
+  const bookmark=$('[data-action="bookmark"]');
+  const copy=$('[data-action="copy"]'),download=$('[data-action="download"]');
+  const timers=new Map();
+  function feedback(button,text,temporary=false){
+    clearTimeout(timers.get(button));
+    button.textContent=text;
+    if(temporary)timers.set(button,setTimeout(()=>reset(button),2200));
+  }
+  function reset(button){
+    feedback(button,button===copy?'Copy summary':'Export CSV');
+  }
   function reflect(){
     const kept=bookmarks.has(selection());
-    bookmark.button.setAttribute('aria-pressed',String(kept));
-    bookmark.show(kept?'success':'idle',kept?'Saved':'Save view');
+    bookmark.setAttribute('aria-pressed',String(kept));
+    bookmark.textContent=kept?'Saved':'Save view';
+    const count=rows().length;
+    $('#filter-scope').textContent=viewName()+' · '+count+(count===1?' show':' shows');
+    for(const [key,link] of bookmarks)link.setAttribute('aria-current',String(key===selection()));
   }
-  bookmark.button.onclick=()=>{
+  reflect();
+  bookmark.onclick=()=>{
     const key=selection();
     if(bookmarks.has(key)){
       bookmarks.get(key).remove();
@@ -1513,7 +1504,6 @@ const fixtures=[[106,75],[119,112],[96,53],[114,92],[120,116],[101,67]]
       const link=document.createElement('button');
       link.type='button';
       link.className='cp-button cp-compact';
-      link.innerHTML=icon('bookmark',16);
       link.append(viewName());
       link.onclick=()=>{
         const [day,performance]=key.split('/');
@@ -1528,34 +1518,33 @@ const fixtures=[[106,75],[119,112],[96,53],[114,92],[120,116],[101,67]]
     $('#saved-views').hidden=!bookmarks.size;
     reflect();
   };
-  copy.button.onclick=async()=>{
-    if(copy.button.hasAttribute('aria-busy'))return;
+  copy.onclick=async()=>{
+    if(copy.hasAttribute('aria-busy'))return;
     const key=selection();
     const scope=viewName();
     const summary=scope+' · '+$('.filter-report strong').textContent+' · '+$('.filter-report span').textContent;
-    copy.button.setAttribute('aria-busy','true');
-    copy.show('pending','Copying…');
+    copy.setAttribute('aria-busy','true');
+    feedback(copy,'Copying…');
     const ok=await copyValue(summary,'Summary copied');
-    copy.button.removeAttribute('aria-busy');
-    if(key!==selection())copy.show('idle');
-    else if(ok)copy.show('success','Copied',true);
-    else copy.show('error','Copy summary');
+    copy.removeAttribute('aria-busy');
+    if(key===selection()&&ok)feedback(copy,'Copied',true);
+    else reset(copy);
   };
-  download.button.onclick=()=>{
+  download.onclick=()=>{
     try{
       const selected=rows();
       exportShows(selected);
-      download.show('success','CSV ready',true);
+      feedback(download,'CSV ready',true);
       notice('CSV prepared for '+selected.length+(selected.length===1?' show':' shows'));
     }catch{
-      download.show('error','Try again',true);
+      feedback(download,'Try again',true);
       notice('Could not prepare the CSV. Try again.');
     }
   };
   for(const select of [night,slot])select.addEventListener('change',()=>{
     reflect();
-    if(!copy.button.hasAttribute('aria-busy'))copy.show('idle');
-    download.show('idle');
+    if(!copy.hasAttribute('aria-busy'))reset(copy);
+    reset(download);
   });
   for(const [size,role,names] of [[16,'Table',['sort','ascending','next']],[18,'Action',['bookmark','copy','download']],[20,'Navigation',['overview','bookings','audience','shows']]]){
     const group=document.createElement('div');
@@ -1772,30 +1761,12 @@ function exportShows(rows){
   const root=document.getElementById('sync-demo');
   const part=name=>root.querySelector('#sync-'+name);
   const run=part('run'),response=part('response'),result=part('result');
-  const icons={
-    idle:['00100','00100','10101','01110','00100'],
-    pending:['00100','00100','00100','10001','11111'],
-    updated:['00000','00001','00010','10100','01000'],
-    unchanged:['00000','11111','00000','11111','00000'],
-    failure:['00100','00100','00100','00000','00100']
-  };
-  const dots=Array.from({length:25},(_,index)=>{
-    const dot=document.createElement('i');
-    dot.style.setProperty('--delay',Math.floor(index/5)*65+'ms');
-    root.querySelector('.sync-dots').append(dot);
-    return dot;
-  });
   function show(state){
     root.dataset.state=state;
     const busy=state==='pending';
     run.setAttribute('aria-busy',String(busy));
     run.setAttribute('aria-disabled',String(busy));
-    run.lastElementChild.textContent=busy?'Checking…':state==='failure'?'Retry':'Refresh';
-    dots.forEach((dot,i)=>{
-      dot.classList.toggle('filled',icons[state][Math.floor(i/5)][i%5]==='1');
-      // Rows feed into the fixed tray while a simulated request is in flight.
-      dot.classList.toggle('incoming',busy&&i<15&&i%5===2);
-    });
+    run.textContent=busy?'Checking…':state==='failure'?'Retry':'Refresh';
   }
   let count=248;
   const clock=new Date(part('time').dateTime);
@@ -1827,6 +1798,304 @@ function exportShows(rows){
       }
     },840);
   });
+})();
+
+// The status text comes from the example feeds. Paint can be suspended or
+// reduced independently, so no animation callback ever commits a result.
+(()=>{
+  const panel=$('#states');
+  const cards=[...panel.querySelectorAll('article')];
+
+  const results=cards.map(card=>card.querySelector('.state-result'));
+  function report(i,phase,headline,detail){
+    cards[i].dataset.phase=phase;
+    const out=results[i];
+    out.querySelector('strong').textContent=headline;
+    out.querySelector('p').textContent=detail;
+  }
+  function busy(button,value){
+    button.setAttribute('aria-disabled',String(value));
+    button.setAttribute('aria-busy',String(value));
+  }
+  const canvases=cards.map(c=>c.querySelector('canvas'));
+  const contexts=canvases.map(el=>{
+    el.width=1350;el.height=450;
+    const ctx=el.getContext('2d');
+    ctx.setTransform(30,0,0,30,15,15);
+    return ctx;
+  });
+  const tau=2*Math.PI,amber=tokens['chart.highlight'],cream=tokens['night.light'];
+  const clamp=x=>Math.min(1,Math.max(0,x));
+  const ease=x=>{const t=clamp(x);return t*t*(3-2*t)};
+  const mix=(a,b,t)=>a+(b-a)*t;
+  function dot(ctx,x,y,fill,r=.427){
+    if(r<=0||x<-.5+r||x>44.5-r||y<-.5+r||y>14.5-r)return;
+    ctx.fillStyle=fill;
+    ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
+  }
+  function field(ctx,night=false){
+    ctx.clearRect(-.5,-.5,45,15);
+    const color=tokens[night?'night.grid':'chart.grid'];
+    for(let x=0;x<45;x++)for(let y=0;y<15;y++)dot(ctx,x,y,color,.132);
+  }
+
+  // Each pass reads one of three show reports. Only a received report
+  // punches a hole along the bottom of the ticket.
+  const loadStep=1950;
+  let night=0,received=0,loadStart=0,loadTimer;
+  function load(which){
+    clearTimeout(loadTimer);
+    night=which;received=0;loadStart=performance.now();
+    const shows=fixtures.filter(row=>row.night===night);
+    function receive(){
+      const next=shows[received];
+      canvases[0].setAttribute('aria-busy',String(!!next));
+      if(next){
+        report(0,'loading',received+' of '+shows.length+' reports','Reading check-ins for the '+next.time+' show…');
+        loadTimer=setTimeout(()=>{received++;receive()},loadStep);
+      }else{
+        const total=key=>shows.reduce((n,row)=>n+row[key],0);
+        report(0,'ready',total('scans')+' checked in','All three shows reported · '+total('reserved')+' tickets reserved');
+      }
+      wake();
+    }
+    receive();
+  }
+  wire($('#report-night'),i=>{if(i!==night)load(i)});
+  const star=['....#....','...###...','...###...','#########','.#######.','..#####..','..##.##..','..#...#..'];
+  function ticket(ctx,now,still){
+    field(ctx);
+    const done=received===3;
+    const step=(now-loadStart)/loadStep;
+    const sweep=still||done?-20:mix(6,38,ease((step-received-.07)/.84));
+    for(let x=8;x<=36;x++)for(let y=1;y<=13;y++){
+      const end=Math.min(x-8,36-x),edge=Math.min(y-1,13-y);
+      if(end+edge<2||Math.hypot(end,y-7)<1.85)continue;
+      if(x===28&&y%2===1)continue;
+      if(y===11&&[15,18,21].includes(x)){
+        const k=(x-15)/3;
+        if(k<received)continue;
+        dot(ctx,x,y,'#bd3b18',.23);continue;
+      }
+      const stub=x>28;
+      const logo=star[y-2]?.[x-14]==='#';
+      const bars=stub&&y>=3&&y<=11&&x>=30&&x<=34&&![4,7,8,10].includes(y);
+      let color=logo?'#fff5e6':bars?ink:stub?'#ffbb65':x===28?'#c6481c':orange;
+      if(Math.abs(x-sweep)<.65)color=cream;
+      else if(Math.abs(x-sweep)<1.7&&!logo)color=amber;
+      dot(ctx,x,y,color);
+    }
+    if(sweep>6)for(let y=0;y<=14;y++)dot(ctx,Math.round(sweep),y,y===0||y===14?ink:cream,y===0||y===14?.38:.31);
+    return !done;
+  }
+
+  // A fixed 120-seat fan. The oversized-party filter returns a measured
+  // zero. Seat positions are illustrative and one full mark is one ticket.
+  const orders=[8,6,4,3,7,5,6,8,4,3,1,5,4,7,4];
+  const seats=[];
+  for(let row=0;row<6;row++){
+    const count=10+4*row,r=18+2*row,span=2*Math.asin((7.2+2.25*row)/r);
+    for(let i=0;i<count;i++){
+      const angle=(i/(count-1)-.5)*span;
+      seats.push([22+r*Math.sin(angle),5.6+1.66*row-r*(1-Math.cos(angle))]);
+    }
+  }
+  let occupied=0,fromCount=0,seatStart=0;
+  function filter(all){
+    fromCount=occupied;
+    occupied=orders.filter(n=>all||n>=10).reduce((sum,n)=>sum+n,0);
+    seatStart=performance.now();
+    report(1,occupied?'results':'empty',occupied?occupied+' tickets':'No matching orders',
+      occupied?orders.length+' orders · One dot per ticket in a 120-seat house':'No group ordered 10 or more tickets. Try All orders.');
+    wake();
+  }
+  wire($('#party-size'),i=>{if(Boolean(i)!==Boolean(occupied))filter(i)});
+  function house(ctx,now,still){
+    // Keep the faint lattice in the wings. Its positions give way to
+    // the curved seating grid across the floor of the theater.
+    ctx.clearRect(-.5,-.5,45,15);
+    for(let x=0;x<45;x++)for(let y=0;y<15;y++){
+      if(y<3||Math.abs(x-22)>Math.min(20,8+y*1.6))dot(ctx,x,y,tokens['chart.grid'],.132);
+    }
+    const t=still?2:(now-seatStart)/1000;
+    // The house lights fall across the stage, then the reserved rows.
+    for(let x=-7;x<=7;x++)for(let y=0;y<3;y++){
+      if(Math.abs(x)>6-y)continue;
+      dot(ctx,22+x,y,y===2?ink:Math.abs(x)<2?amber:orange);
+    }
+    for(let side of [-1,1])for(let x=0;x<7;x++)for(let y=0;y<6;y++){
+      if(x+y>6||y>3)continue;
+      dot(ctx,22+side*(9+x),y,['#c33c19',orange,'#ff9147'][x%3]);
+    }
+    seats.forEach(([x,y],i)=>{
+      const rank=(i*43)%120;
+      const a=rank<fromCount,b=rank<occupied;
+      const fill=mix(+a,+b,ease((t-.05-y*.053)/.38));
+      const light=still?0:Math.max(0,1-Math.abs(y-t*15)/2.8);
+      dot(ctx,x,y,fill>.45?orange:light>.4?'#969b96':'#c7cac4',.304+.12*fill+.045*light);
+    });
+    return t<1.25;
+  }
+
+  // The two bridge leaves stay apart while the saved count is the only
+  // available reading. A transfer crosses only after the feed responds.
+  const retry=$('#retry-feed');
+  let linked=false,connecting=false,bridgeStart=0,successAt=0,checks=0;
+  function retryFeed(){
+    if(connecting)return;
+    connecting=true;bridgeStart=performance.now();
+    busy(retry,true);retry.textContent='Checking…';
+    report(2,'pending',linked?'251 orders':'248 orders',(linked?'Checking':'Reconnecting')+' · Last verified '+clock(linked?333+checks:330));
+    wake();
+    setTimeout(()=>{
+      connecting=false;linked=true;successAt=performance.now();checks++;
+      busy(retry,false);retry.textContent='Refresh';
+      report(2,'ready','251 orders',(checks===1?'3 new orders':'No new orders')+' · Verified at '+clock(333+checks));
+      wake();
+    },1450);
+  }
+  retry.onclick=retryFeed;
+  report(2,'failed','248 orders','Update failed · Showing the 5:30 PM count');
+  function bridge(ctx,now,still){
+    field(ctx);
+    const t=(now-bridgeStart)/1000,after=(now-successAt)/1000;
+    const lift=linked?0:connecting&&!still?1-ease(t/1.4)*.9:1;
+    // Stone abutments, paired towers, suspension cables and a split deck.
+    for(const side of [-1,1]){
+      for(let x=0;x<=21;x++){
+        const col=22+x*side;
+        if(x>=9){
+          dot(ctx,col,9,ink);
+          if(x>=17)dot(ctx,col,10,'#828781');
+          if(x>=10){
+            const high=Math.round(1+6*(1-(1-(x-10)/11)**2));
+            dot(ctx,col,high,orange);
+            if(x%3===0)for(let y=high+1;y<9;y++)dot(ctx,col,y,'#adb0ab',.29);
+          }
+        }else if(x>0){
+          const angle=lift*.82;
+          dot(ctx,22+side*(9-(9-x)*Math.cos(angle)),9-(9-x)*Math.sin(angle),x<3?amber:orange);
+        }
+      }
+      for(let y=1;y<=12;y++)for(const x of [9,10]){
+        dot(ctx,22+x*side,y,y===1?orange:x===9?ink:'#505451');
+      }
+      for(let x=8;x<=11;x++)dot(ctx,22+x*side,12,ink);
+    }
+    if(linked)dot(ctx,22,9,orange);
+    for(let x=0;x<45;x++){
+      if(x%9<6)dot(ctx,x,13,'#8eaaa9',.34);
+      if((x+4)%11<7)dot(ctx,x,14,'#bed0cd',.29);
+    }
+    if(connecting&&!still&&!linked){
+      const front=Math.floor(ease(t/.95)*9);
+      for(let i=0;i<3;i++)dot(ctx,2+front-i,8,amber);
+    }
+    if(linked&&!still&&after<1.25){
+      const front=Math.round(mix(3,44,ease(after/1.18)));
+      for(let i=0;i<3;i++)if(front-i>0)dot(ctx,front-i,8,i?orange:amber);
+    }
+    return connecting||(linked&&after<1.3);
+  }
+
+  // The dial shows the simulated wall clock. One lit minute mark equals
+  // one minute since the last verified snapshot, capped at a full hour.
+  const advance=$('#advance-clock'),refresh=$('#refresh-feed');
+  let minutes=360,verified=342,ageStart=0,priorMinutes=minutes,priorAge=0,checking=false;
+  function clock(value){
+    return (Math.floor(value/60)%12||12)+':'+String(value%60).padStart(2,'0')+(value%1440<720?' PM':' AM');
+  }
+  function readAge(){
+    const elapsed=minutes-verified,stale=elapsed>15;
+    report(3,checking?'pending':stale?'stale':'fresh',elapsed?elapsed+' min old':'Just verified',
+      (checking?'Checking…':stale?'Stale':'Current')+' · Verified '+clock(verified)+' · Now '+clock(minutes));
+    advance.disabled=checking||elapsed>=60;
+    refresh.disabled=!elapsed;
+    wake();
+  }
+  advance.onclick=()=>{
+    priorMinutes=minutes;priorAge=minutes-verified;
+    minutes+=5;ageStart=performance.now();
+    readAge();
+  };
+  refresh.onclick=()=>{
+    if(checking)return;
+    checking=true;busy(refresh,true);readAge();
+    setTimeout(()=>{
+      priorMinutes=minutes;priorAge=minutes-verified;
+      verified=minutes;checking=false;ageStart=performance.now();
+      const returnFocus=document.activeElement===refresh;
+      busy(refresh,false);readAge();
+      if(returnFocus)advance.focus({preventScroll:true});
+    },950);
+  };
+  function skyline(ctx,now,still){
+    field(ctx,true);
+    const t=still?1:ease((now-ageStart)/1020);
+    const time=mix(priorMinutes,minutes,t);
+    const elapsed=Math.min(60,mix(priorAge,minutes-verified,t));
+    const warm=minutes-verified>15;
+    for(let x=0;x<45;x++){
+      const d=Math.abs(x-22);
+      if(d<8)continue;
+      const roof=[12,11,9,9,10,7,5,7,9,10,8,8,9,11,12][d-8]+(x<22?0:Math.round(Math.cos(x*.9)*2));
+      for(let y=roof;y<=14;y++){
+        const lit=(x*11+y*7+x*y)%13<3&&y>roof;
+        dot(ctx,x,y,lit?(warm?amber:cream):x%6<3?'#566466':'#414e51',lit?.39:.426);
+      }
+    }
+    for(let i=0;i<60;i++){
+      const a=i*tau/60,lag=(time%60-i+60)%60;
+      const recent=lag<elapsed;
+      dot(ctx,22+6.85*Math.sin(a),7-6.85*Math.cos(a),recent?(warm?'#ff782c':cream):i%5===0?'#ecf1eb':'#748084',recent?.309:i%5===0?.297:.167);
+    }
+    // Hands share one center. Distinct lengths preserve the time at rest.
+    for(const [period,length,color] of [[720,3,cream],[60,5,tokens['night.ink']]]){
+      const a=time*tau/period;
+      for(let i=1;i<=length;i++)dot(ctx,22+i*Math.sin(a),7-i*Math.cos(a),color,.415);
+    }
+    dot(ctx,22,7,orange,.47);
+    return t<1;
+  }
+
+  // Start a request once on first view. Leaving this panel or scrolling
+  // away suspends paint. A returning card immediately reads current state.
+  const scenes=[ticket,house,bridge,skyline],visible=new Set();
+  // Initialize text even when a screen reader reaches a card offscreen.
+  readInitial();
+  function readInitial(){
+    report(0,'loading','0 of 3 reports','Reading check-ins for the 5 PM show…');
+    report(1,'empty','No matching orders','No group ordered 10 or more tickets. Try All orders.');
+    report(3,'stale','18 min old','Stale · Verified 5:42 PM · Now 6:00 PM');
+  }
+  let started=false,frame=0,lastPaint=0;
+  function paint(now){
+    frame=0;
+    if(panel.hidden||document.hidden)return;
+    if(now-lastPaint<30&&!motionPref.matches){wake();return}
+    lastPaint=now;
+    let moving=false;
+    for(const i of visible)if(scenes[i](contexts[i],now,motionPref.matches))moving=true;
+    if(moving&&!motionPref.matches)wake();
+  }
+  function wake(){
+    if(!frame&&visible.size&&!panel.hidden&&!document.hidden)frame=requestAnimationFrame(paint);
+  }
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const i=canvases.indexOf(entry.target);
+      if(entry.isIntersecting){
+        visible.add(i);
+        if(!started&&i===0){started=true;if(!loadStart)load(night)}
+        if(i===1&&!seatStart)filter(false);
+        if(i===3&&!ageStart){ageStart=performance.now();readAge()}
+      }else visible.delete(i);
+    }
+    wake();
+  });
+  canvases.forEach(el=>observer.observe(el));
+  motionPref.addEventListener('change',wake);
+  document.addEventListener('visibilitychange',wake);
 })();
 
 document.querySelectorAll(".cp-segments").forEach(trackSelection);document.querySelectorAll("select.cp-select").forEach(enhancePicker);

@@ -1,14 +1,8 @@
-<div class="directions" role="group" aria-label="Actions for the selected shows">
-  <article>
-    <div class="paper"><button class="cp-button cp-primary" type="button" data-pixel="bookmark" aria-label="Save view" aria-pressed="false"><span>Save view</span></button></div>
-    <div class="study-note"><h2 class="cp-label">Bookmark</h2><p>Keep this selection until you leave.</p></div>
-  </article>
-  <article>
-    <div class="paper"><button class="cp-button" type="button" data-pixel="copy"><span>Copy summary</span></button></div>
-    <div class="study-note"><h2 class="cp-label">Copy</h2><p>Copy turnout for the selected shows.</p></div>
-  </article>
-  <article>
-    <div class="paper"><button class="cp-button" type="button" data-pixel="download"><span>Export CSV</span></button></div>
-    <div class="study-note"><h2 class="cp-label">Export</h2><p>One row per selected performance.</p></div>
-  </article>
+<div class="filter-tools">
+  <span class="cp-caption" id="filter-scope"></span>
+  <div id="filter-actions" role="group" aria-label="Actions for the selected shows" aria-describedby="filter-scope">
+    <button class="cp-button cp-compact cp-ghost" type="button" data-action="bookmark" aria-label="Save view" aria-pressed="false">Save view</button>
+    <button class="cp-button cp-compact" type="button" data-action="copy">Copy summary</button>
+    <button class="cp-button cp-compact cp-primary" type="button" data-action="download">Export CSV</button>
+  </div>
 </div>

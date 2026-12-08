@@ -23,12 +23,8 @@ export interface Story {
   action: string; source: string; binding: 'data'|'study';
   samples: ReadonlyArray<{label: string; value: string; detail: string; data?: Inputs[keyof Inputs]}>;
 }
-export type IconName = "launch" | "copy" | "bookmark" | "check" | "back" | "next" | "resize" | "download" | "close" | "sort" | "ascending" | "descending" | "overview" | "table" | "audience" | "shows" | "bookings" | "sunrise" | "target";
+export type IconName = "launch" | "copy" | "bookmark" | "check" | "back" | "next" | "resize" | "download" | "close" | "sort" | "calendar" | "clock" | "down" | "ascending" | "descending" | "overview" | "table" | "audience" | "shows" | "bookings" | "sunrise" | "target";
 export function icon(name: IconName, size?: 16|18|20): string;
-export function mountPixelAction(button: HTMLButtonElement, kind: 'bookmark'|'copy'|'download'): {
-  setState(state: 'idle'|'pending'|'success'|'error'): void;
-  destroy(): void;
-};
 export function enhancePicker(select: HTMLSelectElement): () => void;
 export function trackSelection(group: HTMLElement): () => void;
 export const stories: readonly Story[];

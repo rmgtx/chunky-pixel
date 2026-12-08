@@ -1,8 +1,8 @@
 # Story card API
 
-Use the [interface guide](foundations.md) for control classes, `trackSelection(group)`, `enhancePicker(select)`, [Lucide SVGs and Bookmark feedback](foundations.md#lucide-and-bookmark-actions).
+Use the [interface guide](foundations.md) for control classes, `trackSelection(group)`, `enhancePicker(select)` and [data states](foundations.md#data-states).
 
-`icon(name, size = 18)` returns a decorative SVG string. See [IconName](../dist/index.d.ts) for the allowed names. Unsupported names and sizes throw. `mountPixelAction(button, kind)` inserts a 7 × 7 SVG and returns `setState(state)` and `destroy()`. The host handles activation, accessible labels, operation state, announcements and retries. Use the shipped CSS with both helpers.
+`icon(name, size = 18)` returns a decorative Lucide SVG string. See [IconName](../dist/index.d.ts) for the allowed names. Unsupported names and sizes throw. Prefer text labels for actions. The experimental `mountPixelAction` helper has been retired. Remove its setup and teardown and keep confirmation in the action label or adjacent status. Preserve the host's pending state, error handling and announcements.
 
 Creating a new illustration or renderer? See [the sketch workflow and renderer contract](create.md).
 

@@ -36,7 +36,7 @@ export function validateCard(card){
   }
 }
 
-export const controls=['lucide','icons','pixel-action','segments','picker'].map(name=>read('src/'+name+'.js')).join('\n');
+export const controls=['lucide','icons','segments','picker'].map(name=>read('src/'+name+'.js')).join('\n');
 export function assemble(cards, draft){
   cards.forEach(validateCard);
   assert.equal(new Set(cards.map(c=>c.id)).size,cards.length,'Duplicate story ID');
