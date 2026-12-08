@@ -311,3 +311,31 @@ select[hidden]+.cp-picker{display:inline-flex}
   .cp-option{transition:background-color var(--cp-motion-press)}
 }
 @media(forced-colors:active){.cp-option[data-active]{outline:2px solid Highlight;outline-offset:-2px}.cp-option[aria-selected=true]{text-decoration:underline}}
+/* The caller places this plot in a card and owns the surrounding reading. */
+.cp-pace {
+  position:relative;isolation:isolate;container-type:inline-size;box-sizing:border-box;
+  width:100%;min-width:0;padding:0;background:var(--cp-night-paper);color:var(--cp-night-ink);
+  border-radius:var(--cp-card-compact-radius);cursor:ew-resize;touch-action:pan-y;
+  font:var(--cp-type-medium) var(--cp-type-body)/1.25 var(--cp-type-family);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;user-select:none;
+}
+.cp-pace .cp-pace-key {
+  display:flex;justify-content:space-between;align-items:center;gap:6px 16px;
+  flex-wrap:wrap;padding:18px 20px 0;font-size:clamp(13px,3.65cqi,17px);
+}
+.cp-pace .cp-pace-key span{display:flex;align-items:center;gap:7px;overflow-wrap:anywhere;min-width:0}
+.cp-pace .cp-pace-key span::before{
+  content:"";flex:none;width:.63em;height:.63em;border-radius:50%;background:var(--cp-night-ink);
+}
+.cp-pace .cp-pace-key span+span::before{background:var(--cp-chart-accent)}
+.cp-pace canvas.cp-pace-plot{
+  display:block;width:100%;height:clamp(166px,46cqi,320px);touch-action:pan-y;
+}
+.cp-pace .cp-pace-input {
+  position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;pointer-events:none;
+}
+.cp-pace:has(.cp-pace-input:focus-visible){outline:var(--cp-control-outline) solid var(--cp-night-light);outline-offset:-4px}
+@container(max-width:340px){
+  .cp-pace .cp-pace-key{padding:14px 12px 0;column-gap:10px}
+}
+@media(forced-colors:active){.cp-pace{forced-color-adjust:none}.cp-pace:has(.cp-pace-input:focus-visible){outline-color:Highlight}}

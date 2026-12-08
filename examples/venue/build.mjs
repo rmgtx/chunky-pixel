@@ -11,7 +11,7 @@ const bundle = await build({
 const js=bundle.outputFiles[0].text.replaceAll('</script','<\\/script');
 const tokens=await readFile('../../tokens/chunky.css','utf8');
 const segments=await readFile('../../src/segments.js','utf8');
-const ui=await readFile('../../src/ui.css','utf8');
+const ui=await readFile('../../src/ui.css','utf8')+await readFile('../../src/pace.css','utf8');
 const picker=(await Promise.all(['lucide','icons','picker'].map(name=>readFile('../../src/'+name+'.js','utf8')))).join('\n');
 const pickerCSS=await readFile('../../src/picker.css','utf8');
 const sheets=['studio','bookings','audience','performance','arrival-story'];

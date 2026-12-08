@@ -59,8 +59,8 @@ export function assemble(cards, draft){
   for(const card of cards)assert.ok(ids.includes(card.id),card.source+' must register art["'+card.id+'"]');
   return js;
 }
-export function page(js,layout,entry){
+export function page(js,layout,entry,extraStyles=''){
   const code="(() => {\n'use strict';\n"+js+'\nplaceIcons(document);\n(() => {\n'+entry+'\ndocument.querySelectorAll(".cp-segments").forEach(trackSelection);document.querySelectorAll("select.cp-select").forEach(enhancePicker);\n})();\n})();';
   new Script(code);
-  return layout.replace('/* TOKENS */',()=>styles).replace('/* CONTENT */',()=>code.replace(/<\/script/gi,'<\\/script'));
+  return layout.replace('/* TOKENS */',()=>styles+extraStyles).replace('/* CONTENT */',()=>code.replace(/<\/script/gi,'<\\/script'));
 }

@@ -62,6 +62,8 @@ Audience dots now use the same denominator as the accompanying percentage. Solar
 
 [Compare](../examples/foundations/index.html#compare) pairs any two shows across check-ins, turnout and arrival windows. [Charts](../examples/foundations/index.html#charts) links seven JtB views by showtime and adds one solar map and two linked traffic studies. Both are playground prototypes. The [chart guide](chart-guide.md) covers the research, denominators and sample data.
 
+[Booking Pace](booking-pace.md) now has a shared chart contract. Foundations and the daily running total in the venue example use the same renderer. The [first-use review](first-use-review.md) distinguishes package exports from examples and prioritizes the next components.
+
 ## Time grids
 
 [Grids](../examples/foundations/index.html#grids) trials one scale across arrival filters, shared window selection with a paired comparison, and dated weekly columns with a fixed size key. See [the guide](chart-guide.md#time-grids) for the examples. These are offline studies. Ticket Desk and the original gallery card retain their existing implementations.

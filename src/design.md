@@ -2,6 +2,10 @@
 
 Chunky Pixel pairs an exact reading with a recognizable action. A clock sits below the rising sun. A reply follows a message. An arrival rush occupies a fixed span of an arch. These are the three reference cards. See [the full selection guide](docs/design.md) for the 3D studies and analytical tradeoffs.
 
+## Interactive charts
+
+Use [Booking Pace](docs/booking-pace.md) for daily counts that accumulate over time. Move the date to separate the running total from later growth. Keep dates, exact counts and the daily ledger accessible. Discover chart contracts with `node scripts/find.mjs --charts`.
+
 ## Creative latitude
 
 Invent freely inside the visual language. Take the principle behind a reference card into a new setting. Subject, viewpoint, silhouette, negative space, geometry and choreography are open. Preserve an honest reading, whole marks, visible grid traces and meaningful action. A still frame can tell the whole story. Use [the original artwork workflow](docs/create.md) to try a new idea before adding it to the catalog.
@@ -23,6 +27,8 @@ Compose an overview from complementary questions. Put the most important reading
 White cards have a short contact shadow and a broad, faint shadow. Give a physical subject a projection, shared camera, foreshortening and occlusion. Keep dim dots along the edge of a shadow or receding ground. A hollow seat is data. A small point in the surrounding grid is texture.
 
 ## Shapes
+
+Use one grid for the fill, upper edge and unused traces of a stacked chart. Round heights to whole rows and show exact values in text. A line chart can place points at exact coordinates. Leave enough room around each point for its largest animated size and omit connectors that would touch it.
 
 Keep every dot whole, including the last mark in a count. Flat artwork uses a 360 × 194 canvas, about 8.6 px foreground dots at a 10 px pitch, and 2.7 px background dots. Fine points belong to projected surfaces, background texture and secondary details. Preserve breathing room at the largest animated radius.
 

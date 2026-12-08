@@ -1,6 +1,6 @@
 # Ideas to revisit
 
-These are proposals for a future discussion. They are outside the current implementation plan. The first proposal is the suggested starting point.
+The [first-use review](first-use-review.md) prioritizes reusable dashboard components after Booking Pace. The longer-term ideas below remain open for discussion.
 
 1. **Publish a living showroom.** Let people adjust inputs, inspect the matching tokens, copy an implementation and compare resolved frames with purposeful animation. Start with the strongest flat and projected cards.
 2. **Expand the visualization engine.** Turn the ten fixed studies from the first release into tested data bindings where the geometry supports it. Explore spatial flows, geographic movement, financial performance, operational health and forecasting.

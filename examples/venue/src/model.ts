@@ -10,11 +10,6 @@ export function minutesOf(time: string) {
 
 export const performanceName = (p: Performance) => showDay(p.date) + ' · ' + p.time;
 
-export function bookingSeries(data: Dashboard) {
-  let total = 0;
-  return data.daily.map(day=>({...day, total:total+=day.count}));
-}
-
 export function selectAudience(all: Response[], ids: string[], reporting: string[], key: Dimension) {
   const selected = all.filter(o=>ids.includes(o.showId));
   function metric(measure: Measure) {

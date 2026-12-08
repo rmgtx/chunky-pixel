@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {bookingSeries} from './src/studio/bookingSeries.ts';
 import {fixture} from './src/fixture.ts';
 import {arrivalNote,arrivalWindows} from './src/studio/arrivalWindows.ts';
 
@@ -39,3 +40,13 @@ assert.deepEqual(mixed,{count:5,verified:2,missing:1,inconsistent:2,
 assert.match(arrivalNote(mixed),/2 of 5 shows/);
 assert.equal(arrivalWindows([{...measured,intervals:[{start:0,arrivals:-1},{start:1,arrivals:6}]}]).inconsistent,1);
 console.log('Arrival windows distinguish zero, missing and conflicting scan counts.');
+
+const ledger=Array.from({length:37},(_,i)=>({
+  date:new Date(Date.UTC(2026,0,i+1)).toISOString().slice(0,10),count:null
+}));
+assert.equal(bookingSeries({daily:ledger}).status,'incomplete');
+assert.equal(bookingSeries({daily:[d.daily[0],d.daily[2]]}).status,'incomplete');
+assert.equal(bookingSeries({daily:[]}).status,'empty');
+assert.equal(bookingSeries({daily:ledger.map(day=>({...day,count:0}))}).series.at(-1).total,0);
+assert.equal(bookingSeries(d).series.at(-1).total,sum(d.shows,'issued'));
+console.log('Booking pace distinguishes absent, incomplete and confirmed zero days before grouping.');

@@ -68,6 +68,8 @@ try {
     const plot=p.getByRole('slider',{name:'Tickets by date of booking'});
     const value=()=>plot.getAttribute('aria-valuenow');
     await plot.waitFor();
+    const shared=plot.locator('.cp-pace-plot');
+    assert.equal(await shared.count(),1);
     const last=await plot.getAttribute('aria-valuemax');
     await plot.press('Home');
     assert.equal(await value(),'1');
@@ -91,7 +93,9 @@ try {
     assert.equal(await value(),pinned);
     await p.getByRole('button',{name:'Daily',exact:true}).click();
     assert.equal(await value(),pinned);
+    assert.equal(await shared.count(),0);
     await p.getByRole('button',{name:'Running total'}).click();
+    assert.equal(await shared.count(),1);
     assert.equal(await value(),pinned);
     await p.getByRole('button',{name:'Clear date'}).click();
     await active(plot);

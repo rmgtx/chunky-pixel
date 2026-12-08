@@ -1,4 +1,10 @@
-# Story card API
+# Chart and story card APIs
+
+## Interactive charts
+
+For cumulative daily counts, use [Booking Pace](booking-pace.md) with `mountBookingPace(host, options)` and `readBookingPace(options)`. [Open the standalone example](../examples/pace/index.html) or run `node scripts/find.mjs --id booking-pace` to see its inputs. The [chart catalog](../charts.json) has its own contracts. The story methods and accepted IDs below apply only to story cards.
+
+## Story cards
 
 Use the [interface guide](foundations.md) for control classes, `trackSelection(group)`, `enhancePicker(select)` and [data states](foundations.md#data-states).
 

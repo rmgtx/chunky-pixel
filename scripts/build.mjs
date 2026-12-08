@@ -10,9 +10,17 @@ function emit(file,body){
   else {mkdirSync(dirname(destination),{recursive:true});writeFileSync(destination,body)}
 }
 const js=assemble(cards);
+const pace=[read('src/pace-model.js'),read('src/booking-pace.js')].join('\n');
+const paceJs='const tokens='+JSON.stringify(t)+';\n'+pace;
+const paceTypes=read('src/pace-types.d.ts');
+const paceCss=read('src/pace.css');
+emit('dist/booking-pace.js',paceJs+'\nexport { mountBookingPace, readBookingPace };\n');
+emit('dist/booking-pace.d.ts',paceTypes);
+emit('examples/pace/index.html',page([paceJs,controls].join('\n'),
+  read('src/pace-starter.html'),read('src/pace-starter.js'),paceCss));
 const iconNames=new Script(read('src/lucide.js')+'\nObject.keys(iconPaths)').runInNewContext();
-emit('dist/chunky.css',css);
-emit('dist/index.js',js+'\nexport { catalog as stories, mountStory, readStory, trackSelection, enhancePicker, icon };\n');
+emit('dist/chunky.css',css+paceCss);
+emit('dist/index.js',js+'\n'+pace+'\nexport { catalog as stories, mountStory, readStory, trackSelection, enhancePicker, icon, mountBookingPace, readBookingPace };\n');
 emit('examples/gallery/index.html',page(js,read('src/gallery/shell.html'),read('src/gallery/gallery.js')));
 emit('examples/starter/index.html',page(js,read('src/starter.html'),read('src/starter.js')));
 const lab=file=>read('src/foundations/'+file);
@@ -22,15 +30,16 @@ for(const part of parts)foundationShell=foundationShell.replace('<!-- '+part+' -
 const labCss=['style','buttons','dashboard','inspection','status','states','compare','charts','grids','grid-difference','grid-calendar'].map(name=>lab(name+'.css')).join('\n');
 const demos=[
   'const venueShows='+JSON.stringify(JSON.parse(lab('venue-sample.json')))+';',
-  read('src/art/land.js'),lab('atlas-art.js'),lab('booking-pace.js'),lab('arrival-heat.js'),
+  read('src/art/land.js'),lab('atlas-art.js'),pace,lab('arrival-heat.js'),
   ...['demo',...parts].map(name=>lab(name+'.js'))
 ].join('\n');
 emit('examples/foundations/index.html',page(
   ['const tokens='+JSON.stringify(t)+';',controls].join('\n'),
-  foundationShell.replace('/* LOCAL */',()=>labCss),demos));
+  foundationShell.replace('/* LOCAL */',()=>labCss),demos,paceCss));
 const data=cards.filter(c=>c.binding==='data');
 const fields=c=>Object.entries(c.samples[0].data).map(([name,x])=>JSON.stringify(name)+': '+typeof x).join('; ');
-emit('dist/index.d.ts',`// Generated from stories.json
+emit('dist/index.d.ts',`// Generated from stories.json and src/pace-types.d.ts
+${paceTypes}
 export type StoryId = ${cards.map(c=>JSON.stringify(c.id)).join(' | ')};
 export interface Inputs {
 ${data.map(c=>'  '+JSON.stringify(c.id)+': { '+fields(c)+' };').join('\n')}
@@ -55,7 +64,7 @@ export function mountStory<K extends StoryId>(host: HTMLElement, id: K, options?
   update(options: Options<K>): void; destroy(): void;
 };
 `);
-console.log((check?'Verified ':'Built ')+cards.length+' stories and '+data.length+' data bindings.');
+console.log((check?'Verified ':'Built ')+cards.length+' stories and '+data.length+' data bindings plus Booking Pace.');
 
 // The compact agent-facing design brief is a projection of the DTCG source.
 const lines=['---','version: alpha','name: Chunky Pixel','description: Dashboard stories in whole dots and projected 3D.','colors:'];

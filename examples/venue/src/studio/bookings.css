@@ -13,9 +13,11 @@
 .bk-share,.bk-when span,.bk-title>span,.bk-summary span,.bk-muted,.bk-axis,.bk-tail p,.bk-since{font-size:var(--cp-type-caption);color:var(--muted);letter-spacing:-.015em}
 .bk-share{margin-left:auto;text-align:right;align-self:flex-end;padding-bottom:5px}
 .bk-grid{cursor:crosshair;touch-action:pan-y;outline-offset:6px;user-select:none;min-width:0}
-.bk-grid svg{display:block;overflow:visible}
+.bk-grid>svg{display:block;overflow:visible}
 .bk-scale{font-size:12px;fill:var(--muted);letter-spacing:-.012em}
 .bk-grid{margin-right:9px}
+.bk-grid.bk-running{margin-right:0;cursor:ew-resize}
+.bk-pace{pointer-events:none;min-width:0}
 .bk-trail circle{transform-box:fill-box;transform-origin:center}
 .bk-axis{position:relative;margin-top:12px;height:24px;white-space:nowrap}
 .bk-axis span{position:absolute;top:0}

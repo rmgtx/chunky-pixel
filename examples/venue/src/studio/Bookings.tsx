@@ -3,21 +3,24 @@ import Picker from './Picker';
 import { ChevronRight } from 'lucide-react';
 import { segmentRef } from './segments';
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
+import { mountBookingPace, type BookingPaceHandle } from '../../../../dist/booking-pace.js';
 import { drawTickets } from '../../../../src/art/ticketArt.js';
 import { usePixelLoop } from './usePixelLoop';
 import type { Dashboard } from '../fixture';
 import type { HistoryPoint } from '../fixture';
-import { bookingSeries, type Performance } from '../model';
+import type { Performance } from '../model';
+import { bookingSeries } from './bookingSeries';
 import { calendarDay, num, pct, plural, showDay, signed, stamp } from '../format';
 
 type Props = { data: Dashboard; list: Performance[]; history?: HistoryPoint[]; open: (id: string) => void };
 type Point = { date: string; count: number; total: number; from: string };
 const rangeName = (p: Point) => p.date === p.from ? showDay(p.date) : calendarDay(p.from) + ' – ' + calendarDay(p.date);
 
-function useChartWidth(ref:RefObject<HTMLDivElement|null>) {
+function useChartWidth(ref:RefObject<HTMLDivElement|null>, enabled:boolean) {
   const [width,setWidth] = useState(950);
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (!enabled) return;
     const element = ref.current;
     if (!element) return;
     const resize = () => {
@@ -28,7 +31,7 @@ function useChartWidth(ref:RefObject<HTMLDivElement|null>) {
     const observer = new ResizeObserver(resize);
     observer.observe(element);
     return () => observer.disconnect();
-  },[ref]);
+  },[ref,enabled]);
   return width;
 }
 
@@ -120,13 +123,9 @@ function lightTrace(beads:Bead[]){
     }
   };
 }
-function DayField({ref, points, selected, pinned, cumulative, onSelect, onPreview}: {
-  ref:RefObject<HTMLDivElement|null>;
-  points: Point[]; selected: number; pinned: number|null; cumulative: boolean;
-  onSelect: (i: number | null) => void; onPreview: (i: number | null) => void;
+function DayTrace({path, points, width, selected, pinned}: {
+  path:ReturnType<typeof trace>; points:Point[]; width:number; selected:number; pinned:number|null;
 }) {
-  const width=useChartWidth(ref);
-  const path=useMemo(()=>trace(points,cumulative,width),[points,cumulative,width]);
   const {marks,margin,height,grid,y,beads,step}=path;
   const paint=useMemo(()=>lightTrace(beads),[beads]);
   const field=usePixelLoop<SVGSVGElement>(paint,24);
@@ -135,34 +134,8 @@ function DayField({ref, points, selected, pinned, cumulative, onSelect, onPrevie
   const n=points.length,at=marks[selected];
   const labels=Math.max(2,Math.min(7,Math.floor((width-margin)/73),n));
   const ticks=[...new Set(Array.from({length:labels},(_,i)=>Math.round(i*(n-1)/(labels-1))))];
-  const current=points[selected];
   const anchor=pinned===null?null:marks[pinned];
-  function pointAt(event:PointerEvent<HTMLDivElement>) {
-    const box=event.currentTarget.getBoundingClientRect();
-    const i=Math.round(((event.clientX-box.left)*width/box.width-margin)/step);
-    return Math.max(0,Math.min(i,n-1));
-  }
-  function move(event: KeyboardEvent<HTMLDivElement>) {
-    const i=({ArrowLeft:selected-1,ArrowRight:selected+1,ArrowDown:selected-1,ArrowUp:selected+1,Home:0,End:n-1,PageUp:selected+7,PageDown:selected-7} as Record<string,number>)[event.key];
-    if(i!==undefined){event.preventDefault();onSelect(Math.max(0,Math.min(i,n-1)));}
-  }
-  return <div className="bk-grid" ref={ref} role="slider" aria-label="Tickets by date of booking" tabIndex={0}
-    aria-valuemin={1} aria-valuemax={n} aria-valuenow={selected+1}
-    aria-valuetext={rangeName(current)+', '+num(current.count)+' tickets booked, '+num(current.total)+' to date'+(pinned===selected?', pinned':'')}
-    aria-describedby="booking-inspection"
-    onPointerMove={e=>{if(e.isPrimary&&(e.pointerType==='mouse'||e.buttons))onPreview(pointAt(e));}}
-    onPointerDown={e=>{
-      if(!e.isPrimary||e.button!==0)return;
-      e.currentTarget.setPointerCapture(e.pointerId);
-      onPreview(pointAt(e));
-    }}
-    onPointerUp={e=>{
-      if(!e.isPrimary||e.button!==0||!e.currentTarget.hasPointerCapture(e.pointerId))return;
-      const point=pointAt(e);
-      onSelect(point===pinned?null:point);
-    }}
-    onPointerLeave={()=>onPreview(null)} onPointerCancel={()=>onPreview(null)}
-    onKeyDown={move} onBlur={()=>onPreview(null)}>
+  return <>
     <svg ref={field} aria-hidden="true" viewBox={'0 0 '+width+' '+height} width="100%" height={height}>
       {grid.map(v=><g key={v}>
         <path d={'M'+margin+' '+y(v)+'H'+(width-12)} stroke="#deded7" strokeWidth="1.6" strokeLinecap="round" strokeDasharray=".1 5.5"/>
@@ -177,11 +150,71 @@ function DayField({ref, points, selected, pinned, cumulative, onSelect, onPrevie
       style={{left:100*marks[i].x/width+'%',transform:'translateX('+(j===ticks.length-1&&j!==0?-74:-50)+'%)'}}>
       {calendarDay(points[i].date)}
     </span>)}</div>
+  </>;
+}
+
+function DayField({ref, points, selected, pinned, cumulative, onSelect, onPreview}: {
+  ref:RefObject<HTMLDivElement|null>;
+  points: Point[]; selected: number; pinned: number|null; cumulative: boolean;
+  onSelect: (i: number | null) => void; onPreview: (i: number | null) => void;
+}) {
+  const n=points.length, current=points[selected];
+  // Grouped periods and single-day counts have a different meaning from daily running totals.
+  const shared=cumulative&&points.every(p=>p.date===p.from);
+  const later=shared?', '+num(points[n-1].total-current.total)+' more through '+calendarDay(points[n-1].date):'';
+  const width=useChartWidth(ref,!shared);
+  const path=useMemo(()=>shared?null:trace(points,cumulative,width),[shared,points,cumulative,width]);
+  const host=useRef<HTMLDivElement>(null);
+  const pace=useRef<BookingPaceHandle|null>(null);
+  // React owns the slider and selection. Retain the renderer while the pointer moves.
+  useLayoutEffect(()=>()=>{
+    pace.current?.destroy();
+    pace.current=null;
+  },[points,shared]);
+  useLayoutEffect(()=>{
+    if(!shared||!host.current)return;
+    if(pace.current)pace.current.setCutoff(current.date);
+    else pace.current=mountBookingPace(host.current,{unit:'tickets',data:points,cutoff:current.date});
+  },[points,shared,current.date]);
+  function pointAt(event:PointerEvent<HTMLDivElement>) {
+    if(!path){
+      const date=pace.current?.dateAt(event.clientX);
+      const index=points.findIndex(p=>p.date===date);
+      return index===-1?selected:index;
+    }
+    const {margin,step}=path;
+    const box=event.currentTarget.getBoundingClientRect();
+    const i=Math.round(((event.clientX-box.left)*width/box.width-margin)/step);
+    return Math.max(0,Math.min(i,n-1));
+  }
+  function move(event: KeyboardEvent<HTMLDivElement>) {
+    const i=({ArrowLeft:selected-1,ArrowRight:selected+1,ArrowDown:selected-1,ArrowUp:selected+1,Home:0,End:n-1,PageUp:selected+7,PageDown:selected-7} as Record<string,number>)[event.key];
+    if(i!==undefined){event.preventDefault();onSelect(Math.max(0,Math.min(i,n-1)));}
+  }
+  return <div className={shared?'bk-grid bk-running':'bk-grid'} ref={ref} role="slider" aria-label="Tickets by date of booking" tabIndex={0}
+    aria-valuemin={1} aria-valuemax={n} aria-valuenow={selected+1}
+    aria-valuetext={rangeName(current)+', '+num(current.count)+' tickets booked, '+num(current.total)+' to date'+(pinned===selected?', pinned':'')+later}
+    aria-describedby="booking-inspection"
+    onPointerMove={e=>{if(e.isPrimary&&(e.pointerType==='mouse'||e.buttons))onPreview(pointAt(e));}}
+    onPointerDown={e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      onPreview(pointAt(e));
+    }}
+    onPointerUp={e=>{
+      if(!e.isPrimary||e.button!==0||!e.currentTarget.hasPointerCapture(e.pointerId))return;
+      const point=pointAt(e);
+      onSelect(point===pinned?null:point);
+    }}
+    onPointerLeave={()=>onPreview(null)} onPointerCancel={()=>onPreview(null)}
+    onKeyDown={move} onBlur={()=>onPreview(null)}>
+    {path?<DayTrace path={path} points={points} width={width} selected={selected} pinned={pinned}/>
+      :<div className="bk-pace" ref={host} inert aria-hidden="true"/>}
   </div>;
 }
 
 function Timeline({data}:{data:Dashboard}) {
-  const series = useMemo(()=>bookingSeries(data),[data]);
+  const {status,series} = useMemo(()=>bookingSeries(data),[data]);
   const [cumulative,setCumulative]=useState(true);
   const fieldRef=useRef<HTMLDivElement>(null);
   const [pinned,setPinned]=useState<number|null>(null);
@@ -198,6 +231,10 @@ function Timeline({data}:{data:Dashboard}) {
     else { const range=out[out.length-1]; range.date=p.date; range.count+=p.count; range.total=p.total; }
     return out;
   },[]),[period,series]);
+  if (status==='incomplete') return <section className="surface bk-empty">
+    <h2>Booking pace unavailable</h2>
+    <p>Some booking dates or counts are missing or invalid. Check the daily export before comparing totals.</p>
+  </section>;
   if (!points.length) return <section className="surface bk-empty"><h2>Booking pace</h2><p>Daily counts will appear after the first sync with booking dates.</p></section>;
   const peak=points.reduce((j,p,i)=>p.count>points[j].count?i:j,0);
   const index=Math.min(points.length-1,preview??pinned??(cumulative?points.length-1:peak));
@@ -221,7 +258,7 @@ function Timeline({data}:{data:Dashboard}) {
     <div onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();clearDate();}}}>
     <DayField ref={fieldRef} points={points} selected={index} pinned={pinned} cumulative={cumulative} onSelect={select} onPreview={setPreview}/>
     <div className="bk-inspection">
-      <span id="booking-inspection">{preview!==null&&preview!==pinned?'Preview · '+rangeName(at):pinned!==null?'Pinned · '+rangeName(at):'Select a date or use arrow keys to pin.'}</span>
+      <span id="booking-inspection">{preview!==null&&preview!==pinned?'Preview · '+rangeName(at)+(pinned!==null?' · Pinned '+calendarDay(points[pinned].date):''):pinned!==null?'Pinned · '+rangeName(at):'Select a date or use arrow keys to pin.'}</span>
       {pinned!==null&&<button className="cp-button cp-ghost cp-compact" onClick={clearDate}>Clear date</button>}
     </div>
     </div>

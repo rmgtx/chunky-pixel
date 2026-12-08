@@ -1,6 +1,6 @@
 # Choosing a chart
 
-Start with the decision the reader needs to make. [Compare](../examples/foundations/index.html#compare) and [Charts](../examples/foundations/index.html#charts) are offline Foundations prototypes with fictional data. Their source lives in [src/foundations](../src/foundations/). They have no public component API.
+Start with the decision the reader needs to make. [Compare](../examples/foundations/index.html#compare) and [Charts](../examples/foundations/index.html#charts) are offline Foundations prototypes with fictional data. Their source lives in [src/foundations](../src/foundations/). For a reusable cumulative area chart, use [Booking Pace](booking-pace.md). The remaining studies are playground examples.
 
 ## Compare two JtB shows
 
@@ -20,7 +20,7 @@ Watch [the seating and arrival comparisons](../examples/foundations/compare.gif)
 | --- | --- | --- |
 | Amphitheater · 3.2 s | Seat the smaller crowd from front to back, then fan the additional seats out from the middle of each row. | In the starting pair, 499 dark seats plus 64 orange seats make 563. Empty positions complete the 960-seat house. A tie has no orange seats. |
 | Mirrored arrivals · 3.6 s | Start matched dots at the center of each time window in chronological order. Settle the unmatched dots last, finishing with the largest gap. | The showtime divider separates early and late scans. Color on the larger exact count preserves leads smaller than a five-scan dot. |
-| Booking pace · 3.6 s | Follow daily booking totals from left to right. Hold at the selected date, then add the later bookings in orange above that level. | At 6 PM, 2,106 tickets were booked by Dec 7. Another 785 came in through Dec 14. The top dot of each column is positioned at the exact daily total. Interior dots shade the area. |
+| [Booking pace](booking-pace.md) · 3.6 s | Follow daily booking totals from left to right. Hold at the selected date, then add the later bookings in orange above that level. | At 6 PM, 2,106 tickets were booked by Dec 7. Another 785 came in through Dec 14. Each stack rounds to a whole row. The labels and daily table retain exact values. |
 | Final 15 minutes · 3.4 s | At the selected hour, compare equal quantities across all four nights. Stop each night at its rounded count. Resolve the lead over the runner-up in black. | Thursday's 256 beats Friday's 244 at 6 PM. One dot is about 20 arrivals. The exact gap is 12. |
 
 Drag or tap the booking chart to set the cutoff. With the chart focused, use arrow keys for single days, Home and End for the bounds, and Escape for Dec 7. The same date carries across showtimes. The seven-day default compares calendar dates across four performances, independent of each show's start date.

@@ -9,7 +9,8 @@
   const rate=s=>100*s.arrived/s.eligible;
   const maxBy=(rows,get)=>rows.reduce((a,b)=>get(b)>get(a)?b:a);
   const sum=values=>values.reduce((a,b)=>a+b,0);
-  const dates=venueShows[0].bookings.map((_,i)=>new Date(Date.UTC(2025,10,13+i))
+  const isoDays=venueShows[0].bookings.map((_,i)=>new Date(Date.UTC(2025,10,13+i)).toISOString().slice(0,10));
+  const dates=isoDays.map(date=>new Date(date)
     .toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}));
   const times=sources.shows.choices;
   const nights=[...new Set(venueShows.map(s=>s.day))];
@@ -52,7 +53,7 @@
         return {stat:line?[daily[peak],'tickets on '+dates[peak],'Peak day · Four '+time+' shows']:
           [fmt(total),'tickets across four '+time+' shows','Drag or tap to change the date'],
           note:(line?'Follow the 32 daily counts from left to right. Orange marks the busiest booking day.':
-            'The top dot shows the exact total by the end of each day. Orange shows bookings after the chosen date. Drag, tap or use the arrow keys to move the date. Escape returns to Dec 7.')+' All four '+time+' shows combined.',
+            'Whole rows show the shape of the running total. The table gives exact daily values. Orange shows bookings after the chosen date. Drag, tap or use the arrow keys to move the date. Escape returns to Dec 7.')+' All four '+time+' shows combined.',
           head:['Booking day','Daily','To date'],rows:dates.map((date,k)=>[date,daily[k],fmt(cumulative[k])])};
       }
       case 'bar':return {stat:[busy.arrived,'check-ins · '+busy.day+' at '+time,'Busiest night · One dot ≈ 10 people'],
@@ -79,7 +80,6 @@
     const {type,source,ctx,night}=card,index=sources[source].index;
     ctx.setTransform(3,0,0,3,0,0);ctx.clearRect(0,0,400,208);
     if(source!=='shows')return atlasArt(type,ctx,t,index);
-    if(type==='area')return card.pace.draw(t);
     if(type==='heatmap')return drawArrivalHeat(ctx,t,index,venueShows);
     const {shows,daily,peak,busy,orders,time}=series[index];
     const trace=tokens[night?'night.grid':'chart.grid'],sub=tokens[night?'night.sub':'color.sub'];
@@ -101,21 +101,35 @@
       const x=k=>43+k*11.2,y=value=>171-150*value/top;
       for(const v of [0,top/2,top])label(fmt(v),34,y(v),sub,'right',13);
       for(const k of [0,10,20,31])label(dates[k],x(k),195,sub,k===0?'left':k===31?'right':'center',13);
-      lattice(43,21,11.2,10,32,16);
-      values.forEach((v,k)=>{
-        if(!k)return;
-        const x0=x(k-1),y0=y(values[k-1]),dx=x(k)-x0,dy=y(v)-y0;
-        const steps=Math.round(Math.hypot(dx,dy)/5.2);
-        for(let j=1;j<steps;j++){
-          const u=j/steps;
-          dot(x0+dx*u,y0+dy*u,1.65,light((k-1+u)/31)>.45?glow:sub);
+      // Reserve the largest animated footprint of each reading. Short
+      // segments need no connector. Keep the trace grid out of those gaps.
+      const marks=values.map((v,k)=>({px:x(k),py:y(v),r:k===peak?5.95:4.65,k}));
+      const joins=[];
+      const clear=(px,py,r,other)=>Math.hypot(px-other.px,py-other.py)>=r+other.r+.85;
+      for(let k=1;k<marks.length;k++){
+        const a=marks[k-1],b=marks[k],dx=b.px-a.px,dy=b.py-a.py;
+        const len=Math.hypot(dx,dy),r=1.65;
+        const available=len-a.r-b.r-2*(r+1.1);
+        const n=1+Math.floor(available/5.2);
+        for(let j=0;j<n;j++){
+          const u=(a.r+r+1.1+(n===1?available/2:j*available/(n-1)))/len;
+          const px=a.px+dx*u,py=a.py+dy*u;
+          if(joins.every(m=>clear(px,py,r,m)))joins.push({px,py,r,k:k-1+u});
         }
-      });
-      values.forEach((v,k)=>{
+      }
+      const occupied=marks.concat(joins);
+      for(let col=0;col<32;col++)for(let row=0;row<16;row++){
+        const px=x(col),py=21+10*row;
+        const labelCenter=x(peak)+(peak<2?25:0);
+        if(Math.abs(px-labelCenter)<16&&Math.abs(py-y(values[peak])+16)<10)continue;
+        if(occupied.every(m=>clear(px,py,1.45,m)))dot(px,py,1.45,trace);
+      }
+      for(const m of joins)dot(m.px,m.py,m.r,light(m.k/31)>.45?glow:sub);
+      for(const {px,py,r,k} of marks){
         const pulse=light(k/31);
-        dot(x(k),y(v),(k===peak?6.1:4.4)+pulse, k===peak?orange:pulse>.38?glow:fg);
-        if(k===peak)label(v,x(k)+(k<2?13:0),y(v)-16,fg,k<2?'left':'center',14,true);
-      });
+        dot(px,py,r-.38*(1-pulse),k===peak?orange:pulse>.38?glow:fg);
+        if(k===peak)label(values[k],px+(k<2?13:0),py-16,fg,k<2?'left':'center',14,true);
+      }
     }else if(type==='bar'){
       const base=Math.round(Math.min(...shows.map(s=>s.arrived))/10);
       shows.forEach((s,k)=>{
@@ -201,7 +215,14 @@
     choose(card.group,index);
     card.reading.innerHTML='<strong>'+stat[0]+'</strong><span>'+stat[1]+'<small>'+stat[2]+'</small></span>';
     if(card.type==='crosstab')cross(card);
-    card.pace?.sync();
+    if(card.type==='area'){
+      const max=Math.ceil(Math.max(...series.map(s=>s.total))/1000)*1000;
+      const data=series[index].daily.map((count,i)=>({date:isoDays[i],count}));
+      const options={unit:'tickets',data,max};
+      if(card.pace)card.pace.update(options);
+      else card.pace=mountBookingPace(card.plot,options);
+      return;
+    }
     card.start=null;card.done=false;
     if(card.duration&&card.visible&&!card.ready)render(card,1);
   }
@@ -211,7 +232,7 @@
     if(night)el.className='atlas-night';
     const {index,choices}=sources[source];
     el.innerHTML='<div class="atlas-title"><h3 id="atlas-'+type+'">'+title+'</h3><span>'+kind+'</span></div>'+
-      '<div class="atlas-plot">'+(type==='crosstab'?'':'<canvas width="1200" height="624" aria-hidden="true"></canvas>')+'</div>'+
+      '<div class="atlas-plot">'+(type==='crosstab'||type==='area'?'':'<canvas width="1200" height="624" aria-hidden="true"></canvas>')+'</div>'+
       '<div class="atlas-reading"><div class="atlas-stat"></div></div>'+
       '<div class="atlas-actions"><div class="cp-segments cp-compact" role="group" aria-label="'+title+'">'+
       choices.map((label,k)=>'<button type="button" aria-pressed="'+(index===k)+'">'+label+'</button>').join('')+
@@ -219,13 +240,6 @@
     $('#atlas-grid').append(el);
     const group=el.querySelector('.cp-segments'),plot=el.querySelector('.atlas-plot');
     const card={type,source,night,group,plot,reading:el.querySelector('.atlas-stat'),ctx:plot.querySelector('canvas')?.getContext('2d')};
-    if(type==='area'){
-      card.pace=bookingPace(card.ctx.canvas,dates,()=>series[sources.shows.index]);
-      card.ctx.canvas.addEventListener('pace-select',()=>{
-        card.done=true;render(card,1);
-      });
-      card.duration=3600;
-    }
     if(type==='heatmap')card.duration=3400;
     wire(group,k=>{
       if(sources[source].index===k)return;
@@ -237,7 +251,8 @@
     });
     el.querySelector('.cp-button').onclick=()=>{
       const {note,head,rows}=describe(card);
-      open(title+(source==='shows'?' · '+times[sources.shows.index]:''),note,head,rows);
+      open(title+(source==='shows'?' · '+times[sources.shows.index]:''),
+        type==='area'?note+' <a href="../pace/index.html">Try your own data</a>':note,head,rows);
     };
     update(card);
     return card;
@@ -286,7 +301,7 @@
       card.start=null;card.done=false;card.ready=false;
     }
   }).observe(chartsPanel,{attributes:true,attributeFilter:['hidden']});
-  for(const card of views)observer.observe(card.plot);
+  for(const card of views)if(!card.pace)observer.observe(card.plot);
   motionPref.addEventListener('change',()=>{
     if(motionPref.matches)for(const animation of $('#atlas-grid').getAnimations({subtree:true}))animation.cancel();
     wake();

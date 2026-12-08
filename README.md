@@ -10,6 +10,7 @@ Clone this repo, then open any example’s `index.html` in a browser. The commit
 
 | Try | What to explore |
 | --- | --- |
+| [Booking Pace](examples/pace/index.html) · [motion preview](examples/pace/preview.gif) · [source](src/pace-starter.js) · [integration guide](docs/booking-pace.md) | Explore cumulative counts across different datasets. Drag the date to separate earlier activity from what followed. |
 | [Foundations](examples/foundations/index.html) · [preview](examples/foundations/preview.png) · [implementation](docs/foundations.md) | Try [four animated data states](examples/foundations/index.html#states) · [motion preview](examples/foundations/states.gif). Filter a show table, save a view and inspect [gate arrivals](examples/foundations/inspection.png). See the [Ticket Desk review](docs/dashboard-audit.md). |
 | [Compare](examples/foundations/index.html#compare) · [Charts](examples/foundations/index.html#charts) · [chart guide](docs/chart-guide.md) | Compare two JtB shows [three ways in motion](examples/foundations/compare.gif). Scrub [booking pace and compare arrival peaks](examples/foundations/charts.gif). Explore [ten chart types](examples/foundations/charts.png), including seven that share a showtime. |
 | [Grids](examples/foundations/index.html#grids) · [preview](examples/foundations/grids.png) · [guide](docs/chart-guide.md#time-grids) | Filter the [arrival matrix](examples/foundations/grid-arrivals.gif), switch the [paired shows](examples/foundations/grid-difference.gif) across showtime and move between [calendar periods](examples/foundations/grid-calendar.gif). |
@@ -28,9 +29,10 @@ Read the [creative brief and drawing guide](docs/create.md). Run `npm run sketch
 
 ## For coding agents
 
-Read [AGENTS.md](AGENTS.md) for the workflow and [DESIGN.md](DESIGN.md) for the visual brief. Then retrieve a single card and its inputs. The core tools run on Node 22.13+ without installing packages.
+Read [AGENTS.md](AGENTS.md) for the workflow and [DESIGN.md](DESIGN.md) for the visual brief. Then retrieve a chart or story and its inputs. The core tools run on Node 22.13+ without installing packages.
 
 ```sh
+node scripts/find.mjs --id booking-pace
 node scripts/find.mjs --style 3D --binding data
 node scripts/find.mjs --id arch
 node scripts/find.mjs --story Counts --cadence "On change"
@@ -40,6 +42,7 @@ node scripts/find.mjs --story Counts --cadence "On change"
 | --- | --- |
 | [Typed design tokens](tokens/chunky.tokens.json) · [resolved JSON](tokens/resolved.json) · [CSS](tokens/chunky.css) | Edit the DTCG source or consume a flat, unit-bearing value map and semantic CSS variables. |
 | [Design decisions](docs/design.md) · [token guide](docs/tokens.md) | Choose the right visualization, mark, color, spacing, cadence and accessible fallback. |
+| [Interactive chart contracts](charts.json) · [Booking Pace guide](docs/booking-pace.md) | Use `mountBookingPace` for consecutive daily counts and `readBookingPace` to compute the same result without a browser. |
 | [Story contracts](stories.json) · [TypeScript](dist/index.d.ts) · [API guide](docs/api.md) | Discover examples, input shapes, component lifecycle and validation. |
 | [Repository skill](.agents/skills/chunky-pixel/SKILL.md) | A short, repeatable design and implementation workflow for tools that discover Agent Skills. |
 
@@ -65,7 +68,7 @@ Serve this snippet from the repository root, or copy the [distribution](dist/) i
 </script>
 ```
 
-The module has **11 data bindings**. Ten other cards are studies with fixed sample geometry. The API rejects custom data for those studies. See [supported inputs and constraints](docs/api.md).
+The story catalog has **11 data bindings**. Ten other cards are studies with fixed sample geometry. The API rejects custom data for those studies. See [supported inputs and constraints](docs/api.md).
 
 ## Verification
 
@@ -79,7 +82,7 @@ tests/node_modules/.bin/playwright install chromium
 npm run test:browser
 ```
 
-The first two commands build and test the core. The next two verify the separately bundled React example. After changing shared artwork, controls, selection behavior or tokens, run `npm --prefix examples/venue run build` before its check. The final three install isolated browser tooling and exercise Foundations, gallery, starter, solar, Ticket Desk and the distribution. [CI](.github/workflows/checks.yml) checks committed outputs before rebuilding, so stale artifacts fail.
+The first two commands build and test the core. The next two verify the separately bundled React example. After changing shared artwork, controls, selection behavior or tokens, run `npm --prefix examples/venue run build` before its check. The final three install isolated browser tooling and exercise Foundations, Booking Pace, gallery, starter, solar, Ticket Desk and the distribution. [CI](.github/workflows/checks.yml) checks committed outputs before rebuilding, so stale artifacts fail.
 
 ## Standards and provenance
 
