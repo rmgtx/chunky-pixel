@@ -1,5 +1,7 @@
 # Creating original card artwork
 
+Use the [dot alignment guide](dot-alignment.md) for every visualization. Place filled edges and traces on one grid. Reserve space around exact data points before adding connectors or motion.
+
 **The catalog is open-ended.** Invent a scene, object, diagram or point cloud whenever it expresses the question better. You can start from a blank field. No existing card ID, metaphor or loop is required.
 
 ## What stays recognizable, what you can invent

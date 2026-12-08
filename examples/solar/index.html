@@ -255,6 +255,7 @@ function clock(t){
 // Only the 24 large dots encode measurements. Connector marks follow a
 // monotone cubic so the path never invents a higher peak between observations.
 let trail=[],hours=[],cursor;
+const cursorRadius=10.2,cursorStroke=1.35,connectorRadius=3.37;
 function curve(values){
  const svg=$('curve');svg.replaceChildren();trail=[];hours=[];
  const px=i=>12+24*i,py=v=>144-13*v;
@@ -277,15 +278,15 @@ function curve(values){
    trail.push(mark(svg,x,y));
   }
  }
- cursor=mark(svg,0,0);cursor.node.setAttribute('fill','none');cursor.node.setAttribute('r',10.2);
- cursor.node.setAttribute('stroke','#979a92');cursor.node.setAttribute('stroke-width',1.35);
+ cursor=mark(svg,0,0);cursor.node.setAttribute('fill','none');cursor.node.setAttribute('r',cursorRadius);
+ cursor.node.setAttribute('stroke','#979a92');cursor.node.setAttribute('stroke-width',cursorStroke);
  hours=values.map((v,i)=>mark(svg,px(i),py(v)));
  chart()
 }
 function shine(t){
  const phase=t===null?0:tau*t/6.4;
  const beam=x=>t===null||inspect!==null?0:Math.pow(.5+.5*Math.cos((x/720+.1)*tau-phase),24);
- for(const p of trail){const v=beam(p.x);paint(p,2.72+.65*v,lit(.32+.64*v))}
+ for(const p of trail){const v=beam(p.x);paint(p,connectorRadius-.65*(1-v),lit(.32+.64*v))}
  const h=inspect??sites[active].hours.indexOf(Math.max(...sites[active].hours));
  hours.forEach((p,i)=>{
   const v=beam(p.x);
@@ -295,6 +296,10 @@ function shine(t){
 function chart(){
  const s=sites[active],h=inspect??s.hours.indexOf(Math.max(...s.hours));
  const p=hours[h];cursor.node.setAttribute('cx',p.x);cursor.node.setAttribute('cy',p.y);
+ // Reserve the ring's outside edge at the connector's maximum radius.
+ // Adjacent hours keep their exact positions when the selected hour changes.
+ const clearance=cursorRadius+cursorStroke/2+connectorRadius+.75;
+ for(const q of trail)q.node.setAttribute('visibility',Math.hypot(q.x-p.x,q.y-p.y)<clearance?'hidden':'visible');
  $('readout').innerHTML=(inspect===null?'Peak ':'')+fmt(h)+'–'+fmt(h+1)+' <strong>'+s.hours[h]+' kWh</strong>';
  $('hour').value=h;$('hour').setAttribute('aria-valuetext',fmt(h)+' to '+fmt(h+1)+', '+s.hours[h]+' kilowatt-hours');
  shine(null)

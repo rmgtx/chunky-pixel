@@ -2,6 +2,7 @@
   {
     "id": "booking-pace",
     "kind": "interactive-chart",
+    "alignment": "docs/dot-alignment.md",
     "title": "Booking Pace",
     "question": "How much had accumulated by a date, and how much followed?",
     "group": "Time",
@@ -41,5 +42,70 @@
       "cutoff": "2024-02-29"
     },
     "expected": {"date": "2024-02-29", "count": 0, "through": 14, "later": 16, "total": 30, "unit": "tasks"}
+  },
+  {
+    "id": "ranked-comparison",
+    "kind": "interactive-chart",
+    "alignment": "docs/dot-alignment.md",
+    "title": "Ranked comparison",
+    "question": "Which groups lead in volume, grew fastest or climbed in rank across two periods?",
+    "group": "Comparison",
+    "style": "Flat",
+    "story": "Counts",
+    "cadence": "On change",
+    "binding": "data",
+    "module": "chunky-pixel/ranked-comparison",
+    "stylesheet": "chunky-pixel/styles.css",
+    "exports": ["mountRankedComparison", "readRankedComparison"],
+    "handle": ["read", "select", "update", "destroy"],
+    "source": "src/ranked-comparison.js",
+    "model": "src/rank-model.js",
+    "types": "dist/ranked-comparison.d.ts",
+    "guide": "docs/ranked-comparison.md",
+    "example": "examples/foundations/index.html",
+    "anchor": "#rankings",
+    "adapter": "src/foundations/rankings.js",
+    "required": {
+      "unit": "Nonempty label for the counted items",
+      "priorLabel": "Label for the earlier period",
+      "currentLabel": "Label for the later period",
+      "data": "One or more {id, label, prior, current} groups. Use a stable unique string ID, a readable label and nonnegative safe integer counts or explicit nulls."
+    },
+    "optional": {
+      "view": "volume (default), growth or rank",
+      "selected": "Group ID. Keep IDs stable to retain the selection across updates.",
+      "max": "Positive safe integer covering both periods. Defaults to their largest count or 1, whichever is higher.",
+      "onChange": "Called with the selected row when user interaction or select(id) changes the selection."
+    },
+    "limit": "Match reporting windows and coverage. Missing counts have no rank. Growth is unavailable with a zero baseline or a missing count. Ties share a place and skip subsequent places.",
+    "motion": "Compare paired tracks, trace signed growth from zero or follow a selected group between ranks. Preserve exact counts in the settled view.",
+    "options": {
+      "unit": "loans",
+      "priorLabel": "Jun 1–7",
+      "currentLabel": "Jun 8–14",
+      "view": "volume",
+      "max": 100,
+      "selected": "east",
+      "data": [
+        {"id": "east", "label": "East", "prior": 40, "current": 60},
+        {"id": "west", "label": "West", "prior": 80, "current": 60},
+        {"id": "north", "label": "North", "prior": 0, "current": 24},
+        {"id": "south", "label": "South", "prior": null, "current": 12}
+      ]
+    },
+    "expected": {
+      "unit": "loans",
+      "priorLabel": "Jun 1–7",
+      "currentLabel": "Jun 8–14",
+      "view": "volume",
+      "max": 100,
+      "selected": "east",
+      "rows": [
+        {"id": "east", "label": "East", "prior": 40, "current": 60, "delta": 20, "growth": 50, "priorRank": 2, "currentRank": 1, "move": 1},
+        {"id": "west", "label": "West", "prior": 80, "current": 60, "delta": -20, "growth": -25, "priorRank": 1, "currentRank": 1, "move": 0},
+        {"id": "north", "label": "North", "prior": 0, "current": 24, "delta": 24, "growth": null, "priorRank": 3, "currentRank": 3, "move": 0},
+        {"id": "south", "label": "South", "prior": null, "current": 12, "delta": null, "growth": null, "priorRank": null, "currentRank": 4, "move": null}
+      ]
+    }
   }
 ]

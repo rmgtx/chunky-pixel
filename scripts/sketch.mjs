@@ -22,6 +22,8 @@ seed('story.json',JSON.stringify({
   samples:['A','B','C'].map(label=>({label,value:'—',detail:'Example '+label}))
 },null,2)+'\n');
 seed('art.js',`// The host provides the canvas, a visible caption and the animation clock.
+// See docs/dot-alignment.md. Make the top of a stack its last filled slot.
+// Preserve breathing room around exact points at the largest animated radius.
 // Replace this empty field with your own composition. t < 0 is the settled pose.
 art["${id}"] = (ctx, t, index, previous, data, prior) => {
   backdrop(ctx);

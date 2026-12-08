@@ -118,3 +118,11 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 @media(max-width:380px){
  #sections button{font-size:12px;line-height:1.13}
 }
+/* Ten destinations, with room for complete names on a phone. */
+@media(min-width:861px){#sections button{padding-inline:7px;flex:1 1 auto}}
+@media(min-width:521px) and (max-width:920px){#sections{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:520px){
+ #sections{grid-template-columns:repeat(12,minmax(0,1fr))}
+ #sections button{grid-column:span 4}
+ #sections button:nth-child(-n+4){grid-column:span 3}
+}

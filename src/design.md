@@ -4,7 +4,7 @@ Chunky Pixel pairs an exact reading with a recognizable action. A clock sits bel
 
 ## Interactive charts
 
-Use [Booking Pace](docs/booking-pace.md) for daily counts that accumulate over time. Move the date to separate the running total from later growth. Keep dates, exact counts and the daily ledger accessible. Discover chart contracts with `node scripts/find.mjs --charts`.
+Use [Booking Pace](docs/booking-pace.md) for daily counts that accumulate over time. Move the date to separate the running total from later growth. Keep dates, exact counts and the daily ledger accessible. For two periods, use [ranked comparisons](docs/ranked-comparison.md) to compare volume, relative change or movement in rank. Keep row IDs stable across updates. Discover chart contracts with `node scripts/find.mjs --charts`.
 
 ## Creative latitude
 
@@ -28,7 +28,7 @@ White cards have a short contact shadow and a broad, faint shadow. Give a physic
 
 ## Shapes
 
-Use one grid for the fill, upper edge and unused traces of a stacked chart. Round heights to whole rows and show exact values in text. A line chart can place points at exact coordinates. Leave enough room around each point for its largest animated size and omit connectors that would touch it.
+Follow the [dot alignment guide](docs/dot-alignment.md) for every visualization. Use one grid for the fill, upper edge and unused traces of a stacked chart. Round heights to whole rows and show exact values in text. A line chart can place points at exact coordinates. Leave enough room around each point for its largest animated size and omit connectors that would touch it.
 
 Keep every dot whole, including the last mark in a count. Flat artwork uses a 360 × 194 canvas, about 8.6 px foreground dots at a 10 px pitch, and 2.7 px background dots. Fine points belong to projected surfaces, background texture and secondary details. Preserve breathing room at the largest animated radius.
 

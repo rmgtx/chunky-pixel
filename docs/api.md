@@ -4,6 +4,8 @@
 
 For cumulative daily counts, use [Booking Pace](booking-pace.md) with `mountBookingPace(host, options)` and `readBookingPace(options)`. [Open the standalone example](../examples/pace/index.html) or run `node scripts/find.mjs --id booking-pace` to see its inputs. The [chart catalog](../charts.json) has its own contracts. The story methods and accepted IDs below apply only to story cards.
 
+For paired counts by group, use [Ranked comparison](ranked-comparison.md) with `mountRankedComparison(host, options)` and `readRankedComparison(options)`. Explore [volume, growth and rank](../examples/foundations/index.html#rankings) or run `node scripts/find.mjs --id ranked-comparison`. Both chart APIs support direct module imports, a DOM-free reading and an instance with `read`, `update` and `destroy`.
+
 ## Story cards
 
 Use the [interface guide](foundations.md) for control classes, `trackSelection(group)`, `enhancePicker(select)` and [data states](foundations.md#data-states).

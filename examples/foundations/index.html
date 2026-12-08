@@ -344,6 +344,69 @@ select[hidden]+.cp-picker{display:inline-flex}
   .cp-pace .cp-pace-key{padding:14px 12px 0;column-gap:10px}
 }
 @media(forced-colors:active){.cp-pace{forced-color-adjust:none}.cp-pace:has(.cp-pace-input:focus-visible){outline-color:Highlight}}
+.cp-rank{
+  --rank-tone:var(--cp-color-sub);--rank-rule:var(--cp-color-line);--rank-active:var(--cp-color-tint);
+  --rank-focus:var(--cp-color-focus);--rank-gap:clamp(5px,2cqi,14px);--rank-label:22%;--rank-num:14%;
+  font:var(--cp-type-medium) var(--cp-type-body)/1.25 var(--cp-type-family);
+  letter-spacing:-.022em;font-variant-numeric:tabular-nums;container-type:inline-size;
+  min-width:0;width:100%;color:var(--cp-color-ink);
+}
+.cp-rank *{box-sizing:border-box}
+.cp-rank[data-view=rank]{color:var(--cp-night-ink);background:var(--cp-night-paper);--rank-tone:var(--cp-night-sub);--rank-rule:var(--cp-night-line);--rank-active:var(--cp-night-line);--rank-focus:var(--cp-night-light);border-radius:var(--cp-card-compact-radius);padding:20px;box-sizing:border-box}
+.cp-rank-summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;min-height:62px;margin-bottom:18px;overflow-wrap:anywhere}
+.cp-rank-value{font-weight:var(--cp-type-medium);font-size:clamp(36px,10.8cqi,60px);line-height:1;letter-spacing:-.06em}
+.cp-rank-context{display:flex;flex-direction:column;gap:3px;font-size:clamp(15px,3.7cqi,19px);letter-spacing:-.035em}
+.cp-rank-context small,.cp-rank-head,.cp-rank-note,.cp-rank-na{color:var(--rank-tone);font-size:clamp(12px,3cqi,14px);font-weight:var(--cp-type-regular);letter-spacing:-.012em}
+.cp-rank-board{min-width:0}
+.cp-rank-head,.cp-rank-item{display:grid;grid-template-columns:var(--rank-label) minmax(0,1fr) repeat(2,var(--rank-num));gap:var(--rank-gap);align-items:center;position:relative;padding:0 9px;min-width:0}
+.cp-rank-head{min-height:32px;padding-block:6px;overflow-wrap:anywhere;text-align:right;border-bottom:1px solid var(--rank-rule);margin-bottom:5px}
+.cp-rank-head span:first-child{text-align:left}
+.cp-rank[data-view=volume] .cp-rank-head>span:first-child{grid-column:span 2}
+.cp-rank-period{display:flex;gap:5px;align-items:center;justify-content:flex-end}
+.cp-rank-period:before{content:"";width:7px;height:7px;background:var(--cp-chart-ink);border-radius:50%;flex:none}
+.cp-rank-period:nth-child(2):before{background:var(--cp-color-sub)}
+.cp-rank-item{width:100%;border:0;border-radius:12px;font:inherit;font-size:clamp(14px,3.3cqi,17px);color:inherit;background:transparent;min-height:60px;cursor:pointer;letter-spacing:inherit;text-align:right;overflow-wrap:anywhere;touch-action:manipulation}
+.cp-rank-item:focus-visible{outline:var(--cp-control-outline) solid var(--rank-focus);outline-offset:-2px}
+.cp-rank-item:hover{background:color-mix(in srgb,var(--rank-rule) 48%, transparent)}
+.cp-rank-item[aria-pressed=true]{background:var(--rank-active)}
+.cp-rank-label{text-align:left;min-width:0}
+.cp-rank-prior,.cp-rank-place{color:var(--rank-tone);font-weight:var(--cp-type-regular)}
+.cp-rank-track{display:block;width:100%;height:44px;min-width:0}
+.cp-rank-note{padding:14px 2px 0;border-top:1px solid var(--rank-rule);margin-top:5px;line-height:1.4}
+.cp-rank[data-view=growth] :is(.cp-rank-head,.cp-rank-item){grid-template-columns:var(--rank-label) minmax(0,1fr) 19%}
+.cp-rank-scale{display:grid;grid-template-columns:1fr auto 1fr;gap:4px}
+.cp-rank-scale span:first-child{text-align:left}
+.cp-rank-na{position:absolute;left:27%;right:23%;text-align:center}
+.cp-rank[data-view=rank] .cp-rank-head{display:flex;justify-content:space-between;gap:15px}
+.cp-rank-field{--side:25%;display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--side);align-items:stretch;position:relative}
+.cp-rank-side{display:grid;grid-auto-rows:minmax(60px,1fr);min-width:0}
+.cp-rank-side .cp-rank-item{grid-template-columns:auto minmax(0,1fr);padding:0 8px;gap:7px;min-height:44px}
+.cp-rank-side .cp-rank-item[aria-pressed=true]{color:var(--cp-night-ink)}
+.cp-rank-side .cp-rank-item[aria-pressed=true] .cp-rank-place{color:var(--cp-night-light)}
+.cp-rank-side:last-child .cp-rank-item{grid-template-columns:minmax(0,1fr) auto}
+.cp-rank-side:last-child .cp-rank-label{text-align:right;grid-row:1;grid-column:1}
+.cp-rank-side .cp-rank-label{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.cp-rank-side:last-child{grid-column:3}
+.cp-rank-paths{position:absolute;top:0;left:var(--side);display:block;width:calc(100% - var(--side)*2);height:100%;min-width:0}
+@container(max-width:445px){
+ .cp-rank-field{--side:26%}
+ .cp-rank-side .cp-rank-item{padding-inline:4px;gap:4px;font-size:13px}
+ .cp-rank-head,.cp-rank-item{padding-inline:5px}
+ .cp-rank-item{font-size:13px}
+ .cp-rank-note{text-wrap:pretty}
+ .cp-rank[data-view=growth] :is(.cp-rank-head,.cp-rank-item){grid-template-columns:max(25%,62px) minmax(0,1fr) 21%}
+ .cp-rank-period:before{display:none}
+ .cp-rank[data-view=volume] :is(.cp-rank-head,.cp-rank-item){grid-template-columns:max(25%,62px) minmax(0,1fr) max(15%,38px) max(15%,38px)}
+ .cp-rank-summary{margin-bottom:12px}
+}
+@container(max-width:410px){
+ .cp-rank-side .cp-rank-item,.cp-rank-side:last-child .cp-rank-item{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+ .cp-rank-side:last-child .cp-rank-item{align-items:flex-end}
+ .cp-rank-side .cp-rank-label{max-width:100%}
+ .cp-rank-scale span{font-size:11px}
+ .cp-rank-head,.cp-rank-item{padding-inline:4px}
+ .cp-rank[data-view=growth] :is(.cp-rank-head,.cp-rank-item){grid-template-columns:max(25%,62px) minmax(0,1fr) 22%}
+}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--cp-color-page);color:var(--cp-color-ink);font:var(--cp-type-body)/var(--cp-type-body-leading) var(--cp-type-family);letter-spacing:calc(var(--cp-type-body-tracking)*1em);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -464,6 +527,14 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 }
 @media(max-width:380px){
  #sections button{font-size:12px;line-height:1.13}
+}
+/* Ten destinations, with room for complete names on a phone. */
+@media(min-width:861px){#sections button{padding-inline:7px;flex:1 1 auto}}
+@media(min-width:521px) and (max-width:920px){#sections{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:520px){
+ #sections{grid-template-columns:repeat(12,minmax(0,1fr))}
+ #sections button{grid-column:span 4}
+ #sections button:nth-child(-n+4){grid-column:span 3}
 }
 
 /* Keep the summary, scoped actions and recall controls in one surface. */
@@ -1087,6 +1158,53 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 @media(max-width:940px){#week-grid{padding:20px}}
 @media(max-width:390px){#week-grid{padding:18px 16px}}
 
+.rk-tools,.rk-filters,.rk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rk-tools{margin:0 4px var(--cp-layout-gap)}
+.rk-tools p{margin-top:4px}
+.rk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cp-layout-gap)}
+.rk-grid article{padding:24px 26px 20px;min-width:0}
+#rankings h3{margin:0;font-size:clamp(20px,2vw,24px);font-weight:var(--cp-type-medium);letter-spacing:-.04em}
+#rankings .rk-grid article>h3{margin:0 0 14px}
+.rk-grid .rk-night{background:var(--cp-night-paper);color:var(--cp-night-ink)}
+.rk-night .cp-rank[data-view=rank]{padding:0}
+.rk-ledger{display:flex;flex-direction:column}
+#rk-answer{margin:16px 0;min-height:46px;font-size:18px;line-height:1.3;letter-spacing:-.028em;overflow-wrap:anywhere}
+.rk-ledger table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;table-layout:fixed}
+.rk-ledger td,.rk-ledger th{font-weight:400;text-align:right;padding:0 7px;overflow-wrap:anywhere}
+.rk-ledger th:first-child{text-align:left;width:24%}
+.rk-ledger th:last-child{width:22%}
+.rk-ledger thead th{color:var(--cp-color-sub);font-size:14px;height:32px;border-bottom:1px solid var(--cp-color-line)}
+.rk-ledger tbody tr{cursor:pointer;height:60px}
+.rk-ledger tbody tr:hover{background:var(--cp-color-page)}
+.rk-ledger tbody tr[data-active]{background:var(--cp-color-tint)}
+.rk-ledger tbody tr[data-active]>*{font-weight:var(--cp-type-medium)}
+.rk-ledger tbody th{border-radius:12px 0 0 12px}
+.rk-ledger tbody td:last-child{border-radius:0 12px 12px 0}
+.rk-ledger tbody button{border:0;background:none;display:block;color:inherit;text-align:left;width:100%;cursor:pointer;padding:0;min-height:44px;font:inherit;overflow-wrap:anywhere}
+.rk-ledger tbody button:focus-visible{outline:3px solid var(--cp-color-focus);border-radius:6px}
+.rk-ledger>.cp-caption{margin-top:auto;padding-top:14px;border-top:1px solid var(--cp-color-line)}
+#rk-dialog{max-width:min(94vw,620px);width:100%;max-height:92dvh;overflow:auto}
+#rk-dialog .cp-caption{margin-block:12px}
+#rk-json{width:100%;height:clamp(150px,46dvh,460px);font:14px/1.45 ui-monospace,monospace;resize:vertical}
+#rk-status{margin:8px 0;min-height:22px;font-size:14px;overflow-wrap:anywhere}
+#rk-status[data-error]{color:var(--cp-color-invalid)}
+@media(max-width:1030px){
+ .rk-grid article{padding:20px 16px}
+ .rk-ledger th,.rk-ledger td{font-size:14px;padding-inline:4px}
+ .rk-filters{gap:8px}
+}
+@media(max-width:850px){
+ .rk-grid{grid-template-columns:minmax(0,1fr)}
+ .rk-tools{margin-inline:0}
+}
+@media(max-width:620px){
+ .rk-filters,.rk-filters .cp-segments{width:100%}
+ .rk-filters .cp-segments>button{flex:1;padding-inline:3px;font-size:13px}
+ .rk-ledger :is(th,td,thead th){font-size:13px;padding-inline:3px}
+ .rk-ledger tbody tr{height:49px}
+ #rk-answer{font-size:16px}
+}
+
 </style></head>
 <body>
 
@@ -1095,7 +1213,7 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 <nav><a href="../gallery/index.html">Story cards<span data-cp-glyph="launch" data-size="16"></span></a><a href="../venue/index.html">Ticket Desk<span data-cp-glyph="launch" data-size="16"></span></a></nav></header>
 <div class="mast"><h1 class="cp-display">Foundations</h1>
 <div class="cp-segments" id="sections" role="group" aria-label="Foundation">
-<button aria-pressed="true" data-panel="controls">Controls</button><button aria-pressed="false" data-panel="dashboard">Dashboard</button><button aria-pressed="false" data-panel="compare">Compare</button><button aria-pressed="false" data-panel="charts">Charts</button><button aria-pressed="false" data-panel="grids">Grids</button><button aria-pressed="false" data-panel="states">Data states</button><button aria-pressed="false" data-panel="typography">Typography</button><button aria-pressed="false" data-panel="motion">Motion</button><button aria-pressed="false" data-panel="color">Color &amp; space</button>
+<button aria-pressed="true" data-panel="controls">Controls</button><button aria-pressed="false" data-panel="dashboard">Dashboard</button><button aria-pressed="false" data-panel="compare">Compare</button><button aria-pressed="false" data-panel="charts">Charts</button><button aria-pressed="false" data-panel="grids">Grids</button><button aria-pressed="false" data-panel="rankings">Rankings</button><button aria-pressed="false" data-panel="states">Data states</button><button aria-pressed="false" data-panel="typography">Typography</button><button aria-pressed="false" data-panel="motion">Motion</button><button aria-pressed="false" data-panel="color">Color &amp; space</button>
 </div></div>
 <section id="controls" aria-label="Controls">
 <div class="filter-card">
@@ -1470,6 +1588,38 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
   </div>
 </article>
 
+</section>
+
+<section id="rankings" aria-labelledby="rk-title" hidden>
+  <div class="rk-tools">
+    <div><h2 id="rk-title" class="cp-section">Ranked comparisons</h2><p class="cp-caption" id="rk-source"></p></div>
+    <div class="rk-filters">
+      <div class="cp-segments cp-compact" role="group" aria-label="Ranked dataset" id="rk-dataset">
+        <button aria-pressed="true">Check-ins</button><button aria-pressed="false">Orders</button><button aria-pressed="false">Loans</button>
+      </div>
+      <div class="cp-segments cp-compact" role="group" aria-label="Periods to compare" id="rk-period">
+        <button aria-pressed="true"></button><button aria-pressed="false"></button><button aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+  <div class="rk-grid">
+    <article aria-labelledby="rk-volume-title"><h3 id="rk-volume-title">Volume</h3><div id="rk-volume"></div></article>
+    <article class="rk-night" aria-labelledby="rk-place-title"><h3 id="rk-place-title">Movement in rank</h3><div id="rk-rank"></div></article>
+    <article aria-labelledby="rk-growth-title"><h3 id="rk-growth-title">Relative change</h3><div id="rk-growth"></div></article>
+    <article class="rk-ledger" aria-labelledby="rk-exact-title">
+      <div class="rk-head"><h3 id="rk-exact-title">By the numbers</h3><button id="rk-input" class="cp-button cp-compact" aria-haspopup="dialog">Chart input</button></div>
+      <p id="rk-answer" role="status"></p>
+      <table aria-labelledby="rk-exact-title"><thead><tr><th scope="col">Name</th><th scope="col"></th><th scope="col"></th><th scope="col">Gap</th><th scope="col">Rank</th></tr></thead><tbody id="rk-rows"></tbody></table>
+      <p class="cp-caption">Select a name in any chart to follow it across all three.</p>
+    </article>
+  </div>
+  <dialog id="rk-dialog" aria-labelledby="rk-dialog-title">
+    <div class="rk-head"><h3 id="rk-dialog-title">Chart input</h3><form method="dialog"><button class="cp-button cp-compact cp-ghost" type="submit">Close</button></form></div>
+    <p class="cp-caption">Enter two counts per row. Use null for a missing observation and 0 for a verified zero. Changes stay in this tab.</p>
+    <textarea class="cp-field" aria-label="Ranked comparison JSON" id="rk-json" spellcheck="false" aria-describedby="rk-status"></textarea>
+    <p id="rk-status" role="status"></p>
+    <div class="rk-head"><button class="cp-button" id="rk-copy">Copy JSON</button><button class="cp-button cp-primary" id="rk-apply">Apply data</button></div>
+  </dialog>
 </section>
 
 <section id="typography" hidden aria-label="Typography">
@@ -2223,6 +2373,469 @@ function mountBookingPace(host,options){
     destroy(){
       if(destroyed)return;
       destroyed=true;stop();life.abort();sizes.disconnect();observer.disconnect();root.remove();
+    }
+  };
+}
+
+// One reader for the chart, exact summaries and server-side validation.
+// Rank the observed counts in each period independently. A missing count
+// never competes for last place. A measured zero does.
+function readRankedComparison(options){
+  if(!options||typeof options!=='object'||Array.isArray(options))
+    throw new TypeError('Ranked comparison requires an options object');
+  for(const key of Object.keys(options)){
+    if(!['unit','priorLabel','currentLabel','data','view','selected','max','onChange'].includes(key))
+      throw new TypeError('Unknown ranked comparison option "'+key+'"');
+  }
+  const {unit,priorLabel,currentLabel,data,view='volume',selected,max,onChange}=options;
+  function requireText(value,key){
+    if(typeof value!=='string'||!value.trim())throw new TypeError(key+' must be a nonempty string');
+  }
+  requireText(unit,'unit');
+  requireText(priorLabel,'priorLabel');
+  requireText(currentLabel,'currentLabel');
+  if(!['volume','growth','rank'].includes(view))throw new TypeError('view must be volume, growth or rank');
+  if(onChange!==undefined&&typeof onChange!=='function')throw new TypeError('onChange must be a function');
+  if(!Array.isArray(data)||!data.length)throw new TypeError('data must contain at least one {id, label, prior, current} row');
+
+  const ids=new Set(),rows=[];
+  let peak=0;
+  for(const [i,item] of data.entries()){
+    const key='data['+i+']';
+    if(!item||typeof item!=='object'||Array.isArray(item))throw new TypeError(key+' must be a row');
+    const {id,label,prior,current}=item;
+    requireText(id,key+'.id');
+    requireText(label,key+'.label');
+    if(ids.has(id))throw new RangeError(key+'.id is a duplicate. Each row needs a unique id');
+    ids.add(id);
+    for(const field of ['prior','current']){
+      const value=item[field];
+      if(value===null)continue;
+      if(!Number.isSafeInteger(value)||value<0)
+        throw new RangeError(key+'.'+field+' must be a nonnegative safe integer or null for missing data');
+      peak=Math.max(peak,value);
+    }
+    const delta=prior===null||current===null?null:current-prior;
+    const growth=delta===null||prior===0?null:
+      Math.abs(delta)<=Number.MAX_SAFE_INTEGER/100?delta*100/prior:delta/prior*100;
+    rows.push({id,label:label.trim(),prior,current,delta,growth,priorRank:null,currentRank:null,move:null});
+  }
+  if(selected!==undefined&&!ids.has(selected))throw new RangeError('selected must match a row id');
+  if(max!==undefined&&(!Number.isSafeInteger(max)||max<=0||max<peak))
+    throw new RangeError('max must be a positive safe integer covering both periods (largest count '+peak+')');
+
+  for(const field of ['prior','current']){
+    const ranked=rows.filter(row=>row[field]!==null).sort((a,b)=>b[field]-a[field]);
+    let rank=0;
+    ranked.forEach((row,i)=>{
+      if(!i||row[field]!==ranked[i-1][field])rank=i+1;
+      row[field+'Rank']=rank;
+    });
+  }
+  for(const row of rows){
+    if(row.priorRank!==null&&row.currentRank!==null)row.move=row.priorRank-row.currentRank;
+    Object.freeze(row);
+  }
+  // Sort true ties in source order. Near the safe-integer limit distinct
+  // fractions can round to the same percentage, so compare exact products.
+  const field=view==='growth'?'growth':'current';
+  rows.sort((a,b)=>{
+    if(a[field]===null||b[field]===null)return Number(a[field]===null)-Number(b[field]===null);
+    if(field==='current')return b.current-a.current;
+    const left=BigInt(a.current)*BigInt(b.prior),right=BigInt(b.current)*BigInt(a.prior);
+    return left===right?0:left>right?-1:1;
+  });
+  return Object.freeze({
+    unit:unit.trim(),priorLabel:priorLabel.trim(),currentLabel:currentLabel.trim(),
+    view,max:max??Math.max(1,peak),selected:selected??rows[0].id,rows:Object.freeze(rows)
+  });
+}
+
+// Two observed standings, joined by identity. Horizontal progress only
+// orders the reveal. No intermediate point represents an observed rank.
+const rankPathCache=new WeakMap();
+function rankPaths(canvas,reading,t,activeId){
+  const width=canvas.clientWidth,height=canvas.clientHeight;
+  if(!width||!height||!reading.rows.length)return;
+  const dpr=Math.min(3,Math.max(2,canvas.ownerDocument.defaultView.devicePixelRatio||1));
+  const w=Math.round(width*dpr),h=Math.round(height*dpr);
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(w/width,0,0,h/height,0,0);
+  ctx.clearRect(0,0,width,height);
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  const smooth=v=>{const u=clamp(v);return u*u*(3-2*u)};
+  let field=rankPathCache.get(canvas);
+  if(!field||field.width!==width||field.height!==height||field.reading!==reading||field.activeId!==activeId){
+    const {rows}=reading;
+    const band=height/rows.length;
+    const pitch=Math.min(parseFloat(tokens['chart.pitch'])*1.1,band*.78,width*.18);
+    const edge=Math.min(8,width*.1),span=width-2*edge;
+    // Tied items have separate label slots with the same printed rank.
+    // Keep the host's stable order and leave missing endpoints at the end.
+    const slots=key=>new Map([...rows].sort((a,b)=>(a[key]??Infinity)-(b[key]??Infinity))
+      .map((row,i)=>[row,(i+.5)*band]));
+    const prior=slots('priorRank'),current=slots('currentRank');
+    const active=rows.find(row=>row.id===activeId);
+    const paired=rows.filter(row=>row.priorRank!=null&&row.currentRank!=null);
+    const selected=paired.find(row=>row===active);
+    const marks=[],texture=[],interior=[];
+    const bins=new Map();
+    // Reserve the full animated radius. One mark at a crossing takes
+    // precedence over a pair of touching dots or a clipped stroke.
+    const stride=Math.ceil(width/pitch)+4;
+    function place(mark,list){
+      const {x,y,r}=mark;
+      const key=Math.floor(x/pitch)+Math.floor(y/pitch)*stride;
+      for(const shift of [-stride,0,stride])for(const dx of [-1,0,1]){
+        const bucket=bins.get(key+shift+dx);
+        if(!bucket)continue;
+        for(const a of bucket){
+          const room=Math.hypot(x-a.x,y-a.y)-a.r-pitch*.085;
+          if(mark.r<=room)continue;
+          // At a steep bend the chord can be shorter than the arc. Keep
+          // the endpoint and let its nearest neighbor give up a little ink.
+          if(!mark.hot||mark.end||room<r*.7)return;
+          mark.r=room;
+        }
+      }
+      if(!bins.has(key))bins.set(key,[]);
+      bins.get(key).push(mark);list.push(mark);
+    }
+    const crossings=[];
+    if(selected)for(const row of paired){
+      const from=row.priorRank-selected.priorRank,to=row.currentRank-selected.currentRank;
+      // Ties share a number. Only a reversal of
+      // strict order earns a handoff along the path.
+      if(from*to<0){
+        const left=prior.get(row)-prior.get(selected),right=current.get(row)-current.get(selected);
+        const fraction=left/(left-right);
+        // Invert smoothstep to find this crossing even on a level path.
+        crossings.push({fraction,u:.5-Math.sin(Math.asin(1-2*fraction)/3)});
+      }
+    }
+    function path(row){
+      const hot=row===selected,y0=prior.get(row),delta=current.get(row)-y0;
+      // Resample by arc length so steep climbs keep the same breathing
+      // room as level paths. The two observations stay at exact centers.
+      const parts=64,lengths=[0];
+      for(let j=1;j<=parts;j++){
+        const dy=delta*(smooth(j/parts)-smooth((j-1)/parts));
+        lengths.push(lengths[j-1]+Math.hypot(span/parts,dy));
+      }
+      const length=lengths[parts],intervals=Math.max(1,Math.round(length/pitch));
+      const size=Math.min(pitch,length/intervals);
+      let j=1;
+      for(let i=0;i<=intervals;i++){
+        const at=i*length/intervals;
+        while(j<parts&&lengths[j]<at)j++;
+        const u=i===intervals?1:(j-1+(at-lengths[j-1])/(lengths[j]-lengths[j-1]))/parts;
+        const end=i===0||i===intervals;
+        const handoff=hot&&crossings.some(c=>Math.hypot(span*(u-c.u),delta*(smooth(u)-c.fraction))<size*.8);
+        const r=size*(hot?(end?.46:.435):(end?.38:.295));
+        const mark={x:edge+span*u,y:y0+delta*smooth(u),r,hot,end,u,handoff};
+        if(end)place(mark,marks);
+        else interior.push(mark);
+      }
+    }
+    if(selected)path(selected);
+    for(const row of paired)if(row!==selected)path(row);
+    // An interpolated mark must never displace a known endpoint.
+    for(const mark of interior)place(mark,marks);
+    // Missing observations never grow a path to the bottom row.
+    const nx=Math.max(1,Math.round(span/pitch)),ny=Math.max(1,Math.round(band/pitch));
+    for(let j=0;j<ny*rows.length;j++){
+      const y=(j+.5)*band/ny;
+      for(let k=0;k<=nx;k++)place({x:edge+k*span/nx,y,r:pitch*.122},texture);
+    }
+    field={width,height,reading,activeId,texture,marks};
+    rankPathCache.set(canvas,field);
+  }
+  function dot(x,y,r,fill){
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
+  }
+  for(const p of field.texture)dot(p.x,p.y,p.r,tokens['night.grid']);
+  const lead=clamp(t)*1.21;
+  for(const {x,y,r,hot,end,u,handoff} of field.marks){
+    if(!hot){
+      ctx.globalAlpha=end?.9:.66;
+      dot(x,y,r,tokens['night.sub']);ctx.globalAlpha=1;
+      continue;
+    }
+    // An open origin traces toward a solid destination. A short brighter
+    // beat marks an actual pass, leaving the selected route in persimmon.
+    const arrived=smooth((lead-u)/.16),beat=Math.sin(Math.PI*arrived);
+    const color=beat>.44&&(handoff||end)?tokens['chart.highlight']:tokens['chart.accent'];
+    ctx.globalAlpha=.42+.58*arrived;
+    dot(x,y,r*(.72+.22*arrived+.12*beat),color);
+    ctx.globalAlpha=1;
+    if(u===0)dot(x,y,r*.43,tokens['night.paper']);
+  }
+}
+
+// Separate the question each view answers. Every track uses integer slots
+// for the active dots, quiet traces, and marks that describe the difference.
+function paintRankTrack(canvas,row,view,limit,t,oldRow){
+  const width=canvas.clientWidth,height=canvas.clientHeight;
+  if(!width||!height)return;
+  const scale=Math.min(3,Math.max(2,canvas.ownerDocument.defaultView.devicePixelRatio||1));
+  const w=Math.round(width*scale),h=Math.round(height*scale);
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(w/width,0,0,h/height,0,0);ctx.clearRect(0,0,width,height);
+  const ink=tokens['chart.ink'],orange=tokens['chart.accent'],trace=tokens['chart.inactive'];
+  const progress=v=>{const u=Math.min(1,Math.max(0,v));return u*u*(3-2*u)};
+  const volume=view==='volume';
+  const n=Math.max(1,Math.floor(width/(volume?10:20))-(volume?0:1));
+  const pitch=Math.min(11,width/(volume?n:2*n+1)),r=Math.min(pitch,9.6)*.415;
+  const count=(value,slots)=>value===null?null:Math.round(slots*(value/limit));
+  const dot=(x,y,color,phase,retiring=false)=>{
+    // The still silhouette stays readable while the emphasis moves.
+    const u=progress(phase),pulse=Math.sin(Math.PI*u);
+    const radius=retiring?r*(.39+.61*u):color?r*(.68+.32*u+.18*pulse):r*.39;
+    ctx.globalAlpha=retiring?.25+.75*u:color?.35+.65*u:1;
+    ctx.beginPath();ctx.arc(x,y,radius,0,2*Math.PI);
+    ctx.fillStyle=!retiring&&color===orange&&pulse>.8?tokens['chart.highlight']:color||trace;
+    ctx.fill();ctx.globalAlpha=1;
+  };
+  if(volume){
+    const before=count(row.prior,2*n),after=count(row.current,2*n);
+    const paired=before!==null&&after!==null;
+    const shared=paired?Math.min(before,after):Math.max(before??0,after??0);
+    const gap=paired?Math.abs(after-before):0;
+    const previous=oldRow?[count(oldRow.prior,2*n),count(oldRow.current,2*n)]:null;
+    const tone=(lane,different)=>different?orange:lane?ink:tokens['color.sub'];
+    for(const [lane,amount] of [before,after].entries()){
+      if(amount===null)continue;
+      for(let j=0;j<2*n;j++){
+        const x=(width-n*pitch)/2+(Math.floor(j/2)+.5)*pitch;
+        const y=height*.5+(lane?11:-11)+(j%2-.5)*9.5;
+        const extra=j>=shared;
+        const phase=extra?(t-.49-.32*(j-shared)/Math.max(1,gap))/.18:
+          (t-.33*j/Math.max(1,shared)-lane*.05)/.17;
+        const next=j>=amount?null:tone(lane,extra);
+        const prior=previous&&j<previous[lane]?tone(lane,previous[1-lane]!==null&&j>=previous[1-lane]):null;
+        // On a common scale matched dots stay fixed. Only the boundary
+        // advances or retreats, finishing on its new whole slot.
+        if(previous&&prior&&!next&&t<1){
+          const retreat=(previous[lane]-1-j)/Math.max(1,previous[lane]-amount);
+          dot(x,y,prior,1-(t-.5*retreat)/.42,true);
+        }else dot(x,y,next,previous&&next===prior?1:phase);
+      }
+    }
+  }else if(row.growth!==null){
+    const side=Math.sign(row.growth);
+    const amount=count(Math.abs(row.growth),3*n);
+    for(let j=0;j<3*n;j++){
+      const y=height/2+(j%3-1)*9.6;
+      for(const dir of [-1,1]){
+        const x=width/2+dir*(1+Math.floor(j/3))*pitch;
+        const fill=dir===side&&j<amount;
+        dot(x,y,fill?(side>0?orange:ink):null,(t-.72*j/Math.max(1,amount))/.24);
+      }
+    }
+    for(let j=-1;j<=1;j++)dot(width/2,height/2+j*9.6,tokens['color.sub'],1);
+  }
+}
+
+function mountRankedComparison(host,options){
+  if(!host||host.nodeType!==1||!host.ownerDocument.defaultView)throw new TypeError('A chart host element is required');
+  const doc=host.ownerDocument,win=doc.defaultView;
+  let reading=readRankedComparison(options),onChange=options.onChange;
+  const motion=win.matchMedia('(prefers-reduced-motion: reduce)');
+  const num=new Intl.NumberFormat('en-US');
+  const fmt=n=>n===null?'—':num.format(n);
+  const sign=n=>n>0?'+':n<0?'−':'';
+  const signed=n=>n===null?'—':sign(n)+fmt(Math.abs(n));
+  const percent=n=>n===null?'—':n!==0&&Math.abs(n)<.05?sign(n)+'<0.1%':sign(n)+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:1})+'%';
+  const rank=n=>n===null?'—':'#'+n;
+  function make(parent,tag,cls,text){
+    const el=doc.createElement(tag);el.className=cls;
+    if(text!==undefined)el.textContent=text;
+    parent.append(el);return el;
+  }
+  const root=make(host,'div','cp-rank');
+  const summary=make(root,'div','cp-rank-summary');
+  const hero=make(summary,'strong','cp-rank-value');
+  const context=make(summary,'div','cp-rank-context');
+  const name=make(context,'span',''),detail=make(context,'small','');
+  const board=make(root,'div','cp-rank-board');
+  const note=make(root,'div','cp-rank-note');
+  const buttons=new Map(),tracks=[];
+  let paths,limit,oldRows,disposed=false,visible=false,frame=0,start=null,mode='enter',pending=true;
+  const check=()=>{if(disposed)throw new Error('Ranked comparison has been destroyed')};
+  const current=()=>reading.rows.find(row=>row.id===reading.selected);
+  function describe(){
+    const {view,unit,selected,priorLabel,currentLabel}=reading;
+    const row=current(),{label,prior,current:now,priorRank,currentRank,delta,growth,move}=row;
+    const incomplete=delta===null,change=delta===0?'No change':signed(delta)+' '+unit;
+    const counts=fmt(prior)+' → '+fmt(now)+' '+unit;
+    hero.textContent=view==='volume'?fmt(now):view==='growth'?percent(growth):rank(currentRank);
+    name.textContent=view==='volume'?label+' · '+currentLabel:label;
+    detail.textContent=incomplete?'Missing '+[prior===null?priorLabel:'',now===null?currentLabel:''].filter(Boolean).join(' and '):
+      view==='volume'?change+' from '+priorLabel:
+      view==='growth'?prior===0?'No baseline · '+counts:counts:
+      (move===0?'Held position':(move>0?'Up ':'Down ')+Math.abs(move))+' · '+rank(priorRank)+' → '+rank(currentRank);
+    for(const el of buttons.values()){
+      const active=el.dataset.key===selected;
+      el.setAttribute('aria-pressed',String(active));
+      el.tabIndex=active&&el.dataset.side!=='prior'?0:-1;
+    }
+  }
+  function choice(parent,row,side){
+    const el=make(parent,'button','cp-rank-item');
+    el.type='button';el.dataset.key=row.id;el.dataset.side=side;
+    const summary=[row.label,reading.priorLabel+', '+(row.prior===null?'missing':fmt(row.prior)+' '+reading.unit+', rank '+row.priorRank),
+      reading.currentLabel+', '+(row.current===null?'missing':fmt(row.current)+' '+reading.unit+', rank '+row.currentRank),
+      row.growth===null?(row.prior===0?'no baseline':'change unavailable'):percent(row.growth)+' change'];
+    el.setAttribute('aria-label',summary.join('. '));
+    buttons.set(side+'|'+row.id,el);
+    return el;
+  }
+  function compose(){
+    const {rows,view,priorLabel,currentLabel,unit}=reading;
+    root.dataset.view=view;
+    buttons.clear();tracks.length=0;paths=null;board.replaceChildren();
+    const heading=make(board,'div','cp-rank-head');
+    if(view==='rank'){
+      make(heading,'span','',priorLabel);make(heading,'span','',currentLabel);
+      const field=make(board,'div','cp-rank-field');
+      const left=make(field,'div','cp-rank-side');
+      paths=make(field,'canvas','cp-rank-paths');paths.setAttribute('aria-hidden','true');
+      const right=make(field,'div','cp-rank-side');
+      const previous=[...rows].sort((a,b)=>(a.priorRank??Infinity)-(b.priorRank??Infinity));
+      for(const [period,items,parent] of [['prior',previous,left],['current',rows,right]]){
+        for(const row of items){
+          const el=choice(parent,row,period);
+          make(el,'span','cp-rank-place',rank(row[period+'Rank']));
+          const text=make(el,'span','cp-rank-label',row.label);text.title=row.label;
+        }
+      }
+      const ties=[previous,rows].some((items,j)=>items.some((row,i)=>{
+        const field=j?'currentRank':'priorRank';
+        return i&&row[field]!=null&&row[field]===items[i-1][field];
+      }));
+      note.textContent='Select a row to trace its position.'+(ties?' Equal ranks are tied.':'')+
+        (rows.some(r=>r.move===null)?' Missing counts have no path.':'');
+    }else{
+      const volume=view==='volume';
+      limit=volume?reading.max:Math.max(1,Math.ceil(rows.reduce((max,row)=>Math.max(max,Math.abs(row.growth??0)),0)/10)*10);
+      make(heading,'span','',volume?unit.charAt(0).toUpperCase()+unit.slice(1):'Change');
+      if(volume){
+        make(heading,'span','cp-rank-period',priorLabel);make(heading,'span','cp-rank-period',currentLabel);
+      }else{
+        const scale=make(heading,'span','cp-rank-scale');
+        for(const s of ['−'+fmt(limit)+'%','0','+'+fmt(limit)+'%'])make(scale,'span','',s);
+        make(heading,'span','',currentLabel);
+      }
+      const plot=make(board,'div','cp-rank-list');
+      for(const row of rows){
+        const el=choice(plot,row,'row');
+        const text=make(el,'span','cp-rank-label',row.label);text.title=row.label;
+        const canvas=make(el,'canvas','cp-rank-track');canvas.setAttribute('aria-hidden','true');
+        tracks.push({row,canvas});
+        if(volume){
+          make(el,'span','cp-rank-prior',fmt(row.prior));make(el,'span','cp-rank-number',fmt(row.current));
+        }else{
+          if(row.growth===null)make(el,'span','cp-rank-na',row.delta===null?'Missing count':'No baseline');
+          make(el,'span','cp-rank-number',percent(row.growth));
+        }
+      }
+      note.textContent=volume?'Orange shows the gap. Full track = '+fmt(limit)+'.':
+        priorLabel+' to '+currentLabel+' · Change relative to '+priorLabel+'.';
+      if(volume&&rows.some(row=>row.delta===null))note.textContent+=' A dash means missing.';
+    }
+    describe();
+  }
+  function paint(t){
+    if(paths){rankPaths(paths,reading,t,reading.selected);return}
+    tracks.forEach(({row,canvas},i)=>{
+      const part=mode==='pick'?(row.id===reading.selected?t:1):Math.min(1,Math.max(0,(t-.16*i/tracks.length)/.84));
+      paintRankTrack(canvas,row,reading.view,limit,part,mode==='update'?oldRows?.get(row.id):null);
+    });
+  }
+  function stop(){
+    if(frame)win.cancelAnimationFrame(frame);
+    frame=0;start=null;
+    for(const el of buttons.values())for(const a of el.getAnimations())a.cancel();
+  }
+  function settle(){stop();pending=false;paint(1)}
+  function tick(now){
+    frame=0;
+    if(disposed)return;
+    if(!visible||doc.hidden||motion.matches){settle();return}
+    start??=now;
+    const duration=mode==='pick'?(paths?1200:820):mode==='enter'?(paths?2250:1900):1250;
+    const t=Math.min(1,(now-start)/duration);
+    paint(t);
+    if(t<1)frame=win.requestAnimationFrame(tick);
+    else{pending=false;start=null}
+  }
+  function wake(){
+    if(!pending||frame||disposed)return;
+    if(motion.matches){settle();return}
+    if(visible&&!doc.hidden)frame=win.requestAnimationFrame(tick);
+  }
+  function begin(nextMode){
+    stop();mode=nextMode;pending=true;
+    paint(visible&&!motion.matches?0:1);wake();
+  }
+  function select(id){
+    check();
+    if(!reading.rows.some(row=>row.id===id))throw new RangeError('selected must match a row id');
+    if(reading.selected===id)return;
+    reading=Object.freeze({...reading,selected:id});describe();begin('pick');onChange?.(current());
+  }
+  const life=new win.AbortController(),listen=(el,key,fn)=>el.addEventListener(key,fn,{signal:life.signal});
+  listen(board,'click',e=>{
+    const el=e.target.closest('button');
+    if(el)select(el.dataset.key);
+  });
+  listen(board,'keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    const el=e.target.closest('button');if(!el)return;
+    const list=[...el.parentElement.children],i=list.indexOf(el);
+    const next={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:list.length-1}[e.key];
+    if(next===undefined)return;
+    e.preventDefault();
+    const target=list[Math.max(0,Math.min(list.length-1,next))];
+    target.focus({preventScroll:true});select(target.dataset.key);
+  });
+  const observer=new win.IntersectionObserver(([entry])=>{
+    if(disposed)return;
+    visible=entry.isIntersecting;
+    if(!visible&&frame)settle();
+    wake();
+  });
+  const sizes=new win.ResizeObserver(()=>{if(!disposed&&!frame)paint(1)});
+  listen(motion,'change',()=>{if(motion.matches)settle()});
+  listen(doc,'visibilitychange',()=>{if(doc.hidden&&frame)settle();else wake()});
+  compose();begin('enter');observer.observe(board);sizes.observe(board);
+  return {
+    read(){check();return reading},select,
+    update(next){
+      check();
+      let replacement=readRankedComparison(next);
+      const retain=next.selected===undefined&&replacement.rows.some(row=>row.id===reading.selected);
+      if(retain)replacement=Object.freeze({...replacement,selected:reading.selected});
+      const old=new Map(),focus=board.contains(doc.activeElement);
+      if(visible&&!motion.matches&&reading.view===replacement.view){
+        for(const [key,button] of buttons)old.set(key,button.getBoundingClientRect().top);
+      }
+      oldRows=reading.view==='volume'&&replacement.view==='volume'&&reading.unit===replacement.unit&&reading.max===replacement.max?
+        new Map(reading.rows.map(row=>[row.id,row])):null;
+      stop();reading=replacement;onChange=next.onChange;compose();begin('update');
+      if(focus)[...buttons.values()].find(b=>b.tabIndex===0)?.focus({preventScroll:true});
+      if(!paths)for(const [key,el] of buttons){
+        if(!old.has(key))continue;
+        const amount=old.get(key)-el.getBoundingClientRect().top;
+        if(Math.abs(amount)>1)el.animate([{transform:'translateY('+amount+'px)'},{transform:'none'}],
+          {duration:430,easing:tokens['motion.ease']});
+      }
+    },
+    destroy(){
+      if(disposed)return;
+      disposed=true;stop();life.abort();observer.disconnect();sizes.disconnect();root.remove();
     }
   };
 }
@@ -3453,8 +4066,12 @@ function exportShows(rows){
       ctx.fillText(text,x,y);
     }
     const light=f=>Math.max(0,1-Math.abs(t*1.42-.21-f)/.21);
-    function lattice(left,top,dx,dy,w,h){
-      for(let x=0;x<w;x++)for(let y=0;y<h;y++)dot(left+x*dx,top+y*dy,1.45,trace);
+    const clear=(px,py,r,other)=>(px-other.px)**2+(py-other.py)**2>=(r+other.r+.85)**2;
+    function lattice(left,top,dx,dy,w,h,occupied){
+      for(let x=0;x<w;x++)for(let y=0;y<h;y++){
+        const px=left+x*dx,py=top+y*dy;
+        if(occupied.every(m=>clear(px,py,1.45,m)))dot(px,py,1.45,trace);
+      }
     }
     if(type==='line'){
       const values=daily,top=300;
@@ -3465,7 +4082,6 @@ function exportShows(rows){
       // segments need no connector. Keep the trace grid out of those gaps.
       const marks=values.map((v,k)=>({px:x(k),py:y(v),r:k===peak?5.95:4.65,k}));
       const joins=[];
-      const clear=(px,py,r,other)=>Math.hypot(px-other.px,py-other.py)>=r+other.r+.85;
       for(let k=1;k<marks.length;k++){
         const a=marks[k-1],b=marks[k],dx=b.px-a.px,dy=b.py-a.py;
         const len=Math.hypot(dx,dy),r=1.65;
@@ -3504,7 +4120,18 @@ function exportShows(rows){
       });
     }else if(type==='scatter'){
       const X=n=>44+(n-400)*.68,Y=n=>159-(n-250)*.36;
-      lattice(44,33,11.333,10.5,31,13);
+      // Reserve every observation's outer halo before drawing the guides.
+      // A change in paint order must never put a guide through another show.
+      const marks=venueShows.map(s=>({px:X(s.eligible),py:Y(s.arrived),r:s.time===time?8:5.9}));
+      const guides=[];
+      function guide(px,py){
+        if(marks.every(m=>clear(px,py,1.35,m)))guides.push({px,py,r:1.35});
+      }
+      const bx=X(busy.eligible),by=Y(busy.arrived);
+      for(let a=bx-12;a>=44;a-=6)guide(a,by);
+      for(let a=by+12;a<=159;a+=6)guide(bx,a);
+      lattice(44,33,11.333,10.5,31,13,marks.concat(guides));
+      for(const {px,py,r} of guides)dot(px,py,r,orange);
       label('Check-ins',44,12,sub,'left',13);
       for(const n of [250,425,600])label(n,34,Y(n),sub,'right',13);
       for(const n of [400,650,900])label(n,X(n),176,sub,'center',13);
@@ -3513,29 +4140,30 @@ function exportShows(rows){
       for(const s of [...venueShows.filter(s=>s.time!==time),...sorted]){
         const sel=s.time===time,x=X(s.eligible),y=Y(s.arrived);
         const pulse=sel?light(sorted.indexOf(s)/3):0;
-        if(s===busy){
-          for(let a=x-12;a>=44;a-=6)dot(a,y,1.35,orange);
-          for(let a=y+12;a<=159;a+=6)dot(x,a,1.35,orange);
-        }
         dot(x,y,sel?8:5.9,'white');dot(x,y,sel?6.7+pulse:4.7,sel?pulse>.4?glow:orange:'#687674');
         if(s===busy)dot(x,y,2.4,ink);
       }
     }else if(type==='bubble'){
       const y=v=>105-(v-4)*146;
       label('Tickets per order',38,11,sub,'left',13);
-      lattice(39,32,11,146/14,33,15);
+      // Reserve the largest pulse, including the tight innermost turn
+      // of each sunflower. Use the same packing density for every night.
+      const pitch=5.04,radius=3.42,lift=.24;
+      const bubbles=shows.map((s,k)=>({
+        px:80+90*k,py:y(s.issued/s.orders),s,
+        r:Math.sqrt(Math.round(s.orders/4)-.5)*pitch+radius+lift
+      }));
+      lattice(39,32,11,146/14,33,15,bubbles);
       for(const n of [3.5,4,4.5])label(n.toFixed(1),29,y(n),sub,'right',13);
-      shows.forEach((s,k)=>{
-        const x=80+90*k,cy=y(s.issued/s.orders),hot=s===orders;
-        // Equal-density sunflower packing. Area is proportional to order count.
-        const units=s.orders/4;
+      for(const {px,py,s} of bubbles){
+        const units=s.orders/4,hot=s===orders;
         for(let j=0;j<Math.round(units);j++){
-          const r=Math.sqrt(j+.5)*4.72,a=j*2.3999632297;
-          const pulse=hot?light(r/(Math.sqrt(units)*4.72)):0;
-          dot(x+Math.sin(a)*r,cy+Math.cos(a)*r,3.42+pulse*.42,hot?pulse>.4?glow:orange:fg);
+          const r=Math.sqrt(j+.5)*pitch,a=j*2.3999632297;
+          const pulse=hot?light(Math.sqrt((j+.5)/units)):0;
+          dot(px+Math.sin(a)*r,py+Math.cos(a)*r,radius+pulse*lift,hot?pulse>.4?glow:orange:fg);
         }
-        label(s.day,x,193,sub);
-      });
+        label(s.day,px,193,sub);
+      }
     }
   }
 
@@ -4189,6 +4817,113 @@ function exportShows(rows){
   observer.observe(canvas);
   motionPref.addEventListener('change',()=>{if(motionPref.matches)finish()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()});
+})();
+
+// The build supplies mountRankedComparison and readRankedComparison from
+// chunky-pixel/ranked-comparison. Each host uses one of its three views.
+(()=>{
+  const el=name=>document.getElementById('rk-'+name);
+  const pairs=[[0,1],[1,2],[0,2]];
+  const weekdays={Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
+  const shows=Object.keys(weekdays).map(day=>venueShows.filter(s=>s.day===day));
+  const library=[
+    ['West',1480,1525,1570],['North',1150,982,1130],['Central',1024,1300,1475],
+    ['East',465,1050,1130],['South',615,582,756],['Hill',0,112,null]
+  ];
+  const views=['volume','rank','growth'],charts=[];
+  const table=el('rows'),editor=el('dialog'),json=el('json');
+  let dataset=0,period=0,config,selected='Fri',custom=false;
+  function sample(){
+    const [a,b]=pairs[period],loans=dataset===2;
+    const periods=loans?['Jan','Feb','Mar']:['5 PM','6 PM','7 PM'];
+    const key=dataset?'orders':'arrived';
+    const data=loans?library.map(([label,...n])=>({id:label,label,prior:n[a],current:n[b]})):
+      shows.map(s=>({id:s[0].day,label:weekdays[s[0].day],prior:s[a][key],current:s[b][key]}));
+    return {unit:['check-ins','orders','loans'][dataset],priorLabel:periods[a],currentLabel:periods[b],
+      max:[600,240,1600][dataset],data};
+  }
+  const fmt=n=>n===null?'—':n.toLocaleString('en-US');
+  const signed=n=>n===null?'—':(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+  function highlight(row){
+    selected=row.id;
+    for(const chart of charts)if(chart.read().selected!==selected)chart.select(selected);
+    for(const tr of table.rows){
+      const active=tr.dataset.key===selected;
+      tr.toggleAttribute('data-active',active);
+      tr.querySelector('button').setAttribute('aria-pressed',String(active));
+    }
+    const {priorLabel:a,currentLabel:b,unit}=config;
+    const {label,delta,move,prior,current}=row;
+    const movement=move===0?'held its rank':(move>0?'rose ':'fell ')+Math.abs(move)+(Math.abs(move)===1?' place':' places');
+    el('answer').textContent=delta===null?label+' has incomplete counts. A dash means missing.':
+      label+' '+movement+' from '+a+' to '+b+'. '+
+      (prior===0?'The earlier count was zero, so growth is undefined.':delta===0?'The count stayed at '+fmt(current)+'.':
+        'The count '+(delta>0?'rose':'fell')+' from '+fmt(prior)+' to '+fmt(current)+' '+unit+'.');
+  }
+  function render(options){
+    const reading=readRankedComparison(options);
+    config=options;
+    selected=options.selected??(reading.rows.some(row=>row.id===selected)?selected:reading.selected);
+    const names=custom?['Group',options.priorLabel,options.currentLabel]:
+      dataset===2?['Branch',options.priorLabel,options.currentLabel]:['Night',options.priorLabel,options.currentLabel];
+    names.forEach((label,i)=>table.closest('table').tHead.rows[0].cells[i].textContent=label);
+    table.replaceChildren();
+    for(const row of reading.rows){
+      const tr=table.insertRow();tr.dataset.key=row.id;
+      const th=document.createElement('th'),button=document.createElement('button');
+      th.scope='row';button.type='button';button.textContent=row.label;
+      th.append(button);tr.append(th);
+      tr.onclick=()=>highlight(row);
+      for(const text of [fmt(row.prior),fmt(row.current),signed(row.delta),fmt(row.priorRank)+' → '+fmt(row.currentRank)])
+        tr.insertCell().textContent=text;
+    }
+    views.forEach((view,i)=>{
+      const settings={...options,view,selected,onChange:row=>{if(selected!==row.id)highlight(row)}};
+      if(charts[i])charts[i].update(settings);
+      else charts.push(mountRankedComparison(el(view),settings));
+    });
+    highlight(reading.rows.find(r=>r.id===selected));
+    el('source').textContent=custom?'Custom data · '+options.unit:dataset===2?'Library branches · Fictional monthly loans':'JtB Ticket Desk · Dec 11–14 · Fictional shows';
+    el('period').hidden=custom;
+  }
+  function resetSample(){
+    custom=false;
+    const periods=dataset===2?['Jan','Feb','Mar']:['5','6','7'];
+    Array.from(el('period').children).forEach((button,i)=>{
+      const [a,b]=pairs[i];
+      button.textContent=periods[a]+' → '+periods[b]+(dataset===2?'':' PM');
+    });
+    render(sample());
+  }
+  wire(el('dataset'),i=>{
+    if(i===dataset&&!custom)return;
+    if((i===2)!==(dataset===2)||custom)selected=i===2?'East':'Fri';
+    dataset=i;resetSample();
+  });
+  wire(el('period'),i=>{if(period!==i){period=i;resetSample()}});
+  const status=el('status');
+  function clear(){status.textContent='';status.removeAttribute('data-error');json.removeAttribute('aria-invalid')}
+  json.oninput=clear;
+  el('input').onclick=()=>{
+    clear();json.value=JSON.stringify({...config,selected},null,2);
+    editor.showModal();json.scrollTop=0;
+  };
+  el('copy').onclick=async()=>{
+    clear();
+    try{await navigator.clipboard.writeText(json.value);status.textContent='JSON copied.'}
+    catch{json.select();status.textContent='JSON selected. Copy it with your keyboard.'}
+  };
+  el('apply').onclick=()=>{
+    let next;
+    try{next=JSON.parse(json.value);readRankedComparison(next)}
+    catch(e){
+      status.textContent=e instanceof SyntaxError?'Check the JSON syntax.':e.message;
+      status.setAttribute('data-error','');json.setAttribute('aria-invalid','true');json.focus();return;
+    }
+    custom=true;render(next);editor.close();
+    choose(el('dataset'),-1);el('dataset').firstElementChild.tabIndex=0;
+  };
+  resetSample();
 })();
 
 document.querySelectorAll(".cp-segments").forEach(trackSelection);document.querySelectorAll("select.cp-select").forEach(enhancePicker);

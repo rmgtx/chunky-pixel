@@ -1,5 +1,7 @@
 # Choosing a story card
 
+Use the [dot alignment guide](dot-alignment.md) for every visualization. Place filled edges and traces on one grid. Reserve space around exact data points before adding connectors or motion.
+
 For a new image or visualization, start with the [original artwork guide](create.md).
 
 Start with the question someone will answer. Keep the exact reading in a predictable place beneath the image. A sun can rise behind a hill, a message can receive a reply and a globe can turn toward a site. The clock, share or energy reading stays legible throughout.

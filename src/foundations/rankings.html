@@ -1,0 +1,31 @@
+<section id="rankings" aria-labelledby="rk-title" hidden>
+  <div class="rk-tools">
+    <div><h2 id="rk-title" class="cp-section">Ranked comparisons</h2><p class="cp-caption" id="rk-source"></p></div>
+    <div class="rk-filters">
+      <div class="cp-segments cp-compact" role="group" aria-label="Ranked dataset" id="rk-dataset">
+        <button aria-pressed="true">Check-ins</button><button aria-pressed="false">Orders</button><button aria-pressed="false">Loans</button>
+      </div>
+      <div class="cp-segments cp-compact" role="group" aria-label="Periods to compare" id="rk-period">
+        <button aria-pressed="true"></button><button aria-pressed="false"></button><button aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+  <div class="rk-grid">
+    <article aria-labelledby="rk-volume-title"><h3 id="rk-volume-title">Volume</h3><div id="rk-volume"></div></article>
+    <article class="rk-night" aria-labelledby="rk-place-title"><h3 id="rk-place-title">Movement in rank</h3><div id="rk-rank"></div></article>
+    <article aria-labelledby="rk-growth-title"><h3 id="rk-growth-title">Relative change</h3><div id="rk-growth"></div></article>
+    <article class="rk-ledger" aria-labelledby="rk-exact-title">
+      <div class="rk-head"><h3 id="rk-exact-title">By the numbers</h3><button id="rk-input" class="cp-button cp-compact" aria-haspopup="dialog">Chart input</button></div>
+      <p id="rk-answer" role="status"></p>
+      <table aria-labelledby="rk-exact-title"><thead><tr><th scope="col">Name</th><th scope="col"></th><th scope="col"></th><th scope="col">Gap</th><th scope="col">Rank</th></tr></thead><tbody id="rk-rows"></tbody></table>
+      <p class="cp-caption">Select a name in any chart to follow it across all three.</p>
+    </article>
+  </div>
+  <dialog id="rk-dialog" aria-labelledby="rk-dialog-title">
+    <div class="rk-head"><h3 id="rk-dialog-title">Chart input</h3><form method="dialog"><button class="cp-button cp-compact cp-ghost" type="submit">Close</button></form></div>
+    <p class="cp-caption">Enter two counts per row. Use null for a missing observation and 0 for a verified zero. Changes stay in this tab.</p>
+    <textarea class="cp-field" aria-label="Ranked comparison JSON" id="rk-json" spellcheck="false" aria-describedby="rk-status"></textarea>
+    <p id="rk-status" role="status"></p>
+    <div class="rk-head"><button class="cp-button" id="rk-copy">Copy JSON</button><button class="cp-button cp-primary" id="rk-apply">Apply data</button></div>
+  </dialog>
+</section>

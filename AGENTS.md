@@ -8,11 +8,13 @@ Start new dashboards with `color.*`, `card.*`, `layout.*` and `type.*`. Use `nig
 
 Read [Interface foundations](docs/foundations.md) for control markup, typography, interaction timing and keyboard behavior. Use [the working reference](examples/foundations/index.html) to try each state. Shared styles live in `src/ui.css`, and optional segmented navigation lives in `src/segments.js`. Use `src/picker.js` and `src/picker.css` for a single-choice dropdown. See [dashboard coverage](docs/dashboard-audit.md) for patterns in use and gaps. Keep dropdowns, menu choices, segmented selections and CTAs free of pixel illustrations. Use clear text first. A conventional Lucide utility glyph is optional. Put the expressive motion in [data states](docs/foundations.md#data-states) and story art. Rebuild the venue after changing shared styles or behavior.
 
-Use the [chart guide](docs/chart-guide.md) to choose a measure and an encoding. [Compare](examples/foundations/index.html#compare), [Charts](examples/foundations/index.html#charts) and [Grids](examples/foundations/index.html#grids) are playground prototypes. Keep exact readings visible and use motion to explain the difference or trace a selection.
+Use the [chart guide](docs/chart-guide.md) to choose a measure and an encoding. [Compare](examples/foundations/index.html#compare), [Charts](examples/foundations/index.html#charts) and [Grids](examples/foundations/index.html#grids) are playground prototypes. Keep exact readings visible and use motion to explain the difference or trace a selection. Follow the [dot alignment guide](docs/dot-alignment.md) for stacked marks, line connectors and spacing through motion.
 
 ## Reuse an interactive chart
 
 List reusable charts with `node scripts/find.mjs --charts`. For a running total with a date cutoff, run `node scripts/find.mjs --id booking-pace`. Read the [Booking Pace contract](docs/booking-pace.md) and adapt the [working example](src/pace-starter.js). Pass consecutive daily increments and a unit to `mountBookingPace`. Preserve verified zeroes and reject missing days. Check the cutoff with `readBookingPace` and keep the same axis ceiling across comparable filters. The [chart catalog](charts.json) is separate from the story IDs accepted by `mountStory`.
+
+For counts across two periods, run `node scripts/find.mjs --id ranked-comparison`. Use the [ranked comparison contract](docs/ranked-comparison.md) and [playground source](src/foundations/rankings.js). Join periods by stable group ID. Choose `volume` for counts, `growth` for percentage change or `rank` for movement in the standings. Verify ties, missing counts and zero baselines with `readRankedComparison` before mounting.
 
 ## Invent original artwork
 

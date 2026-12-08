@@ -93,8 +93,12 @@
       ctx.fillText(text,x,y);
     }
     const light=f=>Math.max(0,1-Math.abs(t*1.42-.21-f)/.21);
-    function lattice(left,top,dx,dy,w,h){
-      for(let x=0;x<w;x++)for(let y=0;y<h;y++)dot(left+x*dx,top+y*dy,1.45,trace);
+    const clear=(px,py,r,other)=>(px-other.px)**2+(py-other.py)**2>=(r+other.r+.85)**2;
+    function lattice(left,top,dx,dy,w,h,occupied){
+      for(let x=0;x<w;x++)for(let y=0;y<h;y++){
+        const px=left+x*dx,py=top+y*dy;
+        if(occupied.every(m=>clear(px,py,1.45,m)))dot(px,py,1.45,trace);
+      }
     }
     if(type==='line'){
       const values=daily,top=300;
@@ -105,7 +109,6 @@
       // segments need no connector. Keep the trace grid out of those gaps.
       const marks=values.map((v,k)=>({px:x(k),py:y(v),r:k===peak?5.95:4.65,k}));
       const joins=[];
-      const clear=(px,py,r,other)=>Math.hypot(px-other.px,py-other.py)>=r+other.r+.85;
       for(let k=1;k<marks.length;k++){
         const a=marks[k-1],b=marks[k],dx=b.px-a.px,dy=b.py-a.py;
         const len=Math.hypot(dx,dy),r=1.65;
@@ -144,7 +147,18 @@
       });
     }else if(type==='scatter'){
       const X=n=>44+(n-400)*.68,Y=n=>159-(n-250)*.36;
-      lattice(44,33,11.333,10.5,31,13);
+      // Reserve every observation's outer halo before drawing the guides.
+      // A change in paint order must never put a guide through another show.
+      const marks=venueShows.map(s=>({px:X(s.eligible),py:Y(s.arrived),r:s.time===time?8:5.9}));
+      const guides=[];
+      function guide(px,py){
+        if(marks.every(m=>clear(px,py,1.35,m)))guides.push({px,py,r:1.35});
+      }
+      const bx=X(busy.eligible),by=Y(busy.arrived);
+      for(let a=bx-12;a>=44;a-=6)guide(a,by);
+      for(let a=by+12;a<=159;a+=6)guide(bx,a);
+      lattice(44,33,11.333,10.5,31,13,marks.concat(guides));
+      for(const {px,py,r} of guides)dot(px,py,r,orange);
       label('Check-ins',44,12,sub,'left',13);
       for(const n of [250,425,600])label(n,34,Y(n),sub,'right',13);
       for(const n of [400,650,900])label(n,X(n),176,sub,'center',13);
@@ -153,29 +167,30 @@
       for(const s of [...venueShows.filter(s=>s.time!==time),...sorted]){
         const sel=s.time===time,x=X(s.eligible),y=Y(s.arrived);
         const pulse=sel?light(sorted.indexOf(s)/3):0;
-        if(s===busy){
-          for(let a=x-12;a>=44;a-=6)dot(a,y,1.35,orange);
-          for(let a=y+12;a<=159;a+=6)dot(x,a,1.35,orange);
-        }
         dot(x,y,sel?8:5.9,'white');dot(x,y,sel?6.7+pulse:4.7,sel?pulse>.4?glow:orange:'#687674');
         if(s===busy)dot(x,y,2.4,ink);
       }
     }else if(type==='bubble'){
       const y=v=>105-(v-4)*146;
       label('Tickets per order',38,11,sub,'left',13);
-      lattice(39,32,11,146/14,33,15);
+      // Reserve the largest pulse, including the tight innermost turn
+      // of each sunflower. Use the same packing density for every night.
+      const pitch=5.04,radius=3.42,lift=.24;
+      const bubbles=shows.map((s,k)=>({
+        px:80+90*k,py:y(s.issued/s.orders),s,
+        r:Math.sqrt(Math.round(s.orders/4)-.5)*pitch+radius+lift
+      }));
+      lattice(39,32,11,146/14,33,15,bubbles);
       for(const n of [3.5,4,4.5])label(n.toFixed(1),29,y(n),sub,'right',13);
-      shows.forEach((s,k)=>{
-        const x=80+90*k,cy=y(s.issued/s.orders),hot=s===orders;
-        // Equal-density sunflower packing. Area is proportional to order count.
-        const units=s.orders/4;
+      for(const {px,py,s} of bubbles){
+        const units=s.orders/4,hot=s===orders;
         for(let j=0;j<Math.round(units);j++){
-          const r=Math.sqrt(j+.5)*4.72,a=j*2.3999632297;
-          const pulse=hot?light(r/(Math.sqrt(units)*4.72)):0;
-          dot(x+Math.sin(a)*r,cy+Math.cos(a)*r,3.42+pulse*.42,hot?pulse>.4?glow:orange:fg);
+          const r=Math.sqrt(j+.5)*pitch,a=j*2.3999632297;
+          const pulse=hot?light(Math.sqrt((j+.5)/units)):0;
+          dot(px+Math.sin(a)*r,py+Math.cos(a)*r,radius+pulse*lift,hot?pulse>.4?glow:orange:fg);
         }
-        label(s.day,x,193,sub);
-      });
+        label(s.day,px,193,sub);
+      }
     }
   }
 

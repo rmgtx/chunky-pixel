@@ -20,7 +20,11 @@
       "types": "./dist/booking-pace.d.ts",
       "import": "./dist/booking-pace.js"
     },
-    "./charts": "./charts.json"
+    "./charts": "./charts.json",
+    "./ranked-comparison": {
+      "types": "./dist/ranked-comparison.d.ts",
+      "import": "./dist/ranked-comparison.js"
+    }
   },
   "files": [
     "dist",
@@ -29,14 +33,16 @@
     "DESIGN.md",
     "docs/api.md",
     "charts.json",
-    "docs/booking-pace.md"
+    "docs/booking-pace.md",
+    "docs/ranked-comparison.md",
+    "docs/dot-alignment.md"
   ],
   "scripts": {
     "icons": "node scripts/sync-icons.mjs",
     "build": "node scripts/tokens.mjs && node scripts/build.mjs",
     "check": "node scripts/tokens.mjs --check && node scripts/build.mjs --check",
     "test": "npm run check && node --test tests/*.test.mjs",
-    "test:browser": "node tests/browser.mjs && node tests/starter.mjs && node tests/foundations.mjs && node tests/inspection.mjs && node tests/navigation.mjs && node tests/states.mjs && node tests/compare.mjs && node tests/charts.mjs && node tests/chart-motion.mjs && node tests/grids.mjs && node tests/pace.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/starter.mjs && node tests/foundations.mjs && node tests/inspection.mjs && node tests/navigation.mjs && node tests/states.mjs && node tests/compare.mjs && node tests/charts.mjs && node tests/chart-motion.mjs && node tests/grids.mjs && node tests/pace.mjs && node tests/rankings.mjs",
     "sketch": "node scripts/sketch.mjs"
   }
 }

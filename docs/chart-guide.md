@@ -1,6 +1,12 @@
 # Choosing a chart
 
-Start with the decision the reader needs to make. [Compare](../examples/foundations/index.html#compare) and [Charts](../examples/foundations/index.html#charts) are offline Foundations prototypes with fictional data. Their source lives in [src/foundations](../src/foundations/). For a reusable cumulative area chart, use [Booking Pace](booking-pace.md). The remaining studies are playground examples.
+Start with the decision the reader needs to make. [Compare](../examples/foundations/index.html#compare) and [Charts](../examples/foundations/index.html#charts) are offline Foundations prototypes with fictional data. Their source lives in [src/foundations](../src/foundations/). For a reusable cumulative area chart, use [Booking Pace](booking-pace.md). For two periods by group, use [Ranked comparison](ranked-comparison.md). Check [dot alignment](dot-alignment.md) before adding a new chart or changing how its marks move.
+
+## Rank groups across two periods
+
+Open [Rankings](../examples/foundations/index.html#rankings) and follow the same group across three views. **Volume** compares counts on one scale. **Growth** compares percentage changes against each group's own baseline. **Rank** traces changes in place. A group can gain volume and still lose a place.
+
+Preserve the same reporting window and group coverage when comparing periods. Show a zero baseline as a known count with unavailable percentage growth. A missing count has no rank for that period. The [working example](ranked-comparison.md#a-working-example) includes both cases and a tie.
 
 ## Compare two JtB shows
 
