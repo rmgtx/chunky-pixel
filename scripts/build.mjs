@@ -16,11 +16,15 @@ emit('dist/index.js',js+'\nexport { catalog as stories, mountStory, readStory, t
 emit('examples/gallery/index.html',page(js,read('src/gallery/shell.html'),read('src/gallery/gallery.js')));
 emit('examples/starter/index.html',page(js,read('src/starter.html'),read('src/starter.js')));
 const lab=file=>read('src/foundations/'+file);
-const parts=['pickers','buttons','dashboard','inspection','status','states'];
+const parts=['pickers','buttons','dashboard','inspection','status','states','compare','charts'];
 let foundationShell=lab('shell.html');
 for(const part of parts)foundationShell=foundationShell.replace('<!-- '+part+' -->',()=>lab(part+'.html'));
-const labCss=['style','buttons','dashboard','inspection','status','states'].map(name=>lab(name+'.css')).join('\n');
-const demos=['demo',...parts].map(name=>lab(name+'.js')).join('\n');
+const labCss=['style','buttons','dashboard','inspection','status','states','compare','charts'].map(name=>lab(name+'.css')).join('\n');
+const demos=[
+  'const venueShows='+JSON.stringify(JSON.parse(lab('venue-sample.json')))+';',
+  read('src/art/land.js'),lab('atlas-art.js'),
+  ...['demo',...parts].map(name=>lab(name+'.js'))
+].join('\n');
 emit('examples/foundations/index.html',page(
   ['const tokens='+JSON.stringify(t)+';',controls].join('\n'),
   foundationShell.replace('/* LOCAL */',()=>labCss),demos));

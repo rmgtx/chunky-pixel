@@ -105,3 +105,19 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
  nav a svg,#pointer,#pointer .rays,.swatch span{transition:none!important;translate:none!important;scale:none!important}
  dialog[open]{animation:none}
 }
+
+@media(max-width:1190px){
+ .mast{row-gap:18px}
+ #sections{width:100%}
+ #sections button{flex:1 1 auto;padding-inline:8px}
+}
+@media(max-width:815px){
+ #sections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+ #sections button{padding-inline:2px}
+}
+@media(max-width:428px){
+ #sections button{font-size:12px;line-height:1.13}
+}
+@media(max-width:360px){
+ #sections button{font-size:11px;letter-spacing:-.045em}
+}

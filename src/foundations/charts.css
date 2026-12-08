@@ -1,0 +1,54 @@
+.atlas-intro,.atlas-title,.atlas-actions,.atlas-stat{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.atlas-intro{padding:0 4px;margin-bottom:var(--cp-layout-gap);flex-wrap:wrap}
+.atlas-intro .cp-caption{margin-top:4px}
+#atlas-announcement{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#atlas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cp-layout-gap)}
+#atlas-grid article{display:flex;flex-direction:column;container-type:inline-size;padding:24px 26px 20px;--tone:var(--cp-color-sub);--rule:var(--cp-color-line)}
+#atlas-grid .atlas-night{background:var(--cp-night-paper);color:var(--cp-night-ink);--tone:var(--cp-night-sub);--rule:var(--cp-night-line)}
+.atlas-title h3{margin:0;font-size:clamp(19px,4.6cqi,23px);font-weight:var(--cp-type-medium);letter-spacing:-.04em;line-height:1.15}
+.atlas-title span{color:var(--tone);font-size:var(--cp-type-caption);white-space:nowrap}
+.atlas-plot{margin:16px 0 12px;display:grid;align-items:center;aspect-ratio:400/208}
+.atlas-plot canvas{display:block;width:100%;height:auto}
+.atlas-stat{justify-content:start;line-height:1.22;gap:14px}
+.atlas-stat strong{font-size:clamp(32px,8cqi,44px);font-weight:var(--cp-type-medium);letter-spacing:-.055em;line-height:1.05;white-space:nowrap}
+.atlas-stat span{font-size:clamp(14px,3.15cqi,16px);letter-spacing:-.022em}
+.atlas-stat small{color:var(--tone);font-size:var(--cp-type-caption);display:block;margin-top:3px}
+.atlas-actions{border-top:1px solid var(--rule);padding-top:14px;margin-top:auto;gap:5px}
+.atlas-reading{padding-bottom:18px}
+.atlas-actions>.cp-button{color:var(--tone);padding-inline:9px}
+.atlas-night .atlas-actions>.cp-button:hover{background:var(--cp-night-line)}
+.atlas-night .cp-segments{background:var(--cp-night-line)}
+.atlas-night .cp-segments>button[aria-pressed=false]{color:var(--cp-night-ink)}
+.atlas-night .cp-segments>button[aria-pressed=false]:hover{background:#515e62}
+.atlas-night :is(button,.cp-segments>button):focus-visible{outline-color:var(--cp-night-light)}
+.atlas-actions .cp-segments>button{min-width:60px}
+.atlas-actions .cp-segments{overflow:clip}
+#atlas-detail{width:min(94vw,565px);max-height:85dvh;overflow:auto;padding:0 22px 22px}
+#atlas-detail .flex{position:sticky;top:0;z-index:1;background:var(--cp-color-paper);padding:20px 0 12px}
+#atlas-detail form{margin:0}
+#atlas-detail p{margin:6px 0 14px;line-height:1.47;font-size:var(--cp-type-caption)}
+#atlas-detail a{display:inline;color:var(--cp-color-link-hover);text-decoration:underline}
+#charts table{border-collapse:collapse;width:100%;font-size:var(--cp-type-caption);text-align:right}
+#charts :is(td,th){padding:10px 6px;border-bottom:1px solid var(--cp-color-line);font-weight:var(--cp-type-regular)}
+#charts th{color:var(--cp-color-sub)}
+#charts :is(td,th):first-child{text-align:left}
+#charts tbody th{color:inherit}
+#charts .atlas-cross{font-size:clamp(13px,3.3cqi,17px)}
+#charts .atlas-cross td{padding:clamp(6px,2.1cqi,12px) 4px;position:relative}
+#charts .atlas-cross [data-spot]{background:var(--cp-color-tint);font-weight:var(--cp-type-medium)}
+#charts .atlas-cross svg{display:block;width:100%;height:auto;max-width:70px;margin:6px 0 0 auto;stroke:none}
+#charts .atlas-cross td[data-peak]{color:var(--cp-color-link-hover)}
+@media(max-width:940px){#atlas-grid{gap:12px}#atlas-grid article{padding:20px}}
+@media(max-width:745px){#atlas-grid{grid-template-columns:1fr}.atlas-intro{gap:10px}}
+@container(max-width:380px){
+ .atlas-actions .cp-segments>button{min-width:0;font-size:13px;padding-inline:9px}
+ .atlas-actions>.cp-button{padding-inline:5px;font-size:13px}
+ .atlas-stat{gap:10px}.atlas-stat small,.atlas-title span{font-size:13px}
+ .atlas-plot{margin:14px 0}
+}
+@container(max-width:315px){
+ .atlas-actions .cp-segments>button{font-size:12px;padding-inline:6px}
+ .atlas-title h3{font-size:18px}.atlas-stat small{font-size:12px}
+ .atlas-actions{flex-wrap:wrap}.atlas-stat strong{font-size:29px}
+}
+@media(max-width:390px){#atlas-grid article{padding:16px}#atlas-detail{padding-inline:14px}#atlas-detail :is(td,th){padding:9px 3px;font-size:12px}}

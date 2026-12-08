@@ -11,6 +11,7 @@ Clone this repo, then open any example’s `index.html` in a browser. The commit
 | Try | What to explore |
 | --- | --- |
 | [Foundations](examples/foundations/index.html) · [preview](examples/foundations/preview.png) · [implementation](docs/foundations.md) | Try [four animated data states](examples/foundations/index.html#states) · [motion preview](examples/foundations/states.gif). Filter a show table, save a view and inspect [gate arrivals](examples/foundations/inspection.png). See the [Ticket Desk review](docs/dashboard-audit.md). |
+| [Compare](examples/foundations/index.html#compare) · [Charts](examples/foundations/index.html#charts) · [chart guide](docs/chart-guide.md) | Compare two JtB shows [three ways in motion](examples/foundations/compare.gif). Explore [ten chart types](examples/foundations/charts.png), including seven that share a showtime. |
 | [Three-card starter](examples/starter/index.html) · [source](src/starter.js) | Switch performances. See the same scans become three metrics with different denominators. |
 | [Story gallery](examples/gallery/index.html) · [catalog](stories.json) | 21 cards, 63 readings and seven projected studies. Filter by style, story, motion or topic. Open any card for its data requirements and limits. |
 | [Solar dashboard](examples/solar/index.html) · [preview](examples/solar/preview.png) | One location selection coordinates a sunrise, target, hourly curve and globe. |

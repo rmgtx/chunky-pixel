@@ -1,0 +1,300 @@
+// Three independent sample domains. Each selection updates all views of that sample.
+(()=>{
+  const sources={
+    shows:{choices:['5 PM','6 PM','7 PM'],index:1},
+    traffic:{choices:['Search','Referrals','Direct'],values:[500,300,200],index:0},
+    solar:{choices:['Lisbon','Austin','Kyoto'],values:[64,52,39],index:0}
+  };
+  const fmt=n=>n.toLocaleString('en-US');
+  const rate=s=>100*s.arrived/s.eligible;
+  const maxBy=(rows,get)=>rows.reduce((a,b)=>get(b)>get(a)?b:a);
+  const sum=values=>values.reduce((a,b)=>a+b,0);
+  const dates=venueShows[0].bookings.map((_,i)=>new Date(Date.UTC(2025,10,13+i))
+    .toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}));
+  const times=sources.shows.choices;
+  const nights=[...new Set(venueShows.map(s=>s.day))];
+  const series=times.map(time=>{
+    const shows=venueShows.filter(s=>s.time===time);
+    const daily=dates.map((_,i)=>sum(shows.map(s=>s.bookings[i])));
+    let total=0;
+    const cumulative=daily.map(n=>total+=n);
+    return {time,shows,daily,cumulative,total,peak:daily.indexOf(Math.max(...daily)),
+      busy:maxBy(shows,s=>s.arrived),best:maxBy(shows,rate),rush:maxBy(shows,s=>s.intervals[3]),
+      orders:maxBy(shows,s=>s.orders)};
+  });
+  const cards=[
+    ['line','Daily bookings','Line','shows',true],
+    ['bar','Check-ins by night','Bar','shows'],
+    ['map','Solar output by site','Map','solar'],
+    ['area','Tickets booked to date','Area','shows'],
+    ['scatter','Tickets vs. check-ins','Scatter','shows'],
+    ['crosstab','Turnout by show','Crosstab','shows'],
+    ['pie','Share of visits','Pie','traffic'],
+    ['treemap','Traffic by source','Treemap','traffic'],
+    ['heatmap','Final 15 minutes','Heatmap','shows'],
+    ['bubble','Order size and volume','Bubble','shows',true]
+  ];
+  function describe({type,source}){
+    const {index:i,choices,values}=sources[source];
+    if(source!=='shows'){
+      const site=source==='solar',value=values[i];
+      return {stat:site?[value+' kWh',choices[i]+' · daily output','Selected site in orange']:
+          [value/10+'%',choices[i]+' · '+value+' of 1,000 visits','One dot = 5 visits'],
+        note:site?'The line connects the site name to its location. The marker identifies the selected site. Read the energy output below.':
+          'The highlight follows the selected source through its share of 1,000 visits. Both charts use the same 200 dots.',
+        head:site?['Site','Daily output (kWh)']:['Source','Visits','Share'],
+        rows:choices.map((name,k)=>site?[name,values[k]]:[name,values[k],values[k]/10+'%'])};
+    }
+    const {shows,time,peak,daily,cumulative,total,busy,best,rush,orders}=series[i];
+    switch(type){
+      case 'line':case 'area':{
+        const line=type==='line';
+        return {stat:line?[daily[peak],'tickets on '+dates[peak],'Peak day · Four '+time+' shows']:
+          [fmt(total),'tickets booked','Four '+time+' shows · Through Dec 14'],
+          note:(line?'Follow the 32 daily counts from left to right. Orange marks the busiest booking day.':
+            'Each column adds that day’s bookings to the running total. Each whole dot represents about 200 tickets.')+' All four '+time+' shows combined.',
+          head:['Booking day','Daily','To date'],rows:dates.map((date,k)=>[date,daily[k],fmt(cumulative[k])])};
+      }
+      case 'bar':return {stat:[busy.arrived,'check-ins · '+busy.day+' at '+time,'Busiest night · One dot ≈ 10 people'],
+        note:'All four columns have room for 960 people. The highlight picks out the busiest night above the quietest night’s count.',
+        head:['Night','Check-ins','Capacity'],rows:shows.map(s=>[s.day,s.arrived,s.capacity])};
+      case 'scatter':return {stat:[busy.arrived,'of '+busy.eligible+' tickets scanned','Most check-ins · '+busy.day+' at '+time],
+        note:'Each point is one performance. Read eligible tickets horizontally and check-ins vertically. Orange picks out the four '+time+' shows in order of ticket count.',
+        head:['Show','Eligible','Check-ins'],rows:venueShows.map(s=>[s.day+' '+s.time,s.eligible,s.arrived])};
+      case 'crosstab':return {stat:[rate(best).toFixed(1)+'%','best turnout · '+best.day+' at '+time,best.arrived+' of '+best.eligible+' eligible tickets'],
+        note:'Each cell divides check-ins by eligible tickets. A full row of ten dots means 100%. The tinted column follows the chosen showtime.',
+        head:['Show','In','Eligible','Turnout'],rows:venueShows.map(s=>[s.day+' '+s.time,s.arrived,s.eligible,rate(s).toFixed(1)+'%'])};
+      case 'heatmap':return {stat:[rush.intervals[3],'arrivals · '+rush.day+' at '+time,'Busiest final 15 minutes at '+time],
+        note:'First scans in the 15 minutes before each show. Follow the selected column to its busiest window. Darker cells mean more arrivals.',
+        head:['Night',...times],rows:nights.map(day=>[day,...venueShows.filter(s=>s.day===day).map(s=>s.intervals[3])])};
+      case 'bubble':return {stat:[orders.orders,'orders · '+orders.day+' at '+time,'Area = orders · Height = tickets per order'],
+        note:'Bubble area shows order volume, with roughly four orders per dot. Height shows average tickets per order. Orange marks the night with the most orders.',
+        head:['Night','Orders','Tickets','Average'],rows:shows.map(s=>[s.day,s.orders,s.issued,(s.issued/s.orders).toFixed(2)])};
+    }
+  }
+
+  // The chart is complete at t=0. A passing highlight traces the reading
+  // order without inventing intermediate counts or changing the scales.
+  function render(card,t){
+    const {type,source,ctx,night}=card,index=sources[source].index;
+    ctx.setTransform(3,0,0,3,0,0);ctx.clearRect(0,0,400,208);
+    if(source!=='shows')return atlasArt(type,ctx,t,index);
+    const {shows,daily,cumulative,peak,busy,orders,rush,time}=series[index];
+    const trace=tokens[night?'night.grid':'chart.grid'],sub=tokens[night?'night.sub':'color.sub'];
+    const fg=night?tokens['night.ink']:ink,glow=tokens['chart.highlight'];
+    function dot(x,y,r,color){
+      ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+    }
+    function label(text,x,y,color=sub,align='center',size=14,bold=false){
+      ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';
+      ctx.font=(bold?'600 ':'500 ')+size+'px "Helvetica Neue", Arial, sans-serif';
+      ctx.fillText(text,x,y);
+    }
+    const light=f=>Math.max(0,1-Math.abs(t*1.42-.21-f)/.21);
+    function lattice(left,top,dx,dy,w,h){
+      for(let x=0;x<w;x++)for(let y=0;y<h;y++)dot(left+x*dx,top+y*dy,1.45,trace);
+    }
+    if(type==='line'||type==='area'){
+      const line=type==='line',values=line?daily:cumulative,top=line?300:3000;
+      const x=k=>43+k*11.2,y=value=>171-150*value/top;
+      for(const v of [0,top/2,top])label(fmt(v),34,y(v),sub,'right',13);
+      for(const k of [0,10,20,31])label(dates[k],x(k),195,sub,k===0?'left':k===31?'right':'center',13);
+      if(line){
+        lattice(43,21,11.2,10,32,16);
+        values.forEach((v,k)=>{
+          if(!k)return;
+          const x0=x(k-1),y0=y(values[k-1]),dx=x(k)-x0,dy=y(v)-y0;
+          const steps=Math.round(Math.hypot(dx,dy)/5.2);
+          for(let j=1;j<steps;j++){
+            const u=j/steps;
+            dot(x0+dx*u,y0+dy*u,1.65,light((k-1+u)/31)>.45?glow:sub);
+          }
+        });
+        values.forEach((v,k)=>{
+          const pulse=light(k/31);
+          dot(x(k),y(v),(k===peak?6.1:4.4)+pulse, k===peak?orange:pulse>.38?glow:fg);
+          if(k===peak)label(v,x(k)+(k<2?13:0),y(v)-16,fg,k<2?'left':'center',14,true);
+        });
+      }else{
+        values.forEach((v,k)=>{
+          const n=Math.round(v/200);
+          for(let j=0;j<15;j++){
+            const pulse=light(k/31);
+            dot(x(k),166-j*10,j<n?4.22+pulse*.45:1.45,j>=n?trace:pulse>.45?glow:j===n-1?ink:orange);
+          }
+        });
+      }
+    }else if(type==='bar'){
+      const base=Math.round(Math.min(...shows.map(s=>s.arrived))/10);
+      shows.forEach((s,k)=>{
+        const x=50+100*k,n=Math.round(s.arrived/10),hot=s===busy;
+        for(let j=0;j<96;j++){
+          const pulse=hot&&j>=base&&j<n?light((j-base)/Math.max(1,n-base-1)):0;
+          dot(x+((j%8)-3.5)*10.6,167-Math.floor(j/8)*11.5,
+            j<n?4.44+.6*pulse:1.8,j>=n?trace:hot?pulse>.4?glow:orange:ink);
+        }
+        label(s.arrived,x,13,hot?tokens['color.link-hover']:fg,'center',16,true);
+        label(s.day,x,194,sub);
+      });
+    }else if(type==='scatter'){
+      const X=n=>44+(n-400)*.68,Y=n=>159-(n-250)*.36;
+      lattice(44,33,11.333,10.5,31,13);
+      label('Check-ins',44,12,sub,'left',13);
+      for(const n of [250,425,600])label(n,34,Y(n),sub,'right',13);
+      for(const n of [400,650,900])label(n,X(n),176,sub,'center',13);
+      label('Eligible tickets',214,196,sub,'center',13);
+      const sorted=[...shows].sort((a,b)=>a.eligible-b.eligible);
+      for(const s of [...venueShows.filter(s=>s.time!==time),...sorted]){
+        const sel=s.time===time,x=X(s.eligible),y=Y(s.arrived);
+        const pulse=sel?light(sorted.indexOf(s)/3):0;
+        if(s===busy){
+          for(let a=x-12;a>=44;a-=6)dot(a,y,1.35,orange);
+          for(let a=y+12;a<=159;a+=6)dot(x,a,1.35,orange);
+        }
+        dot(x,y,sel?8:5.9,'white');dot(x,y,sel?6.7+pulse:4.7,sel?pulse>.4?glow:orange:'#687674');
+        if(s===busy)dot(x,y,2.4,ink);
+      }
+    }else if(type==='heatmap'){
+      const colors=['#ffdac1','#ff995f','#dc480e','#782306'];
+      times.forEach((hour,k)=>label(hour,104+116*k,12,k===index?ink:sub,'center',14,k===index));
+      nights.forEach((day,n)=>{
+        const y=42+n*38;
+        label(day,1,y,sub,'left',14);
+        times.forEach((hour,k)=>{
+          const s=venueShows.find(s=>s.day===day&&s.time===hour);
+          const v=s.intervals[3],x=104+k*116;
+          const color=colors[Number(v>=150)+Number(v>=200)+Number(v>=250)];
+          for(let j=0;j<24;j++){
+            const pulse=k===index?light((n+j%8/8)/4):0;
+            dot(x-49+j%8*8.5,y+(Math.floor(j/8)-1)*8.5,3.52+pulse*.58,color);
+          }
+          label(v,x+51,y,fg,'right',14,s===rush);
+          if(k===index){
+            const cursor=light(n/3);
+            if(s===rush||cursor>0)for(let j=0;j<8;j++)dot(x+23+4*j,y+11,s===rush?1.55:1.5*cursor,orange);
+          }
+        });
+      });
+      ['<150','150–199','200–249','250+'].forEach((v,k)=>{
+        dot(12+k*103,194,5.6,colors[k]);label(v,24+k*103,194,sub,'left',13);
+      });
+    }else if(type==='bubble'){
+      const y=v=>105-(v-4)*146;
+      label('Tickets per order',38,11,sub,'left',13);
+      lattice(39,32,11,146/14,33,15);
+      for(const n of [3.5,4,4.5])label(n.toFixed(1),29,y(n),sub,'right',13);
+      shows.forEach((s,k)=>{
+        const x=80+90*k,cy=y(s.issued/s.orders),hot=s===orders;
+        // Equal-density sunflower packing. Area is proportional to order count.
+        const units=s.orders/4;
+        for(let j=0;j<Math.round(units);j++){
+          const r=Math.sqrt(j+.5)*4.72,a=j*2.3999632297;
+          const pulse=hot?light(r/(Math.sqrt(units)*4.72)):0;
+          dot(x+Math.sin(a)*r,cy+Math.cos(a)*r,3.42+pulse*.42,hot?pulse>.4?glow:orange:fg);
+        }
+        label(s.day,x,193,sub);
+      });
+    }
+  }
+
+  function cross(card){
+    const {index}=sources.shows;
+    const rows=nights.map(day=>{
+      const cells=times.map((time,k)=>{
+        const s=venueShows.find(s=>s.day===day&&s.time===time);
+        const color=k===index?orange:ink;
+        const marks=Array.from({length:10},(_,j)=>'<circle cx="'+(j*10+5)+'" cy="5" r="4" fill="'+
+          (j<Math.round(rate(s)/10)?color:'#d5d7d1')+'"/>').join('');
+        return '<td'+(k===index?' data-spot':'')+(s===series[index].best?' data-peak':'')+'>'+rate(s).toFixed(1)+
+          '%<svg viewBox="0 0 100 10" aria-hidden="true">'+marks+'</svg></td>';
+      });
+      return '<tr><th scope="row">'+day+'</th>'+cells.join('')+'</tr>';
+    });
+    card.plot.innerHTML='<table class="atlas-cross" aria-label="Turnout by night and time"><thead><tr><th scope="col">Night</th>'+
+      times.map((time,k)=>'<th scope="col"'+(k===index?' data-spot':'')+'>'+time+'</th>').join('')+
+      '</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+  }
+
+  const detail=$('#atlas-detail');
+  function open(title,description,head,rows){
+    $('#atlas-title').textContent=title;
+    $('#atlas-body').innerHTML='<p>'+description+'</p><table aria-label="'+title+'"><thead><tr>'+
+      head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+
+      rows.map(([label,...cells])=>'<tr><th scope="row">'+label+'</th>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+
+      '</tbody></table>';
+    detail.showModal();detail.scrollTop=0;
+  }
+  $('#atlas-about').onclick=()=>open('Research notes',
+    '<a href="https://aclanthology.org/2026.findings-eacl.177.pdf#page=12" target="_blank" rel="noopener">DashboardQA, Table 8</a> counted 298 visuals on 112 curated Tableau Public dashboards. These ten chart types appeared most often in that sample. The last three tied.</p><p>A separate <a href="https://www.tableau.com/sites/default/files/2024-12/Analyzing_Dashboard_Design_in_the_Wild.pdf#page=8" target="_blank" rel="noopener">census of 25,620 dashboards</a> also found bars, lines, maps and tables common. Both studies cover Tableau Public. All examples here use fictional data.',
+    ['Chart type','Instances'],[['Line',86],['Bar',79],['Area',31],['Scatter',30],['Map',25],['Crosstab',12],['Pie',9],['Bubble',7],['Heatmap',7],['Treemap',7]]);
+
+  function update(card){
+    const {index}=sources[card.source],{stat}=describe(card);
+    choose(card.group,index);
+    card.reading.innerHTML='<strong>'+stat[0]+'</strong><span>'+stat[1]+'<small>'+stat[2]+'</small></span>';
+    if(card.type==='crosstab')cross(card);
+    card.start=null;card.done=false;
+  }
+  const views=cards.map(([type,title,kind,source,night])=>{
+    const el=document.createElement('article');
+    el.dataset.chart=type;el.setAttribute('aria-labelledby','atlas-'+type);
+    if(night)el.className='atlas-night';
+    const {index,choices}=sources[source];
+    el.innerHTML='<div class="atlas-title"><h3 id="atlas-'+type+'">'+title+'</h3><span>'+kind+'</span></div>'+
+      '<div class="atlas-plot">'+(type==='crosstab'?'':'<canvas width="1200" height="624" aria-hidden="true"></canvas>')+'</div>'+
+      '<div class="atlas-reading"><div class="atlas-stat"></div></div>'+
+      '<div class="atlas-actions"><div class="cp-segments cp-compact" role="group" aria-label="'+title+'">'+
+      choices.map((label,k)=>'<button type="button" aria-pressed="'+(index===k)+'">'+label+'</button>').join('')+
+      '</div><button class="cp-button cp-compact cp-ghost" type="button" aria-label="Data for '+title+'">Data</button></div>';
+    $('#atlas-grid').append(el);
+    const group=el.querySelector('.cp-segments'),plot=el.querySelector('.atlas-plot');
+    const card={type,source,night,group,plot,reading:el.querySelector('.atlas-stat'),ctx:plot.querySelector('canvas')?.getContext('2d')};
+    wire(group,k=>{
+      if(sources[source].index===k)return;
+      sources[source].index=k;
+      $('#atlas-announcement').textContent=choices[k]+(source==='shows'?' selected for seven Ticket Desk charts.':
+        source==='traffic'?' selected for both traffic charts.':' selected for the map.')+' '+describe(card).stat.join(' · ');
+      for(const peer of views)if(peer.source===source)update(peer);
+      wake();
+    });
+    el.querySelector('.cp-button').onclick=()=>{
+      const {note,head,rows}=describe(card);
+      open(title+(source==='shows'?' · '+times[sources.shows.index]:''),note,head,rows);
+    };
+    update(card);
+    return card;
+  });
+  let frame=0;
+  function wake(){
+    if(!frame&&!document.hidden&&!$('#charts').hidden)frame=requestAnimationFrame(step);
+  }
+  function step(now){
+    frame=0;
+    if(document.hidden||$('#charts').hidden)return;
+    for(const card of views){
+      if(!card.visible||card.done)continue;
+      card.start??=now;
+      const t=motionPref.matches?1:Math.min(1,(now-card.start)/1350);
+      if(card.ctx)render(card,t);
+      else if(!motionPref.matches){
+        card.plot.querySelectorAll('td[data-spot] svg').forEach((row,k)=>{
+          row.querySelectorAll('circle[fill="'+orange+'"]').forEach((mark,j)=>{
+            mark.animate([{fill:orange},{fill:tokens['chart.highlight']},{fill:orange}],{duration:340,delay:185*k+43*j});
+          });
+        });
+      }
+      card.done=!card.ctx||t===1;
+      if(!card.done)wake();
+    }
+  }
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries)views.find(c=>c.plot===entry.target).visible=entry.isIntersecting;
+    wake();
+  });
+  for(const card of views)observer.observe(card.plot);
+  motionPref.addEventListener('change',()=>{
+    if(motionPref.matches)for(const animation of $('#atlas-grid').getAnimations({subtree:true}))animation.cancel();
+    wake();
+  });
+  document.addEventListener('visibilitychange',wake);
+})();

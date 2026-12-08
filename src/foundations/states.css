@@ -39,7 +39,3 @@
   .state-key{font-size:13px;padding-inline:10px}
 }
 @media(max-width:370px){#states article{padding:13px 14px 16px}}
-@media(max-width:590px){
-  #sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
-  #sections button{grid-column:span 1}
-}

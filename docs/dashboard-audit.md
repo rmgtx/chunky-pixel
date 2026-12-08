@@ -58,8 +58,12 @@ The quorum reviewed the venue, Solar, Foundations, starter and 21 story entries 
 
 Audience dots now use the same denominator as the accompanying percentage. Solar's site rows use one dot per kWh out of the 80 kWh goal. The starter names reservations and first scans separately. The arrival window identifies its interval, and gate labels describe the ten-minute windows.
 
+## Compare and Charts
+
+[Compare](../examples/foundations/index.html#compare) pairs any two shows across check-ins, turnout and arrival windows. [Charts](../examples/foundations/index.html#charts) links seven JtB views by showtime and adds one solar map and two linked traffic studies. Both are playground prototypes. The [chart guide](chart-guide.md) covers the research, denominators and sample data.
+
 ### Next opportunities, in order
 
 1. **Make time grids readable without opening a key.** Start with Weekly activity. Anchor the selected week, show Monday through Sunday down the side, and give dot size a reference. Carry explicit before/after ranges into the arrival matrix where space permits.
-2. **Help people compare two shows.** Test a simple comparison of attendance count, eligible tickets and turnout side by side. Use the Thursday and Saturday example to see whether readers can distinguish staffing demand from turnout.
+2. **Test the comparison with readers.** Ask which show had the larger crowd, which had higher turnout and which had more arrivals in the final 15 minutes. Swap Thursday and Saturday and check that readers give the same answers.
 3. **Validate the stills with readers.** Give someone a phone-width image for five seconds. Ask what the largest number measures, what a full field means and which show leads. Repeat with a zero and an unavailable reading. Save the stills that pass as regression references.

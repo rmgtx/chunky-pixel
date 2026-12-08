@@ -1,0 +1,51 @@
+# Choosing a chart
+
+Start with the decision the reader needs to make. [Compare](../examples/foundations/index.html#compare) and [Charts](../examples/foundations/index.html#charts) are offline Foundations prototypes with fictional data. Their source lives in [src/foundations](../src/foundations/). They have no public component API.
+
+## Compare two JtB shows
+
+Start with Thursday at 6 PM and Saturday at 5 PM. Swap their positions and check that each answer stays with its show. See the [animated comparison](../examples/foundations/compare.gif) and the [ten settled charts](../examples/foundations/charts.png).
+
+| Question | Reading | What the dots explain |
+| --- | --- | --- |
+| Which crowd was larger? | Thursday by 64 check-ins, 563 to 499. | One dot per seat. Only the extra check-ins light up in orange. |
+| Which show had higher turnout? | Saturday by 7.3 percentage points, 499 of 602 eligible tickets versus 563 of 745. | Two 100-dot fields put both rates on the same scale. One dot is about one percentage point. |
+| When did the crowds differ most? | Thursday had 38 more arrivals in the first 15 minutes **after** showtime. Saturday had 18 more in the final 15 minutes **before** it. | Mirrored rows align the same windows. Each dot represents about five first scans. Read the labels for exact counts. |
+
+Keep the shared portion still. Highlight only the gap, then leave it visible. Compute differences from the underlying values before rounding. A small difference can fit inside one dot, so the labels must carry the answer even with reduced motion.
+
+## Ten chart types
+
+The counts below come from [Kartha et al., DashboardQA, Findings of EACL 2026, Table 8](https://aclanthology.org/2026.findings-eacl.177.pdf#page=12). These ten types account for 293 of 298 chart instances across 112 curated interactive Tableau Public dashboards. The last three tie. The sample gives us a reproducible starting point, with no claim of a universal ranking across products.
+
+| Chart | Instances | Question in the playground |
+| --- | ---: | --- |
+| Line | 86 | On which days did ticket bookings spike? |
+| Bar | 79 | Which night had the most check-ins at this showtime? |
+| Area | 31 | How many tickets had been booked by each date? |
+| Scatterplot | 30 | How do check-ins vary with the number of eligible tickets? |
+| Map | 25 | Where is the selected solar site, and how many kWh did it generate? |
+| Crosstab | 12 | What was the exact turnout rate for a given day and showtime? |
+| Pie | 9 | What share of visits came from each source? |
+| Bubble | 7 | Did the night with the most orders (area) also have the most tickets per order (height)? |
+| Heatmap | 7 | Which shows drew the most arrivals in the 15 minutes before showtime? |
+| Treemap | 7 | How does the same traffic mix divide a rectangle? |
+
+The [census of 25,620 Tableau Public dashboards, section V.A.1](https://www.tableau.com/sites/default/files/2024-12/Analyzing_Dashboard_Design_in_the_Wild.pdf#page=8) measured the share of **dashboards containing a type**. Bars appeared on 60%, lines and maps each on 25%, and tables on 24%. A dashboard with three lines contributes once to that measure and three times to an instance count.
+
+A [2011 TDWI survey of business intelligence teams](https://cdnlarge.tableausoftware.com/sites/default/files/whitepapers/tdwi_bpreport_q111_vra_tableau.pdf#page=19) also put bars, lines and tables first. Respondents reported substantial use of bullet graphs as well. That older survey covers a different audience and relies on estimates, so its results stay separate from the observed counts above.
+
+Seven Ticket Desk charts share a showtime. Choose 6 PM to follow all four 6 PM shows. The line and area charts combine their bookings. The bar chart compares the four nights. Keep axes stable and let the highlight lead the eye to the peak or selected column.
+
+The solar map links a site label to its location. Marker size indicates focus. The pie and treemap use the same 1,000 visits, with five visits per dot. Highlighting a source preserves its share in both views.
+
+## Refresh the sample
+
+The [snapshot](../src/foundations/venue-sample.json) aggregates 12 fictional shows from the [Ticket Desk fixture](../examples/venue/src/fixture.ts). After changing the fixture, run the following from the repo root with Node 22.13 or newer.
+
+```sh
+node --experimental-strip-types scripts/venue-sample.mjs
+npm run build
+```
+
+Use `node --experimental-strip-types scripts/venue-sample.mjs --check` to verify the snapshot without rewriting it.
