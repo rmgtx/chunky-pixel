@@ -1,0 +1,35 @@
+<section id="grids" aria-label="Time grids" hidden>
+  <article id="show-grid" aria-labelledby="show-grid-title">
+    <div class="sg-head">
+      <div>
+        <h2 class="cp-section" id="show-grid-title">Arrivals by show</h2>
+        <p class="cp-caption">JtB Ticket Desk · Dec 11–14 · Sample data</p>
+      </div>
+      <div id="sg-filter" class="cp-segments cp-compact" role="group" aria-label="Filter arrival matrix by showtime">
+        <button aria-pressed="true">All shows</button><button aria-pressed="false">5 PM</button><button aria-pressed="false">6 PM</button><button aria-pressed="false">7 PM</button>
+      </div>
+    </div>
+    <div class="sg-summary">
+      <div class="sg-reading" aria-live="polite" aria-atomic="true">
+        <strong id="sg-value"></strong><div><span id="sg-leader"></span><small id="sg-focus"></small></div>
+      </div>
+      <div class="sg-description">
+        <span id="sg-total"></span>
+        <small id="sg-coverage"></small>
+      </div>
+    </div>
+    <div class="sg-narrow">
+      <select id="sg-window" class="cp-select" aria-label="Arrival matrix window"></select>
+    </div>
+    <table aria-label="First scans by show and arrival window" aria-describedby="sg-key">
+      <thead>
+        <tr class="sg-bands"><th></th><th colspan="4" scope="colgroup">Minutes before showtime</th><th colspan="3" scope="colgroup">Minutes after showtime</th><th></th></tr>
+        <tr id="sg-axis"><th scope="col">Show</th><th scope="col" class="sg-all">Total</th></tr>
+      </thead>
+      <tbody id="sg-rows"></tbody>
+    </table>
+    <div id="sg-key"><span>One full dot = 20 arrivals. A smaller dot shows the remainder.</span><span class="sg-hint">Choose a column to compare that window below.</span></div>
+  </article>
+  <!-- grid-difference -->
+  <!-- grid-calendar -->
+</section>

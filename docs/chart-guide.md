@@ -27,6 +27,30 @@ Drag or tap the booking chart to set the cutoff. With the chart focused, use arr
 
 Compute differences from raw counts before rounding. Keep the mark for each position whole. Distinguish an occupied position waiting for emphasis from an empty position. Start movement when enough of the plot is visible, let it finish, and hold the answer. Changing the data or returning to the section starts another reading. A date adjustment takes effect immediately. Reduced motion goes straight to the same final frame.
 
+## Time grids
+
+Open [Grids](../examples/foundations/index.html#grids) or [view all three stills](../examples/foundations/grids.png). The two arrival studies share the selected window. Filtering the matrix keeps the two shows in the difference grid available for comparison. Weekly activity uses a separate fictional visits series.
+
+### Arrivals by show
+
+[Watch the matrix](../examples/foundations/grid-arrivals.gif). Start with the last 15 minutes before showtime. Saturday at 5 PM leads with 274 arrivals. Select 6 PM. Thursday leads with 256. Its marks stay the same size and in the same place. Only rows leaving or entering the filter recede or fill in. The headline and window total use the active shows.
+
+Every window has 14 positions. Each full dot represents 20 arrivals, and a smaller whole circle carries a remainder. Preserve a minimum visible size for small counts. Print each exact number. A verified zero has an empty field and a printed 0. An unavailable count has a dash and no field. Mark every tied leader.
+
+Choose a column or use the arrow keys, Home and End on its heading. On narrow screens a picker selects one window across all 12 shows. The fourteen positions fit in one row. Keep the total for each performance visible.
+
+### Arrival difference
+
+[Watch the paired grids](../examples/foundations/grid-difference.gif). Compare Thursday at 6 PM with Saturday at 5 PM. Saturday leads by 18 in the last 15 minutes before showtime. Switch to the first 15 minutes afterward. Thursday leads by 38.
+
+Use a pair of 280-position fields when the sample fits and exact differences matter. One dot represents one first scan. Equal quantities occupy mirrored positions. An orange dot accounts for one additional arrival. Matching counts do not imply the same people attended both shows. On a reversal, let departures recede and resolve the new lead after the common quantity. A tie leaves no orange dots.
+
+### Weekly activity
+
+[Watch the calendar](../examples/foundations/grid-calendar.gif). Choose a Monday heading to inspect a week. Switch four-week periods to keep that relative column selected. The calendar uses circle area for daily volume and prints each count. The detail chart uses one dot per visit and holds the first matching positions in place. The darkest day is the busiest. The week of Dec 1–7 had 440 visits, up 31 from Nov 24–30.
+
+The source files are [grids.js](../src/foundations/grids.js), [grid-difference.js](../src/foundations/grid-difference.js) and [grid-calendar.js](../src/foundations/grid-calendar.js). The arrival views exchange a zero-based interval index through `grid-window`. On interruption, start from the painted frame. Keep the final numbers readable throughout and paint the settled image immediately under reduced motion. See the [browser checks](../tests/grids.mjs) for the fixed-scale and motion assertions.
+
 ## Ten chart types
 
 The counts below come from [Kartha et al., DashboardQA, Findings of EACL 2026, Table 8](https://aclanthology.org/2026.findings-eacl.177.pdf#page=12). These ten types account for 293 of 298 chart instances across 112 curated interactive Tableau Public dashboards. The last three tie. The sample gives us a reproducible starting point, with no claim of a universal ranking across products.

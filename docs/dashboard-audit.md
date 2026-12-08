@@ -62,8 +62,12 @@ Audience dots now use the same denominator as the accompanying percentage. Solar
 
 [Compare](../examples/foundations/index.html#compare) pairs any two shows across check-ins, turnout and arrival windows. [Charts](../examples/foundations/index.html#charts) links seven JtB views by showtime and adds one solar map and two linked traffic studies. Both are playground prototypes. The [chart guide](chart-guide.md) covers the research, denominators and sample data.
 
+## Time grids
+
+[Grids](../examples/foundations/index.html#grids) trials one scale across arrival filters, shared window selection with a paired comparison, and dated weekly columns with a fixed size key. See [the guide](chart-guide.md#time-grids) for the examples. These are offline studies. Ticket Desk and the original gallery card retain their existing implementations.
+
 ### Next opportunities, in order
 
-1. **Make time grids readable without opening a key.** Start with Weekly activity. Anchor the selected week, show Monday through Sunday down the side, and give dot size a reference. Carry explicit before/after ranges into the arrival matrix where space permits.
+1. **Check the time grids with readers.** Ask which show led in the last 15 minutes, then filter to 6 PM. Confirm readers can explain why Thursday’s 256 did not change. Test the weekly pattern at phone width before promoting either study into a shared component.
 2. **Test the comparison with readers.** Ask which show had the larger crowd, which had higher turnout and which had more arrivals in the final 15 minutes. Swap Thursday and Saturday and check that readers give the same answers.
 3. **Validate the stills with readers.** Give someone a phone-width image for five seconds. Ask what the largest number measures, what a full field means and which show leads. Repeat with a zero and an unavailable reading. Save the stills that pass as regression references.

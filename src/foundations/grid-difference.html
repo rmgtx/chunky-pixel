@@ -1,0 +1,32 @@
+<article id="gap-grid" aria-labelledby="gap-heading">
+  <div class="gap-tools">
+    <h2 id="gap-heading" class="cp-section">Arrival difference</h2>
+    <div id="gap-period" class="cp-segments cp-compact" role="group" aria-label="Minutes from showtime"></div>
+    <div class="gap-narrow"><select id="gap-window" aria-label="Arrival window" class="cp-select cp-compact"></select></div>
+  </div>
+  <div class="gap-stage">
+    <div class="gap-side">
+      <div class="gap-side-head">
+        <select class="cp-select cp-compact" id="gap-a" aria-label="Left show"></select>
+        <strong class="gap-count"></strong>
+      </div>
+      <canvas width="1000" height="700" aria-hidden="true"></canvas>
+    </div>
+    <div class="gap-reading" aria-live="polite" aria-atomic="true">
+      <strong id="gap-lead"></strong>
+      <div><span id="gap-unit"></span><span id="gap-winner"></span></div>
+      <p id="gap-when"></p>
+    </div>
+    <div class="gap-side">
+      <div class="gap-side-head">
+        <select class="cp-select cp-compact" id="gap-b" aria-label="Right show"></select>
+        <strong class="gap-count"></strong>
+      </div>
+      <canvas width="1000" height="700" aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <div class="gap-key">
+    <span>1 dot = 1 arrival</span>
+    <div><span id="gap-common"></span><span id="gap-extra"></span></div>
+  </div>
+</article>
