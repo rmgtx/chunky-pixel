@@ -6,6 +6,8 @@ Resolve paths from the checkout root, three levels above this folder. Start with
 
 For buttons, fields, type or interaction work, start with docs/foundations.md and examples/foundations/index.html. Use the shared control classes in dist/chunky.css.
 
+For findings read docs/findings.md. Use cp-finding and cp-status in dist/chunky.css. Derive each claim from the evidence and pair the written status with the correct light or dark token pair.
+
 For cumulative daily counts, run `node scripts/find.mjs --id booking-pace` and read docs/booking-pace.md. Adapt src/pace-starter.js using `mountBookingPace` and `readBookingPace`. Pass consecutive daily increments. Keep the exact counts and date control accessible. Chart IDs from charts.json use their own APIs.
 
 Use the [dot alignment guide](../../../docs/dot-alignment.md) for every visualization. Place filled edges and traces on one grid. Reserve space around exact data points before adding connectors or motion.

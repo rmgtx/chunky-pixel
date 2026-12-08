@@ -151,7 +151,7 @@ try {
       assert.equal(await p.innerText('.spec .cp-reading'),'123,456');
     }
     if(id==='motion'){
-      assert.ok((await p.locator('.graph').first().boundingBox()).width>180);
+      assert.ok((await p.locator('#motion .graph').first().boundingBox()).width>180);
       await p.getByRole('button',{name:'Show details'}).click();
       assert.ok(await p.locator('#motion dialog').isVisible());
       await p.keyboard.press('Escape');

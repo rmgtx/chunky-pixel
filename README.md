@@ -10,6 +10,7 @@ Clone this repo, then open any example’s `index.html` in a browser. The commit
 
 | Try | What to explore |
 | --- | --- |
+| [Findings](examples/foundations/index.html#findings) · [motion preview](examples/foundations/findings.gif) · [component guide](docs/findings.md) | Compare a headline, an arrival brief and a coverage notice. Change the showtime or scan reports, then copy status colors for paper and night. |
 | [Ranked comparisons](examples/foundations/index.html#rankings) · [motion preview](examples/foundations/rankings.gif) · [source](src/foundations/rankings.js) · [integration guide](docs/ranked-comparison.md) | Follow one group across two periods. Compare counts, percentage growth and changes in place. |
 | [Booking Pace](examples/pace/index.html) · [motion preview](examples/pace/preview.gif) · [source](src/pace-starter.js) · [integration guide](docs/booking-pace.md) | Explore cumulative counts across different datasets. Drag the date to separate earlier activity from what followed. |
 | [Foundations](examples/foundations/index.html) · [preview](examples/foundations/preview.png) · [implementation](docs/foundations.md) | Try [four animated data states](examples/foundations/index.html#states) · [motion preview](examples/foundations/states.gif). Filter a show table, save a view and inspect [gate arrivals](examples/foundations/inspection.png). See the [Ticket Desk review](docs/dashboard-audit.md). |

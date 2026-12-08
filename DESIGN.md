@@ -13,6 +13,26 @@ colors:
   night-paper: "#171e21"
   night-ink: "#fffdfa"
   night-sub: "#bec4c2"
+  status-neutral-ink: "#575952"
+  status-neutral-tint: "#f1f1ee"
+  status-neutral-night-ink: "#bec4c2"
+  status-neutral-night-tint: "#374042"
+  status-positive-ink: "#23643d"
+  status-positive-tint: "#e6f3e9"
+  status-positive-night-ink: "#a3e2b7"
+  status-positive-night-tint: "#1e392f"
+  status-caution-ink: "#805604"
+  status-caution-tint: "#fff2d2"
+  status-caution-night-ink: "#f5d48a"
+  status-caution-night-tint: "#403421"
+  status-unknown-ink: "#415f78"
+  status-unknown-tint: "#e9eff6"
+  status-unknown-night-ink: "#b3cee6"
+  status-unknown-night-tint: "#273947"
+  status-urgent-ink: "#9a2635"
+  status-urgent-tint: "#fce8e8"
+  status-urgent-night-ink: "#ffb2b2"
+  status-urgent-night-tint: "#46292e"
 typography:
   heading:
     fontFamily: "Helvetica Neue"
@@ -93,6 +113,10 @@ Chunky Pixel pairs an exact reading with a recognizable action. A clock sits bel
 ## Interactive charts
 
 Use [Booking Pace](docs/booking-pace.md) for daily counts that accumulate over time. Move the date to separate the running total from later growth. Keep dates, exact counts and the daily ledger accessible. For two periods, use [ranked comparisons](docs/ranked-comparison.md) to compare volume, relative change or movement in rank. Keep row IDs stable across updates. Discover chart contracts with `node scripts/find.mjs --charts`.
+
+## Text-first findings
+
+Use the [finding patterns](docs/findings.md) for a lead, a short observation or a coverage notice. Write the claim first and support it with counts, period and denominator. Withhold rankings when coverage is incomplete. Pair neutral, positive, caution, unknown and urgent colors with explicit text and the matching surface tokens.
 
 ## Creative latitude
 

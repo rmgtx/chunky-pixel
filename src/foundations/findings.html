@@ -1,0 +1,55 @@
+<section id="findings" hidden aria-labelledby="fd-title">
+  <div class="fd-tools">
+    <div><h2 class="cp-section" id="fd-title">Show findings</h2><p class="cp-caption">JtB Ticket Desk · Dec 11–14, 2025 · Fictional data</p></div>
+    <div class="fd-filters">
+      <div class="cp-segments cp-compact" id="fd-times" role="group" aria-label="Finding showtime">
+        <button aria-pressed="false">5 PM</button><button aria-pressed="false">6 PM</button><button aria-pressed="true">7 PM</button>
+      </div>
+      <div class="cp-segments cp-compact" id="fd-modes" role="group" aria-label="Scan report scenario">
+        <button aria-pressed="true">Complete</button><button aria-pressed="false">Partial</button><button aria-pressed="false">Pending</button><button aria-pressed="false">Conflict</button>
+      </div>
+    </div>
+  </div>
+  <div id="fd-live" role="status" aria-atomic="true"></div>
+  <div class="fd-grid">
+    <article class="cp-finding" data-layout="lead" aria-labelledby="fd-claim">
+      <div class="cp-finding-top"><span id="fd-scope"></span><span class="cp-status" id="fd-state"></span></div>
+      <h3 class="cp-finding-title" id="fd-claim"></h3>
+      <p class="cp-finding-proof" id="fd-proof"></p>
+      <div class="cp-finding-foot" id="fd-evidence"></div>
+    </article>
+    <article class="cp-finding" data-surface="night" aria-labelledby="fd-arrival">
+      <div class="cp-finding-top"><span>Final 15 minutes</span><span class="cp-status" id="fd-rush-state"></span></div>
+      <h3 class="cp-finding-title" id="fd-arrival"></h3>
+      <p class="cp-finding-proof" id="fd-rush-proof"></p>
+      <div id="fd-arch" role="img">
+        <svg class="graph" aria-hidden="true" viewBox="0 0 260 136"></svg>
+        <span id="fd-share"></span>
+      </div>
+      <div id="fd-window" class="cp-finding-foot"></div>
+    </article>
+    <article class="cp-finding" data-layout="notice" aria-labelledby="fd-head">
+      <div class="fd-notice">
+        <div class="fd-guidance">
+          <span class="cp-status" id="fd-coverage"></span>
+          <h3 class="cp-finding-title" id="fd-head"></h3>
+          <p class="cp-finding-proof" id="fd-next"></p>
+        </div>
+        <button class="cp-button" id="fd-open" aria-haspopup="dialog">View reports<span data-cp-glyph="table"></span></button>
+      </div>
+    </article>
+  </div>
+  <div class="fd-tools fd-key"><div><h3 class="cp-section">Status colors</h3>
+    <p class="cp-caption">Select a label to copy its text and background colors as CSS.</p></div>
+    <div class="cp-segments cp-compact" id="fd-surface" role="group" aria-label="Status preview surface">
+      <button aria-pressed="true">Paper</button><button aria-pressed="false">Night</button>
+    </div>
+  </div>
+  <div id="fd-palette" data-surface="paper"></div>
+  <dialog id="fd-dialog" aria-labelledby="fd-dialog-title">
+    <div class="fd-tools"><h3 id="fd-dialog-title" class="cp-section"></h3><form method="dialog"><button class="cp-button cp-compact cp-ghost cp-icon" aria-label="Close reports" autofocus><span data-cp-glyph="close"></span></button></form></div>
+    <p id="fd-description" class="cp-caption"></p>
+    <table aria-labelledby="fd-dialog-title" aria-describedby="fd-description"><thead><tr><th scope="col">Night</th><th scope="col">Eligible</th><th scope="col">Check-ins</th><th scope="col">Turnout</th><th scope="col">Last 15 min</th></tr></thead><tbody id="fd-body"></tbody></table>
+    <p id="fd-math" class="cp-caption"></p>
+  </dialog>
+</section>

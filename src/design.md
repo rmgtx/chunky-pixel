@@ -6,6 +6,10 @@ Chunky Pixel pairs an exact reading with a recognizable action. A clock sits bel
 
 Use [Booking Pace](docs/booking-pace.md) for daily counts that accumulate over time. Move the date to separate the running total from later growth. Keep dates, exact counts and the daily ledger accessible. For two periods, use [ranked comparisons](docs/ranked-comparison.md) to compare volume, relative change or movement in rank. Keep row IDs stable across updates. Discover chart contracts with `node scripts/find.mjs --charts`.
 
+## Text-first findings
+
+Use the [finding patterns](docs/findings.md) for a lead, a short observation or a coverage notice. Write the claim first and support it with counts, period and denominator. Withhold rankings when coverage is incomplete. Pair neutral, positive, caution, unknown and urgent colors with explicit text and the matching surface tokens.
+
 ## Creative latitude
 
 Invent freely inside the visual language. Take the principle behind a reference card into a new setting. Subject, viewpoint, silhouette, negative space, geometry and choreography are open. Preserve an honest reading, whole marks, visible grid traces and meaningful action. A still frame can tell the whole story. Use [the original artwork workflow](docs/create.md) to try a new idea before adding it to the catalog.

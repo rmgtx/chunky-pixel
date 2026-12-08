@@ -8,6 +8,8 @@ Start new dashboards with `color.*`, `card.*`, `layout.*` and `type.*`. Use `nig
 
 Read [Interface foundations](docs/foundations.md) for control markup, typography, interaction timing and keyboard behavior. Use [the working reference](examples/foundations/index.html) to try each state. Shared styles live in `src/ui.css`, and optional segmented navigation lives in `src/segments.js`. Use `src/picker.js` and `src/picker.css` for a single-choice dropdown. See [dashboard coverage](docs/dashboard-audit.md) for patterns in use and gaps. Keep dropdowns, menu choices, segmented selections and CTAs free of pixel illustrations. Use clear text first. A conventional Lucide utility glyph is optional. Put the expressive motion in [data states](docs/foundations.md#data-states) and story art. Rebuild the venue after changing shared styles or behavior.
 
+For text-first summaries use [findings and status colors](docs/findings.md). Pair a scoped claim with evidence and a written status. Use `cp-finding`, `cp-status` and the `status.*` roles in the shared stylesheet. Check incomplete inputs before naming a leader.
+
 Use the [chart guide](docs/chart-guide.md) to choose a measure and an encoding. [Compare](examples/foundations/index.html#compare), [Charts](examples/foundations/index.html#charts) and [Grids](examples/foundations/index.html#grids) are playground prototypes. Keep exact readings visible and use motion to explain the difference or trace a selection. Follow the [dot alignment guide](docs/dot-alignment.md) for stacked marks, line connectors and spacing through motion.
 
 ## Reuse an interactive chart

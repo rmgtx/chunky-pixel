@@ -15,7 +15,7 @@ const paceJs='const tokens='+JSON.stringify(t)+';\n'+pace;
 const paceTypes=read('src/pace-types.d.ts');
 const ranks=['rank-model','rank-paths','ranked-comparison'].map(name=>read('src/'+name+'.js')).join('\n');
 const rankTypes=read('src/rank-types.d.ts');
-const chartCss=read('src/pace.css')+read('src/rank.css');
+const componentCss=read('src/pace.css')+read('src/rank.css')+read('src/finding.css');
 emit('dist/ranked-comparison.js','const tokens='+JSON.stringify(t)+';\n'+ranks+'\nexport { mountRankedComparison, readRankedComparison };\n');
 emit('dist/ranked-comparison.d.ts',rankTypes);
 emit('dist/booking-pace.js',paceJs+'\nexport { mountBookingPace, readBookingPace };\n');
@@ -23,23 +23,23 @@ emit('dist/booking-pace.d.ts',paceTypes);
 emit('examples/pace/index.html',page([paceJs,controls].join('\n'),
   read('src/pace-starter.html'),read('src/pace-starter.js'),read('src/pace.css')));
 const iconNames=new Script(read('src/lucide.js')+'\nObject.keys(iconPaths)').runInNewContext();
-emit('dist/chunky.css',css+chartCss);
+emit('dist/chunky.css',css+componentCss);
 emit('dist/index.js',js+'\n'+pace+'\n'+ranks+'\nexport { catalog as stories, mountStory, readStory, trackSelection, enhancePicker, icon, mountBookingPace, readBookingPace, mountRankedComparison, readRankedComparison };\n');
 emit('examples/gallery/index.html',page(js,read('src/gallery/shell.html'),read('src/gallery/gallery.js')));
 emit('examples/starter/index.html',page(js,read('src/starter.html'),read('src/starter.js')));
 const lab=file=>read('src/foundations/'+file);
-const parts=['pickers','buttons','dashboard','inspection','status','states','compare','charts','grids','grid-difference','grid-calendar','rankings'];
+const parts=['pickers','buttons','dashboard','inspection','status','states','compare','charts','grids','grid-difference','grid-calendar','rankings','findings'];
 let foundationShell=lab('shell.html');
 for(const part of parts)foundationShell=foundationShell.replace('<!-- '+part+' -->',()=>lab(part+'.html'));
-const labCss=['style','buttons','dashboard','inspection','status','states','compare','charts','grids','grid-difference','grid-calendar','rankings'].map(name=>lab(name+'.css')).join('\n');
+const labCss=['style','buttons','dashboard','inspection','status','states','compare','charts','grids','grid-difference','grid-calendar','rankings','findings'].map(name=>lab(name+'.css')).join('\n');
 const demos=[
   'const venueShows='+JSON.stringify(JSON.parse(lab('venue-sample.json')))+';',
-  read('src/art/land.js'),lab('atlas-art.js'),pace,ranks,lab('arrival-heat.js'),
+  read('src/art/land.js'),lab('atlas-art.js'),pace,ranks,lab('arrival-heat.js'),lab('finding-data.js'),
   ...['demo',...parts].map(name=>lab(name+'.js'))
 ].join('\n');
 emit('examples/foundations/index.html',page(
   ['const tokens='+JSON.stringify(t)+';',controls].join('\n'),
-  foundationShell.replace('/* LOCAL */',()=>labCss),demos,chartCss));
+  foundationShell.replace('/* LOCAL */',()=>labCss),demos,componentCss));
 const data=cards.filter(c=>c.binding==='data');
 const fields=c=>Object.entries(c.samples[0].data).map(([name,x])=>JSON.stringify(name)+': '+typeof x).join('; ');
 emit('dist/index.d.ts',`// Generated from stories.json and chart declarations
@@ -75,6 +75,9 @@ console.log((check?'Verified ':'Built ')+cards.length+' stories and '+data.lengt
 const lines=['---','version: alpha','name: Chunky Pixel','description: Dashboard stories in whole dots and projected 3D.','colors:'];
 for(const key of ['page','paper','ink','sub','line','accent','focus'])lines.push('  '+key+': "'+t['color.'+key]+'"');
 for(const key of ['paper','ink','sub'])lines.push('  night-'+key+': "'+t['night.'+key]+'"');
+for(const role of ['neutral','positive','caution','unknown','urgent']){
+  for(const part of ['ink','tint','night-ink','night-tint'])lines.push('  status-'+role+'-'+part+': "'+t['status.'+role+'.'+part]+'"');
+}
 lines.push('typography:');
 for(const name of ['heading','title','section','label','body','control','reading','caption']){
   lines.push('  '+name+':','    fontFamily: '+JSON.stringify(t['type.family'].split(',')[0].replaceAll('"','')),

@@ -2,6 +2,10 @@
 
 Open the [interactive reference](../examples/foundations/index.html) from a checkout. Change a button, copy its HTML, type a long label, test a selection or compare the timing curves. The reference uses the [shipped CSS](../dist/chunky.css). Its Save view action demonstrates local feedback for the current page session.
 
+## Findings and status
+
+Use the [finding guide](findings.md) for lead, brief and notice markup. Switch reporting scenarios in [the playground](../examples/foundations/index.html#findings) to compare a complete set of shows with missing or conflicting counts.
+
 ## Hierarchy
 
 Give each group one obvious next action. A dark primary button works for an export. A date picker beside it is secondary. Cancel sits quietly next to Save. Keep persimmon available for illustrated subjects, chosen marks and small cues. Use shape, a label or position to repeat the meaning of a color.

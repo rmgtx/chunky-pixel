@@ -623,6 +623,244 @@
       "$description": "Stage lights on a dark field."
     }
   },
+  "status": {
+    "$description": "Status labels and paired background tints. Always state the meaning in text. Reserve persimmon for the subject or selection.",
+    "neutral": {
+      "$description": "A scheduled or informational state without a judgment.",
+      "ink": {
+        "$type": "color",
+        "$value": "{color.muted-ink}",
+        "$description": "Neutral status text on paper or its matching tint."
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "{color.page}",
+        "$description": "Background for neutral status text on paper."
+      },
+      "night-ink": {
+        "$type": "color",
+        "$value": "{night.sub}",
+        "$description": "Neutral status text on night or its matching tint."
+      },
+      "night-tint": {
+        "$type": "color",
+        "$value": "{night.line}",
+        "$description": "Background for neutral status text on night."
+      }
+    },
+    "positive": {
+      "$description": "A confirmed favorable outcome against an explicit goal. A larger count alone does not imply success.",
+      "ink": {
+        "$type": "color",
+        "$value": "{color.positive}",
+        "$description": "Positive status text on paper or its matching tint."
+      },
+      "tint": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.90196078,
+            0.95294118,
+            0.91372549
+          ],
+          "hex": "#e6f3e9"
+        },
+        "$description": "Background for positive status text on paper."
+      },
+      "night-ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.63921569,
+            0.88627451,
+            0.71764706
+          ],
+          "hex": "#a3e2b7"
+        },
+        "$description": "Positive status text on night or its matching tint."
+      },
+      "night-tint": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.11764706,
+            0.22352941,
+            0.18431373
+          ],
+          "hex": "#1e392f"
+        },
+        "$description": "Background for positive status text on night."
+      }
+    },
+    "caution": {
+      "$description": "A condition to review, such as a pending check or an approaching threshold.",
+      "ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.50196078,
+            0.3372549,
+            0.01568627
+          ],
+          "hex": "#805604"
+        },
+        "$description": "Caution status text on paper or its matching tint."
+      },
+      "tint": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.94901961,
+            0.82352941
+          ],
+          "hex": "#fff2d2"
+        },
+        "$description": "Background for caution status text on paper."
+      },
+      "night-ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.96078431,
+            0.83137255,
+            0.54117647
+          ],
+          "hex": "#f5d48a"
+        },
+        "$description": "Caution status text on night or its matching tint."
+      },
+      "night-tint": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.25098039,
+            0.20392157,
+            0.12941176
+          ],
+          "hex": "#403421"
+        },
+        "$description": "Background for caution status text on night."
+      }
+    },
+    "urgent": {
+      "$description": "A confirmed issue requiring timely action. Name the action or decision in text.",
+      "ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.60392157,
+            0.14901961,
+            0.20784314
+          ],
+          "hex": "#9a2635"
+        },
+        "$description": "Urgent status text on paper or its matching tint."
+      },
+      "tint": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.98823529,
+            0.90980392,
+            0.90980392
+          ],
+          "hex": "#fce8e8"
+        },
+        "$description": "Background for urgent status text on paper."
+      },
+      "night-ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.69803922,
+            0.69803922
+          ],
+          "hex": "#ffb2b2"
+        },
+        "$description": "Urgent status text on night or its matching tint."
+      },
+      "night-tint": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2745098,
+            0.16078431,
+            0.18039216
+          ],
+          "hex": "#46292e"
+        },
+        "$description": "Background for urgent status text on night."
+      }
+    },
+    "unknown": {
+      "$description": "Evidence is missing or inconclusive. Identify the missing observation and withhold the verdict.",
+      "ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.25490196,
+            0.37254902,
+            0.47058824
+          ],
+          "hex": "#415f78"
+        },
+        "$description": "Unknown status text on paper or its matching tint."
+      },
+      "tint": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.91372549,
+            0.9372549,
+            0.96470588
+          ],
+          "hex": "#e9eff6"
+        },
+        "$description": "Background for unknown status text on paper."
+      },
+      "night-ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.70196078,
+            0.80784314,
+            0.90196078
+          ],
+          "hex": "#b3cee6"
+        },
+        "$description": "Unknown status text on night or its matching tint."
+      },
+      "night-tint": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.15294118,
+            0.22352941,
+            0.27843137
+          ],
+          "hex": "#273947"
+        },
+        "$description": "Background for unknown status text on night."
+      }
+    }
+  },
   "chart": {
     "ink": {
       "$type": "color",

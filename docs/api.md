@@ -1,5 +1,9 @@
 # Chart and story card APIs
 
+## Text-first findings
+
+The [finding cards and status labels](findings.md) use semantic HTML with `cp-finding` and `cp-status` classes from the distribution stylesheet. No JavaScript import is required.
+
 ## Interactive charts
 
 For cumulative daily counts, use [Booking Pace](booking-pace.md) with `mountBookingPace(host, options)` and `readBookingPace(options)`. [Open the standalone example](../examples/pace/index.html) or run `node scripts/find.mjs --id booking-pace` to see its inputs. The [chart catalog](../charts.json) has its own contracts. The story methods and accepted IDs below apply only to story cards.

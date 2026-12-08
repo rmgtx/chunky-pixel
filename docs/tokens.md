@@ -15,6 +15,7 @@ Choose a role before choosing a color. Use `color.ink` for the reading, `color.s
 | --- | --- |
 | `palette`, `space` | Raw sRGB colors and spacing steps in pixels. Prefer the corresponding semantic name when one exists. |
 | `color`, `night` | Page, panel, ink, secondary copy, borders and interaction roles. Night is an explicit surface treatment. |
+| `status` | [Five semantic roles](findings.md#choose-a-status-by-its-meaning) with ink and tint pairs for paper and night surfaces. Use a written label for every state. |
 | `type` | System font stack, weights, sizes, unitless line heights and tracking factors. Set tabular figures on readings. |
 | `layout`, `card`, `control`, `dialog` | Gallery widths and gaps, artwork and copy insets, corners, shadows, control heights and inspector measurements. |
 | `chart` | Artboard dimensions, flat dot geometry, active and inactive colors, decorative grid and highlights. |

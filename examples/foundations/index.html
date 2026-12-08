@@ -156,6 +156,26 @@
   --cp-space-48: 48px;
   --cp-space-6: 6px;
   --cp-space-8: 8px;
+  --cp-status-caution-ink: #805604;
+  --cp-status-caution-night-ink: #f5d48a;
+  --cp-status-caution-night-tint: #403421;
+  --cp-status-caution-tint: #fff2d2;
+  --cp-status-neutral-ink: var(--cp-color-muted-ink);
+  --cp-status-neutral-night-ink: var(--cp-night-sub);
+  --cp-status-neutral-night-tint: var(--cp-night-line);
+  --cp-status-neutral-tint: var(--cp-color-page);
+  --cp-status-positive-ink: var(--cp-color-positive);
+  --cp-status-positive-night-ink: #a3e2b7;
+  --cp-status-positive-night-tint: #1e392f;
+  --cp-status-positive-tint: #e6f3e9;
+  --cp-status-unknown-ink: #415f78;
+  --cp-status-unknown-night-ink: #b3cee6;
+  --cp-status-unknown-night-tint: #273947;
+  --cp-status-unknown-tint: #e9eff6;
+  --cp-status-urgent-ink: #9a2635;
+  --cp-status-urgent-night-ink: #ffb2b2;
+  --cp-status-urgent-night-tint: #46292e;
+  --cp-status-urgent-tint: #fce8e8;
   --cp-type-body: 16px;
   --cp-type-body-leading: 1.42;
   --cp-type-body-tracking: -0.016;
@@ -407,6 +427,55 @@ select[hidden]+.cp-picker{display:inline-flex}
  .cp-rank-head,.cp-rank-item{padding-inline:4px}
  .cp-rank[data-view=growth] :is(.cp-rank-head,.cp-rank-item){grid-template-columns:max(25%,62px) minmax(0,1fr) 22%}
 }
+/* Findings are ordinary HTML. The host owns the claim, evidence and state. */
+.cp-finding{
+  --finding-ink:var(--cp-color-ink);--finding-sub:var(--cp-color-sub);--finding-rule:var(--cp-color-line);
+  box-sizing:border-box;display:flex;flex-direction:column;gap:18px;min-width:0;
+  background:var(--cp-color-paper);color:var(--finding-ink);box-shadow:var(--cp-card-shadow);
+  border-radius:var(--cp-card-radius);padding:clamp(20px,2.6vw,32px);container-type:inline-size;
+  font:var(--cp-type-regular) var(--cp-type-body)/1.4 var(--cp-type-family);
+  letter-spacing:-.02em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
+}
+.cp-finding[data-surface=night]{--finding-ink:var(--cp-night-ink);--finding-sub:var(--cp-night-sub);--finding-rule:var(--cp-night-line);background:var(--cp-night-paper)}
+.cp-finding-top,.cp-finding-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
+.cp-finding-top{font-size:var(--cp-type-body);font-weight:var(--cp-type-medium);letter-spacing:-.025em}
+.cp-finding-title{margin:0;color:var(--finding-ink);text-wrap:balance;font-weight:var(--cp-type-medium);font-size:clamp(25px,6.8cqi,34px);line-height:1.09;letter-spacing:-.045em}
+.cp-finding[data-layout=lead] .cp-finding-title{font-size:clamp(29px,7.2cqi,47px);line-height:1.055;letter-spacing:-.052em}
+.cp-finding-proof{margin:0;color:var(--finding-sub);font-size:clamp(15px,3.6cqi,18px);line-height:1.38;text-wrap:pretty}
+.cp-finding-foot{padding-top:14px;margin-top:auto;border-top:1px solid var(--finding-rule);font-size:var(--cp-type-caption);color:var(--finding-sub)}
+.cp-finding[data-layout=notice]{gap:8px;padding-block:22px}
+.cp-finding[data-layout=notice] .cp-finding-title{font-size:clamp(20px,3.5cqi,24px);letter-spacing:-.036em}
+.cp-finding[data-layout=notice] .cp-finding-proof{font-size:var(--cp-type-body);margin-top:5px}
+.cp-status{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;width:fit-content;max-width:100%;
+  padding:5px 10px;border-radius:99px;box-sizing:border-box;overflow-wrap:anywhere;
+  color:var(--status-ink);background:var(--status-tint);font:var(--cp-type-medium) 13px/1.25 var(--cp-type-family);
+  letter-spacing:-.012em;vertical-align:middle;
+}
+.cp-status::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:currentColor}
+.cp-status[data-tone=unknown]::before{background:transparent;box-shadow:inset 0 0 0 1.75px currentColor}
+.cp-status,.cp-status[data-tone=neutral]{
+  --status-ink:var(--cp-status-neutral-ink);--status-tint:var(--cp-status-neutral-tint);
+  --status-dark:var(--cp-status-neutral-night-ink);--status-dark-tint:var(--cp-status-neutral-night-tint);
+}
+.cp-status[data-tone=positive]{
+  --status-ink:var(--cp-status-positive-ink);--status-tint:var(--cp-status-positive-tint);
+  --status-dark:var(--cp-status-positive-night-ink);--status-dark-tint:var(--cp-status-positive-night-tint);
+}
+.cp-status[data-tone=caution]{
+  --status-ink:var(--cp-status-caution-ink);--status-tint:var(--cp-status-caution-tint);
+  --status-dark:var(--cp-status-caution-night-ink);--status-dark-tint:var(--cp-status-caution-night-tint);
+}
+.cp-status[data-tone=urgent]{
+  --status-ink:var(--cp-status-urgent-ink);--status-tint:var(--cp-status-urgent-tint);
+  --status-dark:var(--cp-status-urgent-night-ink);--status-dark-tint:var(--cp-status-urgent-night-tint);
+}
+.cp-status[data-tone=unknown]{
+  --status-ink:var(--cp-status-unknown-ink);--status-tint:var(--cp-status-unknown-tint);
+  --status-dark:var(--cp-status-unknown-night-ink);--status-dark-tint:var(--cp-status-unknown-night-tint);
+}
+[data-surface=night] .cp-status,.cp-status[data-surface=night]{color:var(--status-dark);background:var(--status-dark-tint)}
+@media(forced-colors:active){.cp-status{outline:1px solid CanvasText}.cp-status::before{background:CanvasText}}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--cp-color-page);color:var(--cp-color-ink);font:var(--cp-type-body)/var(--cp-type-body-leading) var(--cp-type-family);letter-spacing:calc(var(--cp-type-body-tracking)*1em);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -528,13 +597,18 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 @media(max-width:380px){
  #sections button{font-size:12px;line-height:1.13}
 }
-/* Ten destinations, with room for complete names on a phone. */
-@media(min-width:861px){#sections button{padding-inline:7px;flex:1 1 auto}}
-@media(min-width:521px) and (max-width:920px){#sections{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* Eleven destinations. Two balanced rows on tablets and three on phones. */
+#sections{width:100%}
+#sections button{flex:1 1 auto;padding-inline:6px}
+@media(min-width:521px) and (max-width:1050px){
+ #sections{display:grid;grid-template-columns:repeat(30,minmax(0,1fr))}
+ #sections button{grid-column:span 6;padding-inline:2px}
+ #sections button:nth-child(-n+6){grid-column:span 5}
+}
 @media(max-width:520px){
  #sections{grid-template-columns:repeat(12,minmax(0,1fr))}
- #sections button{grid-column:span 4}
- #sections button:nth-child(-n+4){grid-column:span 3}
+ #sections button{grid-column:span 4;padding-inline:1px}
+ #sections button:nth-child(-n+8){grid-column:span 3}
 }
 
 /* Keep the summary, scoped actions and recall controls in one surface. */
@@ -1205,6 +1279,79 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
  #rk-answer{font-size:16px}
 }
 
+#findings{--fd-gap:var(--cp-layout-gap)}
+.fd-tools,.fd-filters,.fd-notice{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fd-tools{margin:0 4px var(--fd-gap)}
+.fd-tools p{margin-top:4px}
+.fd-filters{gap:10px}
+#fd-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fd-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:var(--fd-gap)}
+#findings .cp-finding{gap:17px}
+#findings .cp-finding[data-layout=notice]{grid-column:1/-1}
+#findings .cp-finding[data-layout=lead]{gap:21px}
+#fd-evidence{justify-content:flex-start;gap:20px 36px;padding-top:20px}
+#fd-evidence span{display:flex;flex-direction:column;gap:4px;flex:1 1 120px;font-size:14px;line-height:1.25}
+#fd-evidence strong{font-size:clamp(24px,5.9cqi,35px);line-height:1.1;letter-spacing:-.045em;color:var(--finding-ink)}
+#fd-arch{display:grid;place-items:end center;margin:auto auto 0;width:min(68%,245px);position:relative}
+#fd-arch svg{display:block;width:100%;height:auto}
+#fd-share{position:absolute;bottom:4%;font-size:clamp(20px,6.1cqi,29px);letter-spacing:-.045em;font-weight:var(--cp-type-medium)}
+#fd-window{margin-top:0}
+#fd-arch[hidden]+#fd-window{margin-top:auto}
+.fd-guidance{flex:1 1 420px}
+.fd-guidance .cp-status{margin-bottom:10px}
+#findings .fd-key{margin-top:30px}
+#findings .fd-key h3{margin:0}
+#fd-palette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:24px 12px;gap:0;box-shadow:var(--cp-card-shadow);border-radius:var(--cp-card-radius);background:var(--cp-color-paper);--fd-rule:var(--cp-color-line);--fd-sub:var(--cp-color-sub)}
+#fd-palette[data-surface=night]{background:var(--cp-night-paper);color:var(--cp-night-ink);--fd-rule:var(--cp-night-line);--fd-sub:var(--cp-night-sub)}
+.fd-swatch{padding:0 18px;border-left:1px solid var(--fd-rule);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.fd-swatch:first-child{border:0}
+.fd-swatch p{color:var(--fd-sub);font-size:14px;line-height:1.35;text-wrap:pretty}
+.fd-swatch button{background:none;font:inherit;color:inherit;display:inline-flex;align-items:center;gap:8px;padding:0;min-height:38px;cursor:pointer;border:none;border-radius:6px;text-align:left}
+.fd-swatch button .cp-glyph{color:var(--fd-sub)}
+.fd-swatch button:hover .cp-glyph{color:currentColor}
+.fd-swatch button:focus-visible{outline:3px solid var(--cp-color-focus);outline-offset:3px}
+#fd-palette[data-surface=night] button:focus-visible{outline-color:var(--cp-night-light)}
+#fd-dialog{width:min(94vw,660px);padding:24px}
+#fd-dialog :is(.fd-tools,h3,form){margin:0}
+#fd-dialog p{margin:12px 0;line-height:1.45}
+#fd-dialog table{width:100%;border-collapse:collapse;table-layout:fixed;margin:16px 0}
+#fd-dialog :is(th,td){padding:12px 5px;line-height:1.25;text-align:right;font-size:15px;font-weight:400;border-bottom:1px solid var(--cp-color-line)}
+#fd-dialog tr>:first-child{text-align:left;width:17%}
+#fd-dialog thead th{color:var(--cp-color-sub);font-size:14px;vertical-align:bottom}
+#fd-dialog [data-conflict]{color:var(--cp-status-urgent-ink);font-weight:var(--cp-type-emphasis)}
+@media(max-width:1040px){
+ #fd-palette{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 0}
+ .fd-swatch:nth-child(4){border-left:none}
+ .fd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .fd-grid{grid-template-columns:minmax(0,1fr)}
+ #fd-arch{width:min(75%,215px)}
+ #fd-palette{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px 5px}
+ .fd-swatch,.fd-swatch:nth-child(4){border-left:1px solid var(--fd-rule);padding:0 13px}
+ .fd-swatch:nth-child(odd){border-left:0}
+ .fd-tools{margin-inline:0}
+ #fd-description,#fd-dialog p{font-size:13px}
+ #fd-dialog{padding:16px}
+ #fd-dialog :is(td,th,thead th){font-size:12px;padding:12px 2px;overflow-wrap:anywhere}
+}
+@media(max-width:620px){
+ .fd-filters,.fd-filters .cp-segments{width:100%}
+ .fd-filters .cp-segments>button{padding-inline:3px;flex:1 1 auto;font-size:13px}
+ #fd-evidence{gap:12px}
+ #fd-evidence span{flex:1 1 90px;font-size:13px}
+ #fd-window{font-size:13px;gap:4px 8px}
+}
+@media(max-width:400px){
+ #fd-palette{display:flex;flex-direction:column;gap:0;padding:4px 15px}
+ .fd-swatch,.fd-swatch:nth-child(4){display:grid;grid-template-columns:123px 1fr;border:0;border-bottom:1px solid var(--fd-rule);padding:12px 0;align-items:center}
+ .fd-swatch:last-child{border-bottom:0}
+ .fd-swatch button{gap:4px}
+ .fd-swatch button .cp-glyph{display:none}
+ .fd-swatch p{font-size:13px}
+ #fd-modes button{font-size:12px;padding-inline:3px}
+}
+
 </style></head>
 <body>
 
@@ -1213,7 +1360,7 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 <nav><a href="../gallery/index.html">Story cards<span data-cp-glyph="launch" data-size="16"></span></a><a href="../venue/index.html">Ticket Desk<span data-cp-glyph="launch" data-size="16"></span></a></nav></header>
 <div class="mast"><h1 class="cp-display">Foundations</h1>
 <div class="cp-segments" id="sections" role="group" aria-label="Foundation">
-<button aria-pressed="true" data-panel="controls">Controls</button><button aria-pressed="false" data-panel="dashboard">Dashboard</button><button aria-pressed="false" data-panel="compare">Compare</button><button aria-pressed="false" data-panel="charts">Charts</button><button aria-pressed="false" data-panel="grids">Grids</button><button aria-pressed="false" data-panel="rankings">Rankings</button><button aria-pressed="false" data-panel="states">Data states</button><button aria-pressed="false" data-panel="typography">Typography</button><button aria-pressed="false" data-panel="motion">Motion</button><button aria-pressed="false" data-panel="color">Color &amp; space</button>
+<button aria-pressed="true" data-panel="controls">Controls</button><button aria-pressed="false" data-panel="dashboard">Dashboard</button><button aria-pressed="false" data-panel="compare">Compare</button><button aria-pressed="false" data-panel="charts">Charts</button><button aria-pressed="false" data-panel="grids">Grids</button><button aria-pressed="false" data-panel="rankings">Rankings</button><button aria-pressed="false" data-panel="findings">Findings</button><button aria-pressed="false" data-panel="states">Data states</button><button aria-pressed="false" data-panel="typography">Typography</button><button aria-pressed="false" data-panel="motion">Motion</button><button aria-pressed="false" data-panel="color">Color &amp; space</button>
 </div></div>
 <section id="controls" aria-label="Controls">
 <div class="filter-card">
@@ -1622,6 +1769,62 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
   </dialog>
 </section>
 
+<section id="findings" hidden aria-labelledby="fd-title">
+  <div class="fd-tools">
+    <div><h2 class="cp-section" id="fd-title">Show findings</h2><p class="cp-caption">JtB Ticket Desk · Dec 11–14, 2025 · Fictional data</p></div>
+    <div class="fd-filters">
+      <div class="cp-segments cp-compact" id="fd-times" role="group" aria-label="Finding showtime">
+        <button aria-pressed="false">5 PM</button><button aria-pressed="false">6 PM</button><button aria-pressed="true">7 PM</button>
+      </div>
+      <div class="cp-segments cp-compact" id="fd-modes" role="group" aria-label="Scan report scenario">
+        <button aria-pressed="true">Complete</button><button aria-pressed="false">Partial</button><button aria-pressed="false">Pending</button><button aria-pressed="false">Conflict</button>
+      </div>
+    </div>
+  </div>
+  <div id="fd-live" role="status" aria-atomic="true"></div>
+  <div class="fd-grid">
+    <article class="cp-finding" data-layout="lead" aria-labelledby="fd-claim">
+      <div class="cp-finding-top"><span id="fd-scope"></span><span class="cp-status" id="fd-state"></span></div>
+      <h3 class="cp-finding-title" id="fd-claim"></h3>
+      <p class="cp-finding-proof" id="fd-proof"></p>
+      <div class="cp-finding-foot" id="fd-evidence"></div>
+    </article>
+    <article class="cp-finding" data-surface="night" aria-labelledby="fd-arrival">
+      <div class="cp-finding-top"><span>Final 15 minutes</span><span class="cp-status" id="fd-rush-state"></span></div>
+      <h3 class="cp-finding-title" id="fd-arrival"></h3>
+      <p class="cp-finding-proof" id="fd-rush-proof"></p>
+      <div id="fd-arch" role="img">
+        <svg class="graph" aria-hidden="true" viewBox="0 0 260 136"></svg>
+        <span id="fd-share"></span>
+      </div>
+      <div id="fd-window" class="cp-finding-foot"></div>
+    </article>
+    <article class="cp-finding" data-layout="notice" aria-labelledby="fd-head">
+      <div class="fd-notice">
+        <div class="fd-guidance">
+          <span class="cp-status" id="fd-coverage"></span>
+          <h3 class="cp-finding-title" id="fd-head"></h3>
+          <p class="cp-finding-proof" id="fd-next"></p>
+        </div>
+        <button class="cp-button" id="fd-open" aria-haspopup="dialog">View reports<span data-cp-glyph="table"></span></button>
+      </div>
+    </article>
+  </div>
+  <div class="fd-tools fd-key"><div><h3 class="cp-section">Status colors</h3>
+    <p class="cp-caption">Select a label to copy its text and background colors as CSS.</p></div>
+    <div class="cp-segments cp-compact" id="fd-surface" role="group" aria-label="Status preview surface">
+      <button aria-pressed="true">Paper</button><button aria-pressed="false">Night</button>
+    </div>
+  </div>
+  <div id="fd-palette" data-surface="paper"></div>
+  <dialog id="fd-dialog" aria-labelledby="fd-dialog-title">
+    <div class="fd-tools"><h3 id="fd-dialog-title" class="cp-section"></h3><form method="dialog"><button class="cp-button cp-compact cp-ghost cp-icon" aria-label="Close reports" autofocus><span data-cp-glyph="close"></span></button></form></div>
+    <p id="fd-description" class="cp-caption"></p>
+    <table aria-labelledby="fd-dialog-title" aria-describedby="fd-description"><thead><tr><th scope="col">Night</th><th scope="col">Eligible</th><th scope="col">Check-ins</th><th scope="col">Turnout</th><th scope="col">Last 15 min</th></tr></thead><tbody id="fd-body"></tbody></table>
+    <p id="fd-math" class="cp-caption"></p>
+  </dialog>
+</section>
+
 <section id="typography" hidden aria-label="Typography">
 <article class="typebook"><div class="flex"><h2 class="cp-section">Helvetica Neue</h2><label>Sample text <input class="cp-field" id="specimen" maxlength="48" placeholder="Try your own words"></label></div><div id="typeRows"></div></article>
 </section>
@@ -1640,7 +1843,7 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 <dialog id="source" aria-label="Copy source"><textarea readonly aria-label="Source"></textarea><form method="dialog"><button class="cp-button cp-primary">Close</button></form></dialog>
 </main><script>(() => {
 'use strict';
-const tokens={"card.bottom":"22px","card.compact-radius":"20px","card.copy-side":"11px","card.copy-top":"17px","card.hover-lift":"3px","card.hover-shadow":"0px 3px 5px 0px #17191204, 0px 14px 24px -17px #17191235","card.inset":"14px","card.legend-gap":"16px","card.radius":"24px","card.shadow":"0px 2px 4px 0px #221c0e04, 0px 8px 20px -16px #24240d20","chart.accent":"#f75a24","chart.echo":"#ffc59d","chart.grid":"#e8e9e5","chart.height":"194px","chart.highlight":"#ffb452","chart.inactive":"#dedfdb","chart.ink":"#20211f","chart.pitch":"10px","chart.radius":"4.3px","chart.trace-radius":"1.35px","chart.width":"360px","color.accent":"#f75a24","color.action":"#20211e","color.action-hover":"#383a35","color.border":"#d2d3cd","color.focus":"#a83811","color.ink":"#20211e","color.input-edge":"#898b83","color.invalid":"#a62b15","color.line":"#e4e5df","color.link-hover":"#a4370f","color.muted-ink":"#575952","color.on-action":"#ffffff","color.page":"#f1f1ee","color.paper":"#ffffff","color.positive":"#23643d","color.sub":"#656862","color.tint":"#ffede3","color.track":"#eaeae6","control.compact-height":"36px","control.gap":"8px","control.height":"42px","control.icon":"18px","control.inset":"16px","control.outline":"3px","control.press-offset":"1px","control.radius":"12px","control.shadow":"0px 1px 4px 0px #181a120c","control.touch-height":"44px","control.track-inset":"4px","control.track-radius":"15px","desk.accent":"#f75a24","desk.ease":"cubic-bezier(0.2, 0.72, 0.19, 1)","desk.focus":"#a34016","desk.gap":"18px","desk.grid":"#e7e7e2","desk.ink":"#20211e","desk.inset-max":"32px","desk.inset-min":"20px","desk.line":"#e7e7e1","desk.page":"#f3f3ef","desk.paper":"#ffffff","desk.radius":"24px","desk.rail":"228px","desk.shadow":"0px 3px 5px -4px #32260b0c","desk.sub":"#666963","desk.trace-radius":"1.42px","dialog.gap":"30px","dialog.radius":"29px","dialog.width":"890px","layout.compact-gap":"13px","layout.gap":"18px","layout.max-width":"1176px","layout.one-column":"520px","layout.two-columns":"800px","motion.arch":"6000ms","motion.audience":"5000ms","motion.change":"850ms","motion.conversation":"4200ms","motion.curtain":"7600ms","motion.dialog":"250ms","motion.ease":"cubic-bezier(0.18, 0.75, 0.2, 1)","motion.exit":"140ms","motion.feedback":"160ms","motion.hover":"200ms","motion.press":"90ms","motion.seating":"9600ms","motion.select":"240ms","motion.settle":"2250ms","motion.skyline":"19200ms","motion.sunrise":"10000ms","motion.trail":"7600ms","night.grid":"#354044","night.ink":"#fffdfa","night.light":"#ffe4a7","night.line":"#374042","night.paper":"#171e21","night.sub":"#bec4c2","palette.amber":"#ffb452","palette.ash":"#656862","palette.clay":"#a4370f","palette.fog":"#f1f1ee","palette.gold":"#ffe4a7","palette.graphite":"#20211f","palette.ink":"#20211e","palette.ivory":"#fffdfa","palette.midnight":"#171e21","palette.mist":"#dedfdb","palette.peach":"#ffc59d","palette.persimmon":"#f75a24","palette.rust":"#a83811","palette.silver":"#bec4c2","palette.slate":"#374042","palette.stone":"#e4e5df","palette.trace":"#e8e9e5","palette.twilight":"#354044","palette.white":"#ffffff","solar.accent":"#f65c23","solar.focus":"#943d1b","solar.gap":"16px","solar.grid":"#e7e8e5","solar.ink":"#1b1c1b","solar.inset":"24px","solar.page":"#efefed","solar.paper":"#ffffff","solar.radius":"23px","solar.shadow":"0px 2px 4px 0px #2d2a2204, 0px 7px 14px -10px #25241b11, inset 0px 0px 0px 1px #1a1b1506","solar.sub":"#646561","space.10":"10px","space.11":"11px","space.12":"12px","space.13":"13px","space.14":"14px","space.15":"15px","space.16":"16px","space.17":"17px","space.18":"18px","space.2":"2px","space.20":"20px","space.22":"22px","space.24":"24px","space.28":"28px","space.3":"3px","space.30":"30px","space.32":"32px","space.36":"36px","space.4":"4px","space.40":"40px","space.48":"48px","space.6":"6px","space.8":"8px","type.body":"16px","type.body-leading":"1.42","type.body-tracking":"-0.016","type.caption":"14px","type.control":"14px","type.control-leading":"1.25","type.control-tracking":"-0.014","type.emphasis":"550","type.family":"\"Helvetica Neue\", Helvetica, Arial, sans-serif","type.heading":"60px","type.heading-leading":"1.08","type.heading-tracking":"-0.06","type.label":"17px","type.label-tracking":"-0.029","type.legend":"13px","type.medium":"500","type.notes":"15px","type.prompt":"24px","type.reading":"54px","type.reading-leading":"1.09","type.reading-min":"39px","type.reading-phone":"45px","type.reading-tracking":"-0.058","type.regular":"400","type.section":"24px","type.section-leading":"1.18","type.section-tracking":"-0.036","type.title":"36px","type.title-tracking":"-0.049"};
+const tokens={"card.bottom":"22px","card.compact-radius":"20px","card.copy-side":"11px","card.copy-top":"17px","card.hover-lift":"3px","card.hover-shadow":"0px 3px 5px 0px #17191204, 0px 14px 24px -17px #17191235","card.inset":"14px","card.legend-gap":"16px","card.radius":"24px","card.shadow":"0px 2px 4px 0px #221c0e04, 0px 8px 20px -16px #24240d20","chart.accent":"#f75a24","chart.echo":"#ffc59d","chart.grid":"#e8e9e5","chart.height":"194px","chart.highlight":"#ffb452","chart.inactive":"#dedfdb","chart.ink":"#20211f","chart.pitch":"10px","chart.radius":"4.3px","chart.trace-radius":"1.35px","chart.width":"360px","color.accent":"#f75a24","color.action":"#20211e","color.action-hover":"#383a35","color.border":"#d2d3cd","color.focus":"#a83811","color.ink":"#20211e","color.input-edge":"#898b83","color.invalid":"#a62b15","color.line":"#e4e5df","color.link-hover":"#a4370f","color.muted-ink":"#575952","color.on-action":"#ffffff","color.page":"#f1f1ee","color.paper":"#ffffff","color.positive":"#23643d","color.sub":"#656862","color.tint":"#ffede3","color.track":"#eaeae6","control.compact-height":"36px","control.gap":"8px","control.height":"42px","control.icon":"18px","control.inset":"16px","control.outline":"3px","control.press-offset":"1px","control.radius":"12px","control.shadow":"0px 1px 4px 0px #181a120c","control.touch-height":"44px","control.track-inset":"4px","control.track-radius":"15px","desk.accent":"#f75a24","desk.ease":"cubic-bezier(0.2, 0.72, 0.19, 1)","desk.focus":"#a34016","desk.gap":"18px","desk.grid":"#e7e7e2","desk.ink":"#20211e","desk.inset-max":"32px","desk.inset-min":"20px","desk.line":"#e7e7e1","desk.page":"#f3f3ef","desk.paper":"#ffffff","desk.radius":"24px","desk.rail":"228px","desk.shadow":"0px 3px 5px -4px #32260b0c","desk.sub":"#666963","desk.trace-radius":"1.42px","dialog.gap":"30px","dialog.radius":"29px","dialog.width":"890px","layout.compact-gap":"13px","layout.gap":"18px","layout.max-width":"1176px","layout.one-column":"520px","layout.two-columns":"800px","motion.arch":"6000ms","motion.audience":"5000ms","motion.change":"850ms","motion.conversation":"4200ms","motion.curtain":"7600ms","motion.dialog":"250ms","motion.ease":"cubic-bezier(0.18, 0.75, 0.2, 1)","motion.exit":"140ms","motion.feedback":"160ms","motion.hover":"200ms","motion.press":"90ms","motion.seating":"9600ms","motion.select":"240ms","motion.settle":"2250ms","motion.skyline":"19200ms","motion.sunrise":"10000ms","motion.trail":"7600ms","night.grid":"#354044","night.ink":"#fffdfa","night.light":"#ffe4a7","night.line":"#374042","night.paper":"#171e21","night.sub":"#bec4c2","palette.amber":"#ffb452","palette.ash":"#656862","palette.clay":"#a4370f","palette.fog":"#f1f1ee","palette.gold":"#ffe4a7","palette.graphite":"#20211f","palette.ink":"#20211e","palette.ivory":"#fffdfa","palette.midnight":"#171e21","palette.mist":"#dedfdb","palette.peach":"#ffc59d","palette.persimmon":"#f75a24","palette.rust":"#a83811","palette.silver":"#bec4c2","palette.slate":"#374042","palette.stone":"#e4e5df","palette.trace":"#e8e9e5","palette.twilight":"#354044","palette.white":"#ffffff","solar.accent":"#f65c23","solar.focus":"#943d1b","solar.gap":"16px","solar.grid":"#e7e8e5","solar.ink":"#1b1c1b","solar.inset":"24px","solar.page":"#efefed","solar.paper":"#ffffff","solar.radius":"23px","solar.shadow":"0px 2px 4px 0px #2d2a2204, 0px 7px 14px -10px #25241b11, inset 0px 0px 0px 1px #1a1b1506","solar.sub":"#646561","space.10":"10px","space.11":"11px","space.12":"12px","space.13":"13px","space.14":"14px","space.15":"15px","space.16":"16px","space.17":"17px","space.18":"18px","space.2":"2px","space.20":"20px","space.22":"22px","space.24":"24px","space.28":"28px","space.3":"3px","space.30":"30px","space.32":"32px","space.36":"36px","space.4":"4px","space.40":"40px","space.48":"48px","space.6":"6px","space.8":"8px","status.caution.ink":"#805604","status.caution.night-ink":"#f5d48a","status.caution.night-tint":"#403421","status.caution.tint":"#fff2d2","status.neutral.ink":"#575952","status.neutral.night-ink":"#bec4c2","status.neutral.night-tint":"#374042","status.neutral.tint":"#f1f1ee","status.positive.ink":"#23643d","status.positive.night-ink":"#a3e2b7","status.positive.night-tint":"#1e392f","status.positive.tint":"#e6f3e9","status.unknown.ink":"#415f78","status.unknown.night-ink":"#b3cee6","status.unknown.night-tint":"#273947","status.unknown.tint":"#e9eff6","status.urgent.ink":"#9a2635","status.urgent.night-ink":"#ffb2b2","status.urgent.night-tint":"#46292e","status.urgent.tint":"#fce8e8","type.body":"16px","type.body-leading":"1.42","type.body-tracking":"-0.016","type.caption":"14px","type.control":"14px","type.control-leading":"1.25","type.control-tracking":"-0.014","type.emphasis":"550","type.family":"\"Helvetica Neue\", Helvetica, Arial, sans-serif","type.heading":"60px","type.heading-leading":"1.08","type.heading-tracking":"-0.06","type.label":"17px","type.label-tracking":"-0.029","type.legend":"13px","type.medium":"500","type.notes":"15px","type.prompt":"24px","type.reading":"54px","type.reading-leading":"1.09","type.reading-min":"39px","type.reading-phone":"45px","type.reading-tracking":"-0.058","type.regular":"400","type.section":"24px","type.section-leading":"1.18","type.section-tracking":"-0.036","type.title":"36px","type.title-tracking":"-0.049"};
 /*! Lucide 1.31.0 · generated by scripts/sync-icons.mjs
 ISC License
 
@@ -2904,6 +3107,54 @@ function drawArrivalHeat(ctx,t,index,venueShows){
   label(margin,397,195,ink,14,'right',true);
   dot(385-ctx.measureText(margin).width,195,4.65,ink);
   ctx.restore();
+}
+
+// The Ticket Desk sample covers four nights at each showtime. Simulate an
+// unavailable scan report before computing any totals, rates or comparisons.
+function findingReport(shows,time,coverage='complete'){
+  if(!['complete','partial','pending','conflict'].includes(coverage))throw new RangeError('Unknown reporting scenario');
+  if(!['5 PM','6 PM','7 PM'].includes(time))throw new RangeError('Unknown showtime');
+  const nights=['Thu','Fri','Sat','Sun'];
+  const selected=shows.filter(show=>show.time===time);
+  if(selected.length!==nights.length||!nights.every(day=>selected.some(show=>show.day===day)))
+    throw new RangeError('Expected one show per night at '+time);
+
+  const count=n=>Number.isSafeInteger(n)&&n>=0;
+  const rows=nights.map(day=>{
+    const show=selected.find(s=>s.day===day);
+    const {id,eligible}=show;
+    if(!count(eligible))throw new RangeError('Invalid eligible count for '+day);
+    // Only the explicit conflict scenario carries contradictory raw scans
+    // into the explanation. Keep that count out of every derived finding.
+    if(coverage==='conflict'&&day==='Thu')
+      return {id,day,arrived:eligible+2,eligible,rate:null,final:null,share:null};
+    const hidden=coverage==='pending'||(coverage==='partial'&&day==='Sat');
+    const arrived=hidden?null:show.arrived??null;
+    const final=arrived===null?null:show.intervals?.[3]??null;
+    if(arrived!==null&&(!count(arrived)||arrived>eligible))throw new RangeError('Invalid check-ins for '+day);
+    if(final!==null&&(!count(final)||final>arrived))throw new RangeError('Invalid final 15 minutes for '+day);
+    if(arrived!==null&&final!==null){
+      if(show.intervals.length!==7||!show.intervals.every(count)||show.intervals.reduce((a,b)=>a+b,0)!==arrived)
+        throw new RangeError('Invalid scan breakdown for '+day);
+    }
+    const rate=arrived!==null&&eligible>0?100*arrived/eligible:null;
+    const share=final!==null&&arrived>0?100*final/arrived:null;
+    return {id,day,arrived,eligible,rate,final,share};
+  });
+
+  const reported=rows.filter(row=>row.arrived!==null&&row.final!==null).length;
+  const complete=reported===rows.length;
+  const eligible=rows.reduce((sum,row)=>sum+row.eligible,0);
+  const arrived=complete?rows.reduce((sum,row)=>sum+row.arrived,0):null;
+  const rate=complete&&eligible>0?100*arrived/eligible:null;
+  // Compare unrounded ratios. A measured zero can lead a comparison, but
+  // a show with no eligible tickets has no turnout rate.
+  function best(field){
+    if(!complete)return null;
+    return rows.reduce((winner,row)=>row[field]!==null&&(!winner||row[field]>winner[field])?row:winner,null);
+  }
+  return {time,coverage:coverage==='conflict'?'conflict':complete?'complete':reported?'partial':'pending',rows,
+    leader:best('rate'),busiest:best('arrived'),rush:best('final'),reported,arrived,eligible,rate};
 }
 
 const $=s=>document.querySelector(s);
@@ -4924,6 +5175,181 @@ function exportShows(rows){
     choose(el('dataset'),-1);el('dataset').firstElementChild.tabIndex=0;
   };
   resetSample();
+})();
+
+// Claims are derived from the same four source rows as the evidence dialog.
+// The scenario switch changes the inputs before any superlatives are chosen.
+(()=>{
+  const byId=id=>document.getElementById('fd-'+id);
+  const days={Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
+  const times=['5 PM','6 PM','7 PM'],modes=['complete','partial','pending','conflict'];
+  const fmt=n=>n===null?'—':n.toLocaleString('en-US');
+  const pct=n=>n===null?'—':n.toFixed(1)+'%';
+  const text=(id,value)=>{byId(id).textContent=value};
+  function badge(id,tone,label){
+    const el=byId(id);el.dataset.tone=tone;el.textContent=label;
+  }
+  let time=2,mode=0,report;
+  const arch=byId('arch'),plot=arch.querySelector('svg');
+  // One fixed field of 100 seats. Advance through angles together so a
+  // changed share moves only the boundary of the previously filled sector.
+  const seats=[];
+  for(const [band,size] of [16,22,28,34].entries()){
+    for(let i=0;i<size;i++){
+      const fraction=(i+.5)/size,a=fraction*Math.PI,radius=54+band*22;
+      const node=svg('circle',{cx:130-Math.cos(a)*radius,cy:128-Math.sin(a)*radius});
+      plot.append(node);seats.push({fraction,node});
+    }
+  }
+  seats.sort((a,b)=>a.fraction-b.fraction);
+  let previous=null,target=null,frame=0,started=null,visible=false;
+  function paint(t){
+    if(target===null)return;
+    const from=previous??0,distance=Math.abs(target-from);
+    seats.forEach(({node},k)=>{
+      const added=k>=from&&k<target,removed=k>=target&&k<from;
+      const order=added?k-from:from-1-k;
+      const phase=Math.min(1,Math.max(0,(t-.70*order/Math.max(1,distance))/.30));
+      const ease=phase*phase*(3-2*phase);
+      const fill=added?ease:removed?1-ease:Number(k<target);
+      const beat=added||removed?Math.sin(Math.PI*ease):0;
+      node.setAttribute('r',String(2.2+2.18*fill+.28*beat));
+      node.setAttribute('fill',beat>.6?tokens['chart.highlight']:fill>0?tokens['chart.accent']:tokens['night.sub']);
+      node.setAttribute('opacity',String(.43+.57*fill));
+    });
+  }
+  function settle(){
+    cancelAnimationFrame(frame);frame=0;started=null;paint(1);previous=target;
+  }
+  function tick(now){
+    frame=0;if(!visible||motionPref.matches||document.hidden){settle();return}
+    started??=now;
+    const t=Math.min(1,(now-started)/(previous===null?1450:780));
+    if(t===1){settle();return}
+    paint(t);frame=requestAnimationFrame(tick);
+  }
+  function wake(){
+    if(target===null||target===previous||frame)return;
+    if(motionPref.matches){settle();return}
+    if(visible&&!document.hidden)frame=requestAnimationFrame(tick);
+  }
+  function showArch(share){
+    if(frame)settle();
+    target=share===null?null:Math.round(share);
+    arch.hidden=target===null;
+    text('share',pct(share));
+    arch.setAttribute('aria-label',share===null?'No share available':pct(share)+' of check-ins occurred in the final 15 minutes.');
+    if(target===null){previous=null;return}
+    paint(visible&&!motionPref.matches?0:1);wake();
+  }
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    if(!visible&&frame)settle();else wake();
+  }).observe(arch);
+  motionPref.addEventListener('change',()=>{if(motionPref.matches)settle()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame)settle();else wake()});
+
+  function evidence(entries){
+    const foot=byId('evidence');
+    foot.replaceChildren();
+    for(const [value,label] of entries){
+      const block=document.createElement('span'),n=document.createElement('strong');
+      n.textContent=value;block.append(n,label);foot.append(block);
+    }
+  }
+  function fillReports(){
+    const {rows,time,coverage,eligible,arrived}=report;
+    text('dialog-title',time+' reports');
+    text('description',byId('head').textContent+' '+(coverage==='complete'?'':'A dash means unavailable. ')+
+      (coverage==='conflict'?'The disputed count is marked with an asterisk.':''));
+    const body=byId('body');body.replaceChildren();
+    for(const row of rows){
+      const tr=body.insertRow(),th=document.createElement('th');
+      th.scope='row';th.textContent=row.day;tr.append(th);
+      const conflict=row.arrived>row.eligible;
+      for(const val of [fmt(row.eligible),fmt(row.arrived)+(conflict?'*':''),pct(row.rate),fmt(row.final)])tr.insertCell().textContent=val;
+      if(conflict)tr.cells[2].setAttribute('data-conflict','');
+    }
+    text('math',coverage==='complete'?'Turnout = first scans ÷ eligible tickets. The overall rate uses '+fmt(arrived)+' first scans and '+fmt(eligible)+' eligible tickets.':
+      byId('next').textContent);
+  }
+  function update(){
+    report=findingReport(venueShows,times[time],modes[mode]);
+    const {coverage,rows,leader,busiest,rush,eligible,reported}=report;
+    const slot=report.time,hour=parseInt(slot),window=(hour-1)+':45–'+slot;
+    text('scope','Turnout · '+slot);
+    if(coverage==='complete'){
+      badge('state','positive','Verified');
+      const same=leader===busiest;
+      text('claim',same?days[leader.day]+' led in both crowd size and turnout.':
+        days[busiest.day]+' drew the biggest crowd. '+days[leader.day]+' led on turnout.');
+      const second=rows.filter(r=>r!==leader).sort((a,b)=>b.rate-a.rate)[0];
+      text('proof',same?
+        fmt(leader.arrived)+' of '+fmt(leader.eligible)+' eligible tickets were scanned. That put '+days[leader.day]+' '+(leader.rate-second.rate).toFixed(1)+' percentage points ahead of '+days[second.day]+'.':
+        days[busiest.day]+' had '+fmt(busiest.arrived-leader.arrived)+' more check-ins. '+days[leader.day]+'’s turnout was '+(leader.rate-busiest.rate).toFixed(1)+' percentage points higher.');
+      evidence((same?[leader,second]:[busiest,leader]).map(r=>[pct(r.rate),days[r.day]+' · '+fmt(r.arrived)+' of '+fmt(r.eligible)]));
+      badge('coverage','positive','4 of 4 verified');
+      text('head','Overall turnout was '+pct(report.rate)+' across all four nights.');
+      text('next',fmt(report.arrived)+' of '+fmt(eligible)+' eligible tickets were scanned across the four '+slot+' shows.');
+    }else{
+      const conflict=coverage==='conflict',waiting=coverage==='pending';
+      const tone=conflict?'urgent':waiting?'unknown':'caution';
+      badge('state',tone,conflict?'Conflict':waiting?'Awaiting scans':'Partial data');
+      text('claim',conflict?'Thursday’s scans exceed the ticket count.':waiting?'Ticket totals are in. Turnout is still unknown.':'Saturday’s missing scans leave the turnout ranking open.');
+      text('proof',conflict?'The report lists '+fmt(rows[0].arrived)+' first scans for '+fmt(rows[0].eligible)+' tickets. Thursday’s turnout is withheld until the counts agree.':
+        waiting?'All four shows have ticket counts. We need their first scans to measure attendance.':
+        'Three nights have reported. Saturday has '+fmt(rows[2].eligible)+' eligible tickets and no confirmed attendance count.');
+      evidence([[fmt(eligible),'Eligible tickets'],[reported+' of 4','Usable reports']]);
+      badge('coverage',tone,conflict?'Counts conflict':waiting?'Pending':'Missing report');
+      text('head',conflict?'Reconcile Thursday’s counts before publishing.':waiting?'Wait for the first scan reports.':'Check Saturday’s scan export.');
+      text('next',conflict?'Check the eligible ticket list and look for duplicate scans. The other three reports are available.':
+        waiting?'Keep attendance blank until scans arrive. Zero means the show had no check-ins.':
+        'Confirm the export includes the '+slot+' show, then refresh the four-night comparison.');
+    }
+    const focus=rush||rows.find(row=>row.day==='Fri'&&row.share!==null);
+    if(focus){
+      badge('rush-state','neutral',days[focus.day]);
+      text('arrival',fmt(focus.final)+' people arrived in the last 15 minutes.');
+      text('rush-proof',rush?days[focus.day]+' had the most arrivals in this window across all four nights.':
+        'Friday’s report is complete. The four-night ranking is on hold.');
+      showArch(focus.share);
+      text('window','');
+      for(const label of [window,fmt(focus.final)+' of '+fmt(focus.arrived)+' check-ins']){
+        const item=document.createElement('span');item.textContent=label;byId('window').append(item);
+      }
+    }else{
+      badge('rush-state','unknown','Not reported');
+      text('arrival','The final arrival count is still unknown.');
+      text('rush-proof','First scans from '+window+' will show how much of the crowd arrived just before the show.');
+      showArch(null);text('window',window+' · Awaiting all four nights');
+    }
+    fillReports();
+    text('live',slot+'. '+byId('claim').textContent+' '+byId('head').textContent);
+  }
+  wire(byId('times'),i=>{if(i!==time){time=i;update()}});
+  wire(byId('modes'),i=>{if(i!==mode){mode=i;update()}});
+  byId('open').onclick=()=>byId('dialog').showModal();
+  const palette=byId('palette');
+  const roles=[
+    ['neutral','Scheduled','A planned event or a routine stage.'],
+    ['positive','Verified','The underlying counts agree.'],
+    ['caution','Partial data','A known gap limits the claim.'],
+    ['unknown','Pending','The result is still unknown.'],
+    ['urgent','Counts conflict','Resolve the discrepancy before use.']
+  ];
+  for(const [role,label,use] of roles){
+    const wrap=document.createElement('div'),copy=document.createElement('button'),detail=document.createElement('p');
+    wrap.className='fd-swatch';copy.type='button';
+    copy.innerHTML='<span class="cp-status" data-tone="'+role+'">'+label+'</span>'+icon('copy',16);
+    copy.setAttribute('aria-label','Copy '+label+' colors');
+    copy.onclick=()=>{
+      const prefix='--cp-status-'+role+'-'+(palette.dataset.surface==='night'?'night-':'');
+      copyValue('color: var('+prefix+'ink);\nbackground: var('+prefix+'tint);',label+' colors copied');
+    };
+    detail.textContent=use;wrap.append(copy,detail);palette.append(wrap);
+  }
+  wire(byId('surface'),i=>{palette.dataset.surface=i?'night':'paper'});
+  update();
 })();
 
 document.querySelectorAll(".cp-segments").forEach(trackSelection);document.querySelectorAll("select.cp-select").forEach(enhancePicker);
