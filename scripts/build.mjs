@@ -28,13 +28,13 @@ emit('dist/index.js',js+'\n'+pace+'\n'+ranks+'\nexport { catalog as stories, mou
 emit('examples/gallery/index.html',page(js,read('src/gallery/shell.html'),read('src/gallery/gallery.js')));
 emit('examples/starter/index.html',page(js,read('src/starter.html'),read('src/starter.js')));
 const lab=file=>read('src/foundations/'+file);
-const parts=['pickers','buttons','dashboard','inspection','status','states','compare','charts','grids','grid-difference','grid-calendar','rankings','findings'];
+const parts=['pickers','buttons','dashboard','inspection','status','states','compare','charts','grids','grid-difference','grid-calendar','rankings','findings','benchmarks'];
 let foundationShell=lab('shell.html');
 for(const part of parts)foundationShell=foundationShell.replace('<!-- '+part+' -->',()=>lab(part+'.html'));
-const labCss=['style','buttons','dashboard','inspection','status','states','compare','charts','grids','grid-difference','grid-calendar','rankings','findings'].map(name=>lab(name+'.css')).join('\n');
+const labCss=['style','buttons','dashboard','inspection','status','states','compare','charts','grids','grid-difference','grid-calendar','rankings','findings','benchmarks'].map(name=>lab(name+'.css')).join('\n');
 const demos=[
   'const venueShows='+JSON.stringify(JSON.parse(lab('venue-sample.json')))+';',
-  read('src/art/land.js'),lab('atlas-art.js'),pace,ranks,lab('arrival-heat.js'),lab('finding-data.js'),
+  read('src/art/land.js'),lab('atlas-art.js'),pace,ranks,lab('arrival-heat.js'),lab('finding-data.js'),lab('benchmark-data.js'),
   ...['demo',...parts].map(name=>lab(name+'.js'))
 ].join('\n');
 emit('examples/foundations/index.html',page(

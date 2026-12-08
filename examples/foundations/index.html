@@ -597,18 +597,19 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 @media(max-width:380px){
  #sections button{font-size:12px;line-height:1.13}
 }
-/* Eleven destinations. Two balanced rows on tablets and three on phones. */
+/* Keep all twelve destinations visible as the available width changes. */
 #sections{width:100%}
 #sections button{flex:1 1 auto;padding-inline:6px}
-@media(min-width:521px) and (max-width:1050px){
- #sections{display:grid;grid-template-columns:repeat(30,minmax(0,1fr))}
- #sections button{grid-column:span 6;padding-inline:2px}
- #sections button:nth-child(-n+6){grid-column:span 5}
+@media(max-width:1150px){
+ #sections{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+ #sections button{padding-inline:2px}
 }
-@media(max-width:520px){
- #sections{grid-template-columns:repeat(12,minmax(0,1fr))}
- #sections button{grid-column:span 4;padding-inline:1px}
- #sections button:nth-child(-n+8){grid-column:span 3}
+@media(max-width:650px){
+ #sections{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #sections button{font-size:13px}
+}
+@media(max-width:394px){
+ #sections{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 /* Keep the summary, scoped actions and recall controls in one surface. */
@@ -1352,6 +1353,145 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
  #fd-modes button{font-size:12px;padding-inline:3px}
 }
 
+.bm-tools, .bm-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.bm-tools { margin: 0 4px var(--cp-layout-gap) }
+.bm-tools p { margin-top: 4px }
+.bm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cp-layout-gap);
+}
+#benchmarks article {
+  --bm-sub: var(--cp-color-sub);
+  container-type: inline-size;
+  padding: clamp(20px, 2.3vw, 30px);
+}
+.bm-grid article { display: flex; flex-direction: column }
+#benchmarks h3 {
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: var(--cp-type-medium);
+  letter-spacing: -.04em;
+  margin: 0 0 14px;
+}
+.bm-reading {
+  font-size: clamp(38px, 10.4cqi, 58px);
+  font-weight: var(--cp-type-medium);
+  letter-spacing: -.06em;
+  line-height: 1.06;
+}
+.bm-reading span { font-size: .52em; letter-spacing: -.035em }
+.bm-caption, .bm-method, .bm-axis, #benchmarks small {
+  color: var(--bm-sub, var(--cp-color-sub));
+  font-size: var(--cp-type-caption);
+  line-height: 1.35;
+}
+.bm-caption { margin-top: 7px; font-size: 16px; text-wrap: pretty }
+.bm-axis { display: grid; grid-template-columns: 1fr auto 1fr }
+.bm-axis span:last-child { text-align: right }
+.bm-ruler { margin-block: auto; padding: 20px 0 }
+#benchmarks .graph { display: block; width: 100%; height: auto }
+.bm-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  border-top: 1px solid var(--cp-color-line);
+  padding-top: 17px;
+}
+.bm-facts div { display: grid; gap: 3px }
+.bm-facts span { font-weight: var(--cp-type-medium) }
+.bm-facts strong, .bm-show strong {
+  display: block;
+  font-size: clamp(27px, 6.4cqi, 34px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+#benchmarks #bm-range {
+  --bm-sub: var(--cp-night-sub);
+  --bm-day: 44px;
+  --bm-rate: 62px;
+  background: var(--cp-night-paper);
+  color: var(--cp-night-ink);
+}
+#bm-lanes {
+  margin: auto 0;
+  display: grid;
+  padding: 22px 0 10px;
+}
+#bm-lanes button {
+  border: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: var(--bm-day) minmax(0, 1fr) var(--bm-rate);
+  align-items: center;
+  cursor: pointer;
+  background: none;
+  color: var(--bm-sub);
+  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+  border-radius: 9px;
+  min-height: 46px;
+}
+#bm-lanes button[aria-pressed=true] { color: var(--cp-night-ink); font-weight: var(--cp-type-emphasis) }
+#bm-lanes button:hover { background: var(--cp-night-line); color: var(--cp-night-ink) }
+#bm-lanes button:focus-visible { outline: 2px solid var(--cp-night-light); outline-offset: 3px }
+#bm-lanes button span:last-child { text-align: right }
+#bm-range .bm-axis { margin-inline: var(--bm-day) var(--bm-rate) }
+.bm-show strong span { border-radius: 5px }
+#bm-pair {
+  display: grid;
+  grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
+  gap: 30px;
+  align-items: center;
+  margin-top: var(--cp-layout-gap);
+}
+#bm-verdict { margin-top: 12px; font-size: clamp(18px, 2.2cqi, 23px); line-height: 1.2; letter-spacing: -.035em; text-wrap: balance }
+#bm-rounding { max-width: 38ch }
+.bm-shows { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); align-items: start }
+.bm-show { display: flex; flex-direction: column; align-items: center; text-align: center }
+.bm-show + .bm-show { border-left: 1px solid var(--cp-color-line) }
+.bm-show .cp-picker { max-width: 100%; min-width: 132px }
+#benchmarks .bm-show svg.graph { width: min(80%, 220px); margin: 20px 0 10px }
+.bm-show small { margin-top: 4px }
+.bm-method { margin: 16px 4px; text-wrap: pretty }
+@media(max-width:930px) {
+  .bm-tools { margin-inline: 0 }
+  .bm-facts span, .bm-caption, #bm-lanes button { font-size: 14px }
+  #benchmarks #bm-range { --bm-day: 34px; --bm-rate: 52px }
+  #bm-pair { gap: 16px }
+}
+@media(max-width:780px) {
+  .bm-grid, #bm-pair { grid-template-columns: minmax(0,1fr) }
+  .bm-controls { width: 100% }
+  .bm-controls .cp-segments { flex: 1 }
+  .bm-controls button { flex: 1 1 auto }
+  #bm-rounding { max-width: none }
+  .bm-show .cp-picker { min-width: 0; padding-inline: 10px; font-size: 14px; gap: 5px }
+  .bm-show strong { font-size: clamp(24px, 7cqi, 33px) }
+}
+@media(max-width:520px) {
+  .bm-controls { gap: 6px }
+  .bm-controls .cp-segments { flex: auto }
+  .bm-controls .cp-segments button { padding-inline: 5px; font-size: 13px }
+  #bm-lanes { gap: 0; padding-top: 12px }
+  .bm-ruler { padding: 18px 0 12px }
+  .bm-facts { gap: 6px; padding-top: 12px }
+  #benchmarks small, .bm-axis { font-size: 13px }
+  .bm-show .cp-picker { font-size: 13px; padding-inline: 7px }
+  .bm-show .cp-picker svg { width: 14px }
+}
+@media(max-width:385px) {
+  .bm-controls .cp-segments { width: 100% }
+  #benchmarks article { padding: 17px }
+  .bm-facts span { font-size: 13px }
+}
+
 </style></head>
 <body>
 
@@ -1360,7 +1500,7 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 <nav><a href="../gallery/index.html">Story cards<span data-cp-glyph="launch" data-size="16"></span></a><a href="../venue/index.html">Ticket Desk<span data-cp-glyph="launch" data-size="16"></span></a></nav></header>
 <div class="mast"><h1 class="cp-display">Foundations</h1>
 <div class="cp-segments" id="sections" role="group" aria-label="Foundation">
-<button aria-pressed="true" data-panel="controls">Controls</button><button aria-pressed="false" data-panel="dashboard">Dashboard</button><button aria-pressed="false" data-panel="compare">Compare</button><button aria-pressed="false" data-panel="charts">Charts</button><button aria-pressed="false" data-panel="grids">Grids</button><button aria-pressed="false" data-panel="rankings">Rankings</button><button aria-pressed="false" data-panel="findings">Findings</button><button aria-pressed="false" data-panel="states">Data states</button><button aria-pressed="false" data-panel="typography">Typography</button><button aria-pressed="false" data-panel="motion">Motion</button><button aria-pressed="false" data-panel="color">Color &amp; space</button>
+<button aria-pressed="true" data-panel="controls">Controls</button><button aria-pressed="false" data-panel="dashboard">Dashboard</button><button aria-pressed="false" data-panel="compare">Compare</button><button aria-pressed="false" data-panel="charts">Charts</button><button aria-pressed="false" data-panel="grids">Grids</button><button aria-pressed="false" data-panel="rankings">Rankings</button><button aria-pressed="false" data-panel="findings">Findings</button><button aria-pressed="false" data-panel="benchmarks">Benchmarks</button><button aria-pressed="false" data-panel="states">Data states</button><button aria-pressed="false" data-panel="typography">Typography</button><button aria-pressed="false" data-panel="motion">Motion</button><button aria-pressed="false" data-panel="color">Color &amp; space</button>
 </div></div>
 <section id="controls" aria-label="Controls">
 <div class="filter-card">
@@ -1823,6 +1963,68 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
     <table aria-labelledby="fd-dialog-title" aria-describedby="fd-description"><thead><tr><th scope="col">Night</th><th scope="col">Eligible</th><th scope="col">Check-ins</th><th scope="col">Turnout</th><th scope="col">Last 15 min</th></tr></thead><tbody id="fd-body"></tbody></table>
     <p id="fd-math" class="cp-caption"></p>
   </dialog>
+</section>
+
+<section id="benchmarks" hidden aria-labelledby="bm-title">
+  <div class="bm-tools">
+    <div>
+      <h2 class="cp-section" id="bm-title">Turnout benchmarks</h2>
+      <p class="cp-caption">JtB Ticket Desk · Dec 11–14, 2025 · Fictional data</p>
+    </div>
+    <div class="bm-controls">
+      <div class="cp-segments cp-compact" id="bm-days" role="group" aria-label="Benchmark night">
+        <button aria-pressed="false">Thu</button><button aria-pressed="true">Fri</button><button aria-pressed="false">Sat</button><button aria-pressed="false">Sun</button>
+      </div>
+      <div class="cp-segments cp-compact" id="bm-times" role="group" aria-label="Benchmark hour">
+        <button aria-pressed="false">5 PM</button><button aria-pressed="false">6 PM</button><button aria-pressed="true">7 PM</button>
+      </div>
+    </div>
+  </div>
+  <div class="bm-grid">
+    <article id="bm-gap" aria-labelledby="bm-gap-title">
+      <h3 id="bm-gap-title">Turnout gap</h3>
+      <div role="status" aria-atomic="true">
+        <p class="bm-reading"><strong id="bm-delta"></strong> <span>pts</span></p>
+        <p class="bm-caption" id="bm-claim"></p>
+      </div>
+      <div class="bm-ruler">
+        <svg class="graph" id="bm-arrow" viewBox="0 0 510 130" aria-hidden="true"></svg>
+        <div class="bm-axis" aria-hidden="true"><span>−25</span><span>0</span><span>+25</span></div>
+      </div>
+      <div class="bm-facts">
+        <div><span id="bm-selected"></span><strong id="bm-rate"></strong><small id="bm-count"></small></div>
+        <div><span>Other three nights</span><strong id="bm-peer-rate"></strong><small id="bm-peer-count"></small></div>
+      </div>
+    </article>
+    <article id="bm-range" aria-labelledby="bm-range-title">
+      <h3 id="bm-range-title">Other nights’ range</h3>
+      <p class="bm-reading" id="bm-span"></p>
+      <p class="bm-caption" id="bm-position"></p>
+      <div id="bm-lanes" role="group" aria-label="Choose a night by turnout"></div>
+      <div class="bm-axis" aria-hidden="true"><span>45%</span><span>65%</span><span>85%</span></div>
+    </article>
+  </div>
+  <article id="bm-pair" aria-labelledby="bm-pair-title">
+    <div class="bm-explain">
+      <h3 id="bm-pair-title">Head to head</h3>
+      <p class="bm-reading"><strong id="bm-distance"></strong> <span>pts</span></p>
+      <p id="bm-verdict" role="status"></p>
+      <p id="bm-rounding" class="bm-caption"></p>
+    </div>
+    <div class="bm-shows">
+      <div class="bm-show">
+        <select id="bm-first" class="cp-select cp-compact" aria-label="First show for head-to-head comparison"></select>
+        <svg class="graph" viewBox="0 0 240 124" aria-hidden="true"></svg>
+        <strong></strong><small></small>
+      </div>
+      <div class="bm-show">
+        <select id="bm-second" class="cp-select cp-compact" aria-label="Second show for head-to-head comparison"></select>
+        <svg class="graph" viewBox="0 0 240 124" aria-hidden="true"></svg>
+        <strong></strong><small></small>
+      </div>
+    </div>
+  </article>
+  <p class="bm-method cp-caption">Turnout is check-ins divided by eligible tickets. The gap uses counts pooled across the other three nights at the same hour. Differences are in percentage points.</p>
 </section>
 
 <section id="typography" hidden aria-label="Typography">
@@ -3155,6 +3357,49 @@ function findingReport(shows,time,coverage='complete'){
   }
   return {time,coverage:coverage==='conflict'?'conflict':complete?'complete':reported?'partial':'pending',rows,
     leader:best('rate'),busiest:best('arrived'),rush:best('final'),reported,arrived,eligible,rate};
+}
+
+// Each show's reference pools the other three nights at the same hour.
+// The second show is an independent head-to-head comparison.
+function benchmarkReport(shows, selectedId, otherId) {
+  const nights = ['Thu', 'Fri', 'Sat', 'Sun'];
+  const byId = new Map();
+  for (const {id, day, time, arrived, eligible} of shows) {
+    if (typeof id !== 'string' || !id.trim() || byId.has(id)) {
+      throw new RangeError('Expected a unique show ID');
+    }
+    if (!nights.includes(day) || !['5 PM', '6 PM', '7 PM'].includes(time)) {
+      throw new RangeError('Unknown show slot for ' + id);
+    }
+    if (!Number.isSafeInteger(eligible) || eligible <= 0) {
+      throw new RangeError('Invalid eligible ticket count for ' + id);
+    }
+    if (!Number.isSafeInteger(arrived) || arrived < 0 || arrived > eligible) {
+      throw new RangeError('Invalid check-in count for ' + id);
+    }
+    byId.set(id, {id, day, time, arrived, eligible, rate: 100 * arrived / eligible});
+  }
+
+  const selected = byId.get(selectedId);
+  const other = byId.get(otherId);
+  if (!selected || !other) throw new RangeError('Unknown comparison show ID');
+
+  const hour = [...byId.values()].filter(show => show.time === selected.time);
+  const byNight = new Map(hour.map(show => [show.day, show]));
+  if (hour.length !== nights.length || byNight.size !== nights.length) {
+    throw new RangeError('Expected one show per night at ' + selected.time);
+  }
+  const peers = nights.filter(day => day !== selected.day).map(day => byNight.get(day));
+  const arrived = peers.reduce((sum, show) => sum + show.arrived, 0);
+  const eligible = peers.reduce((sum, show) => sum + show.eligible, 0);
+  if (!Number.isSafeInteger(eligible)) throw new RangeError('Unsafe peer ticket total');
+
+  const reference = {arrived, eligible, rate: 100 * arrived / eligible};
+  const low = peers.reduce((a, b) => b.rate < a.rate ? b : a);
+  const high = peers.reduce((a, b) => b.rate > a.rate ? b : a);
+  const gap = selected.rate - reference.rate;
+  const difference = selected.rate - other.rate;
+  return {selected, peers, reference, low, high, gap, other, difference};
 }
 
 const $=s=>document.querySelector(s);
@@ -5350,6 +5595,308 @@ function exportShows(rows){
   }
   wire(byId('surface'),i=>{palette.dataset.surface=i?'night':'paper'});
   update();
+})();
+
+(() => {
+  const get = id => document.getElementById('bm-' + id);
+  const days = ['Thu', 'Fri', 'Sat', 'Sun'];
+  const fullDay = {Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday'};
+  const hours = ['5 PM', '6 PM', '7 PM'];
+  const showId = (day, time) => venueShows.find(s => s.day === day && s.time === time).id;
+  const percent = rate => rate.toFixed(1) + '%';
+  const counts = row => row.arrived.toLocaleString('en-US') + ' of ' + row.eligible.toLocaleString('en-US');
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const ease = t => t * t * (3 - 2 * t);
+  const trace = tokens['chart.inactive'];
+  const ivory = tokens['night.ink'];
+  const light = tokens['chart.highlight'];
+
+  function dot(plot, x, y, radius, color) {
+    const node = svg('circle', {cx: x, cy: y, r: radius, fill: color});
+    plot.append(node);
+    return node;
+  }
+
+  // Defer each reveal until its card is visible. Settle offscreen scenes
+  // and reduced motion on the same final geometry.
+  function scene(card, draw, duration) {
+    let visible = false;
+    let pending = false;
+    let frame = 0;
+    let start;
+    function finish() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      pending = false;
+      draw(1);
+    }
+    function tick(now) {
+      start ??= now;
+      const t = clamp((now - start) / duration);
+      draw(t);
+      frame = t < 1 ? requestAnimationFrame(tick) : 0;
+    }
+    function startIfVisible() {
+      if (motionPref.matches) return finish();
+      if (!visible || document.hidden) {
+        if (frame) finish();
+        return;
+      }
+      if (pending) {
+        pending = false;
+        start = null;
+        frame = requestAnimationFrame(tick);
+      }
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      startIfVisible();
+    }).observe(card);
+    motionPref.addEventListener('change', startIfVisible);
+    document.addEventListener('visibilitychange', startIfVisible);
+    return () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      pending = true;
+      if (!motionPref.matches) draw(0);
+      startIfVisible();
+    };
+  }
+
+  // The ink column is the pooled rate. A horizontal step equals one point.
+  const field = [];
+  for (let x = -25; x <= 25; x++) {
+    for (let y = -6; y <= 6; y++) {
+      const node = dot(get('arrow'), 255 + x * 10, 65 + y * 10, 1.55, trace);
+      if (x === 0) {
+        node.setAttribute('r', 4.2 - Math.max(0, Math.abs(y) - 4) * .85);
+        node.setAttribute('fill', ink);
+      } else {
+        field.push({node, x, y: Math.abs(y), amount: 0, fill: trace});
+      }
+    }
+  }
+  let gapEnd = 0;
+  let gapStart = 0;
+  let currentGap = 0;
+  function drawGap(t) {
+    // Reverse direction through zero. Only the moving tip and the distance
+    // between the previous and new endpoints need to change.
+    const end = t === 1 ? gapEnd : gapStart + (gapEnd - gapStart) * ease(t);
+    currentGap = end;
+    const head = Math.min(4, Math.max(1, Math.floor(Math.abs(end) / 2)));
+    for (const slot of field) {
+      const {node, x, y} = slot;
+      const behind = Math.abs(end) - Math.abs(x);
+      const shaft = y === 0 || (y === 1 && behind >= .5);
+      const tip = y <= head && behind >= y - .5 && behind <= head + .5;
+      const across = shaft || tip;
+      const amount = x * end > 0 && across ? clamp(behind + 1) : 0;
+      const color = t < 1 && behind < 1 ? light : orange;
+      const fill = amount > 0 ? color : trace;
+      if (amount === slot.amount && fill === slot.fill) continue;
+      slot.amount = amount;
+      slot.fill = fill;
+      node.setAttribute('fill', fill);
+      node.setAttribute('r', 1.55 + amount * 2.75);
+    }
+  }
+  const moveGap = scene(get('gap'), drawGap, 1100);
+
+  // Each lane gets a continuous observation. Leave a clear space around
+  // its largest radius, including when the phone grid has fewer columns.
+  let report;
+  let previous;
+  let dayIndex = 1;
+  let timeIndex = 2;
+  const lanes = days.map((day, index) => {
+    const button = document.createElement('button');
+    const label = document.createElement('span');
+    label.textContent = day;
+    const plot = svg('svg', {class: 'graph', 'aria-hidden': true});
+    const value = document.createElement('span');
+    button.append(label, plot, value);
+    button.onclick = () => {
+      choose(get('days'), index);
+      select(index, timeIndex);
+    };
+    get('lanes').append(button);
+    return {button, plot, value, day};
+  });
+  // The entire fixture fits this fixed window, including the two closest peers.
+  const rangeMin = 45;
+  const rangeMax = 85;
+  let laneWidth = 0;
+  let rangeProgress = 0;
+  function buildLanes() {
+    laneWidth = Math.round(lanes[0].plot.getBoundingClientRect().width);
+    if (!laneWidth) return;
+    const steps = Math.max(2, Math.floor((laneWidth - 24) / 10));
+    const position = rate => 12 + (rate - rangeMin) / (rangeMax - rangeMin) * (laneWidth - 24);
+    const half = Math.max(1, (report.high.rate - report.low.rate) / 2);
+    for (const lane of lanes) {
+      const {plot, day} = lane;
+      const row = [report.selected, ...report.peers].find(item => item.day === day);
+      lane.active = day === report.selected.day;
+      const x = position(row.rate);
+      plot.replaceChildren();
+      plot.setAttribute('viewBox', '0 0 ' + laneWidth + ' 50');
+      lane.dots = [];
+      for (let i = 0; i <= steps; i++) {
+        const rate = rangeMin + (rangeMax - rangeMin) * i / steps;
+        const cx = position(rate);
+        const before = previous && rate >= previous.low.rate && rate <= previous.high.rate;
+        const after = rate >= report.low.rate && rate <= report.high.rate;
+        const edge = Math.min(Math.abs(rate - report.low.rate), Math.abs(rate - report.high.rate));
+        const delay = .42 * Math.min(1, edge / half);
+        for (const cy of [5, 15, 25, 35, 45]) {
+          if (Math.hypot(x - cx, 25 - cy) < (lane.active ? 16 : 12)) continue;
+          const node = dot(plot, cx, cy, 1.7, tokens['night.grid']);
+          if (before || after) lane.dots.push({node, before: Boolean(before), after, delay});
+        }
+      }
+      lane.mark = dot(plot, x, 25, 6.5, lane.active ? orange : ivory);
+      if (lane.active) dot(plot, x, 25, 3.5, tokens['night.paper']);
+    }
+  }
+  function drawRange(t) {
+    rangeProgress = t;
+    for (const lane of lanes) {
+      if (!lane.mark) continue;
+      for (const slot of lane.dots) {
+        const {node, before, after, delay} = slot;
+        const phase = ease(clamp((t - delay) / .32));
+        const amount = Number(before) + (Number(after) - Number(before)) * phase;
+        if (slot.amount === amount) continue;
+        slot.amount = amount;
+        node.setAttribute('r', 1.7 + 2.65 * amount);
+        node.setAttribute('fill', amount > 0 ? tokens['night.sub'] : tokens['night.grid']);
+        node.setAttribute('opacity', amount > 0 ? .22 + .28 * amount : 1);
+      }
+      const focus = ease(clamp((t - .65) / .35));
+      lane.mark.setAttribute('r', lane.active ? 6.5 + 4 * focus : 6.5);
+    }
+  }
+  const moveRange = scene(get('range'), drawRange, 1150);
+  new ResizeObserver(() => {
+    if (laneWidth === Math.round(lanes[0].plot.getBoundingClientRect().width)) return;
+    buildLanes();
+    drawRange(rangeProgress);
+  }).observe(lanes[0].button);
+
+  function select(day, hour) {
+    if (report && day === dayIndex && hour === timeIndex) return;
+    dayIndex = day;
+    timeIndex = hour;
+    previous = report;
+    const id = showId(days[day], hours[hour]);
+    report = benchmarkReport(venueShows, id, id);
+    const {selected, reference, gap, low, high, peers} = report;
+    const night = fullDay[selected.day];
+    const sign = gap === 0 ? '' : gap < 0 ? '−' : '+';
+    get('delta').textContent = sign + Math.abs(gap).toFixed(1);
+    get('claim').textContent = night + ' at ' + selected.time + ' vs. the other three nights combined.';
+    get('selected').textContent = night + ' · ' + selected.time;
+    get('rate').textContent = percent(selected.rate);
+    get('count').textContent = counts(selected);
+    get('peer-rate').textContent = percent(reference.rate);
+    get('peer-count').textContent = counts(reference);
+    get('span').textContent = percent(low.rate) + '–' + percent(high.rate);
+    const position = selected.rate > high.rate ? 'above' : selected.rate < low.rate ? 'below' : 'inside';
+    get('position').textContent = night + ' falls ' + position + ' the ' + selected.time + ' range.';
+    for (const lane of lanes) {
+      const row = [selected, ...peers].find(item => item.day === lane.day);
+      lane.value.textContent = percent(row.rate);
+      lane.button.setAttribute('aria-pressed', String(selected.id === row.id));
+      lane.button.setAttribute('aria-label', fullDay[row.day] + ' ' + row.time + ', ' + percent(row.rate) + ', ' + counts(row));
+    }
+    gapStart = currentGap;
+    gapEnd = Math.round(gap);
+    buildLanes();
+    moveGap();
+    moveRange();
+  }
+  wire(get('days'), index => select(index, timeIndex));
+  wire(get('times'), index => select(dayIndex, index));
+  select(dayIndex, timeIndex);
+
+  // Each fan has exactly 50 positions, traversed by angle across the tiers.
+  // Matching seats resolve together, then the unmatched seats turn orange.
+  const shows = [...get('pair').querySelectorAll('.bm-show')].map((container, index) => {
+    const picker = container.querySelector('select');
+    for (const show of venueShows) picker.add(new Option(show.day + ' · ' + show.time, show.id));
+    picker.value = showId('Sat', index ? '7 PM' : '6 PM');
+    picker.onchange = compare;
+    const plot = container.querySelector('svg');
+    const seats = [];
+    for (const [tier, size] of [12, 16, 22].entries()) {
+      const radius = 58 + tier * 25;
+      for (let i = 0; i < size; i++) {
+        const angle = Math.PI * (i + .5) / size;
+        const x = 120 - radius * Math.cos(angle);
+        const y = 121 - radius * Math.sin(angle);
+        seats.push({angle, node: dot(plot, x, y, 3, trace)});
+      }
+    }
+    seats.sort((a, b) => a.angle - b.angle);
+    return {container, picker, seats, total: 0};
+  });
+  let common = 0;
+
+  function drawPair(t) {
+    for (const show of shows) {
+      const {seats, total, before, digits} = show;
+      seats.forEach(({node}, i) => {
+        const entering = i >= before && i < total;
+        const leaving = i >= total && i < before;
+        const order = entering ? i - before : before - i - 1;
+        const travel = order / Math.max(1, Math.abs(total - before));
+        const phase = ease(clamp((t - .64 * travel) / .22));
+        const fill = entering ? phase : leaving ? 1 - phase : Number(i < total);
+        const distinct = i >= common;
+        const color = distinct ? orange : ink;
+        node.setAttribute('fill', fill === 0 ? trace : fill < 1 ? light : color);
+        node.setAttribute('r', 3 + fill * 3.6);
+      });
+      const same = shows[0].total === shows[1].total;
+      const emphasis = Math.sin(Math.PI * clamp((t - .66) / .34));
+      digits.style.backgroundColor = same && t < 1
+        ? 'color-mix(in srgb, var(--cp-chart-echo) ' + (100 * emphasis) + '%, transparent)' : '';
+    }
+  }
+  const moveSeats = scene(get('pair'), drawPair, 1420);
+  function compare() {
+    const pair = benchmarkReport(venueShows, shows[0].picker.value, shows[1].picker.value);
+    const rows = [pair.selected, pair.other];
+    const winner = pair.difference > 0 ? rows[0] : rows[1];
+    get('distance').textContent = Math.abs(pair.difference).toFixed(2);
+    get('verdict').textContent = pair.difference === 0
+      ? 'Both shows had the same turnout rate.'
+      : fullDay[winner.day] + ' at ' + winner.time + ' had higher turnout.';
+    for (const [index, show] of shows.entries()) {
+      const {container, picker} = show;
+      const row = rows[index];
+      for (const option of picker.options) option.disabled = option.value === rows[1 - index].id;
+      picker.dispatchEvent(new Event('cp-sync'));
+      const [whole, decimal] = row.rate.toFixed(2).split('.');
+      show.digits = document.createElement('span');
+      show.digits.textContent = decimal;
+      container.querySelector('strong').replaceChildren(whole + '.', show.digits, '%');
+      container.querySelector('small').textContent = counts(row);
+      show.before = show.total;
+      show.total = Math.round(row.rate / 2);
+    }
+    common = Math.min(shows[0].total, shows[1].total);
+    const difference = Math.abs(shows[0].total - shows[1].total);
+    if (difference) {
+      get('rounding').textContent = 'Each dot represents two percentage points. Orange marks the difference after rounding.';
+    } else {
+      get('rounding').textContent = 'Both round to ' + common + ' of 50 dots.'
+        + (pair.difference ? ' The decimals show the difference.' : '');
+    }
+    moveSeats();
+  }
+  compare();
 })();
 
 document.querySelectorAll(".cp-segments").forEach(trackSelection);document.querySelectorAll("select.cp-select").forEach(enhancePicker);

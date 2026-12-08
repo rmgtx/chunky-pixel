@@ -1,0 +1,61 @@
+<section id="benchmarks" hidden aria-labelledby="bm-title">
+  <div class="bm-tools">
+    <div>
+      <h2 class="cp-section" id="bm-title">Turnout benchmarks</h2>
+      <p class="cp-caption">JtB Ticket Desk · Dec 11–14, 2025 · Fictional data</p>
+    </div>
+    <div class="bm-controls">
+      <div class="cp-segments cp-compact" id="bm-days" role="group" aria-label="Benchmark night">
+        <button aria-pressed="false">Thu</button><button aria-pressed="true">Fri</button><button aria-pressed="false">Sat</button><button aria-pressed="false">Sun</button>
+      </div>
+      <div class="cp-segments cp-compact" id="bm-times" role="group" aria-label="Benchmark hour">
+        <button aria-pressed="false">5 PM</button><button aria-pressed="false">6 PM</button><button aria-pressed="true">7 PM</button>
+      </div>
+    </div>
+  </div>
+  <div class="bm-grid">
+    <article id="bm-gap" aria-labelledby="bm-gap-title">
+      <h3 id="bm-gap-title">Turnout gap</h3>
+      <div role="status" aria-atomic="true">
+        <p class="bm-reading"><strong id="bm-delta"></strong> <span>pts</span></p>
+        <p class="bm-caption" id="bm-claim"></p>
+      </div>
+      <div class="bm-ruler">
+        <svg class="graph" id="bm-arrow" viewBox="0 0 510 130" aria-hidden="true"></svg>
+        <div class="bm-axis" aria-hidden="true"><span>−25</span><span>0</span><span>+25</span></div>
+      </div>
+      <div class="bm-facts">
+        <div><span id="bm-selected"></span><strong id="bm-rate"></strong><small id="bm-count"></small></div>
+        <div><span>Other three nights</span><strong id="bm-peer-rate"></strong><small id="bm-peer-count"></small></div>
+      </div>
+    </article>
+    <article id="bm-range" aria-labelledby="bm-range-title">
+      <h3 id="bm-range-title">Other nights’ range</h3>
+      <p class="bm-reading" id="bm-span"></p>
+      <p class="bm-caption" id="bm-position"></p>
+      <div id="bm-lanes" role="group" aria-label="Choose a night by turnout"></div>
+      <div class="bm-axis" aria-hidden="true"><span>45%</span><span>65%</span><span>85%</span></div>
+    </article>
+  </div>
+  <article id="bm-pair" aria-labelledby="bm-pair-title">
+    <div class="bm-explain">
+      <h3 id="bm-pair-title">Head to head</h3>
+      <p class="bm-reading"><strong id="bm-distance"></strong> <span>pts</span></p>
+      <p id="bm-verdict" role="status"></p>
+      <p id="bm-rounding" class="bm-caption"></p>
+    </div>
+    <div class="bm-shows">
+      <div class="bm-show">
+        <select id="bm-first" class="cp-select cp-compact" aria-label="First show for head-to-head comparison"></select>
+        <svg class="graph" viewBox="0 0 240 124" aria-hidden="true"></svg>
+        <strong></strong><small></small>
+      </div>
+      <div class="bm-show">
+        <select id="bm-second" class="cp-select cp-compact" aria-label="Second show for head-to-head comparison"></select>
+        <svg class="graph" viewBox="0 0 240 124" aria-hidden="true"></svg>
+        <strong></strong><small></small>
+      </div>
+    </div>
+  </article>
+  <p class="bm-method cp-caption">Turnout is check-ins divided by eligible tickets. The gap uses counts pooled across the other three nights at the same hour. Differences are in percentage points.</p>
+</section>

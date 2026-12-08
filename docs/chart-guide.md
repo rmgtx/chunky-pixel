@@ -2,6 +2,14 @@
 
 Start with the decision the reader needs to make. [Compare](../examples/foundations/index.html#compare) and [Charts](../examples/foundations/index.html#charts) are offline Foundations prototypes with fictional data. Their source lives in [src/foundations](../src/foundations/). For a reusable cumulative area chart, use [Booking Pace](booking-pace.md). For two periods by group, use [Ranked comparison](ranked-comparison.md). Check [dot alignment](dot-alignment.md) before adding a new chart or changing how its marks move.
 
+## Turnout benchmarks
+
+The [Benchmarks playground](../examples/foundations/index.html#benchmarks) uses 12 fictional shows. Pick a night and hour or select a row in the dark card. The two upper cards share that selection. The lower card has its own pair of show pickers. [Motion preview](../examples/foundations/benchmarks.gif) · [Calculations](../src/foundations/benchmark-data.js) · [Rendering](../src/foundations/benchmarks.js)
+
+- **Gap.** Divide the other three shows’ combined check-ins by their combined eligible tickets. Friday at 7 PM reached 422 of 577 against 1,082 of 1,731, a lead of 10.6 percentage points. Zero marks that pooled reference. The arrow moves one column per point, rounded once at the tip. Switch to Saturday to see it retract through zero and extend left.
+- **Range.** The pale field spans the lowest and highest individual turnout rates among those three shows. The orange marker locates the selected night. Each marker uses its exact position on a fixed 45%–85% scale. With Thursday at 6 PM selected, the band narrows to 51.3%–56.0% and Thursday sits above it. Treat this band as three observations. For a different dataset, choose bounds covering all rates and gaps before filtering.
+- **Head to head.** Each fan has 50 positions. Matching marks resolve together. Orange identifies extra whole dots. Saturday at 6 and 7 PM both round to 28 marks, so the decimal digits briefly take focus. Calculate the 0.14-point difference from the original ratios before rounding for display.
+
 ## Rank groups across two periods
 
 Open [Rankings](../examples/foundations/index.html#rankings) and follow the same group across three views. **Volume** compares counts on one scale. **Growth** compares percentage changes against each group's own baseline. **Rank** traces changes in place. A group can gain volume and still lose a place.

@@ -118,16 +118,17 @@ dialog form{text-align:right;margin-top:20px}textarea{width:100%;min-height:140p
 @media(max-width:380px){
  #sections button{font-size:12px;line-height:1.13}
 }
-/* Eleven destinations. Two balanced rows on tablets and three on phones. */
+/* Keep all twelve destinations visible as the available width changes. */
 #sections{width:100%}
 #sections button{flex:1 1 auto;padding-inline:6px}
-@media(min-width:521px) and (max-width:1050px){
- #sections{display:grid;grid-template-columns:repeat(30,minmax(0,1fr))}
- #sections button{grid-column:span 6;padding-inline:2px}
- #sections button:nth-child(-n+6){grid-column:span 5}
+@media(max-width:1150px){
+ #sections{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+ #sections button{padding-inline:2px}
 }
-@media(max-width:520px){
- #sections{grid-template-columns:repeat(12,minmax(0,1fr))}
- #sections button{grid-column:span 4;padding-inline:1px}
- #sections button:nth-child(-n+8){grid-column:span 3}
+@media(max-width:650px){
+ #sections{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #sections button{font-size:13px}
+}
+@media(max-width:394px){
+ #sections{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
